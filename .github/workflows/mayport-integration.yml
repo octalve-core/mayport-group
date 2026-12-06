@@ -81,6 +81,7 @@ jobs:
           next=$!
           trap 'kill "$django" "$next" 2>/dev/null || true; rm -f "$MAYPORT_TEST_FIXTURES"' EXIT
           for i in $(seq 1 60); do curl -fsS http://127.0.0.1:8000/api/v1/health/ >/dev/null && curl -fsS http://localhost:3000/sign-in >/dev/null && break; sleep 1; done
-          curl -fsS http://127.0.0.1:8000/api/v1/health/ >/dev/null
+          if ! curl -fsS http://127.0.0.1:8000/api/v1/health/ >/dev/null; then tail -n 35 "$RUNNER_TEMP/django.log"; exit 1; fi
+          curl -fsS http://127.0.0.1:8000/api/v1/ready/ -H "X-Mayport-Gateway: $MAYPORT_GATEWAY_SECRET" >/dev/null
           curl -fsS http://localhost:3000/sign-in >/dev/null
           node frontend/tests/platform-integration.mjs

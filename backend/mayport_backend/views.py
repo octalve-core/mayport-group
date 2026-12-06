@@ -54,6 +54,9 @@ def readiness(request):
             cur.execute("SELECT to_regclass('public.business_legacyimportreceipt') IS NOT NULL, to_regclass('public.accounts_securityevent') IS NOT NULL")
             if not all(cur.fetchone()):
                 return JsonResponse({"status":"unavailable"},status=503)
+            cur.execute("SELECT EXISTS(SELECT 1 FROM django_migrations WHERE app='business' AND name='0007_security_audit_integrity')")
+            if not cur.fetchone()[0]:
+                return JsonResponse({"status":"unavailable"},status=503)
     except DatabaseError:
         return JsonResponse({"status":"unavailable"},status=503)
     return JsonResponse({"status":"ready"})

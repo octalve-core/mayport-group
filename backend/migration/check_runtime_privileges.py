@@ -20,6 +20,7 @@ with psycopg.connect(dsn,autocommit=True) as conn:
                       "UPDATE business_businessevent SET action='invalid' WHERE false",
                       "DELETE FROM accounts_securityevent WHERE false",
                       "SELECT * FROM business_legacyimportreceipt",
+                      "DELETE FROM django_migrations WHERE false",
                       "CREATE TABLE public.forbidden_test (id int)",
                       "TRUNCATE business_content"):
         try:
@@ -27,5 +28,6 @@ with psycopg.connect(dsn,autocommit=True) as conn:
         except errors.InsufficientPrivilege:
             continue
         raise AssertionError("Unexpected runtime permission: "+statement)
+    assert conn.execute("SELECT count(*) FROM django_migrations").fetchone()[0]>0
     conn.execute("RESET ROLE")
 print("MAYPORT_RUNTIME_PRIVILEGES verified restricted account fields, append-only history, migration privacy, no DDL or truncate")
