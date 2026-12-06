@@ -1,0 +1,1 @@
+export const announcementsData={title:"Announcements",description:"A secure staff workspace module for company information, resources and assigned activity.",items:["Company updates","Operational notices","Events","Recognition"]};

@@ -1,0 +1,1 @@
+import type{Metadata}from"next";import{CommunityImpactPage}from"@/src/features/sustainability/community-impact/page";import{communityImpactData}from"@/src/features/sustainability/community-impact/data";export const metadata:Metadata={title:communityImpactData.title,description:communityImpactData.summary};export default function Page(){return <CommunityImpactPage/>}

@@ -1,0 +1,1 @@
+export const profileData={title:"Profile",description:"A secure staff workspace module for company information, resources and assigned activity.",items:["Personal details","Department","Security","Preferences"]};

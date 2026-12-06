@@ -1,0 +1,1 @@
+import type{Metadata}from"next";import{LeadershipPage}from"@/src/features/company/leadership/page";export const metadata:Metadata={title:"Leadership",description:"Meet the board and executive leadership guiding Mayport Oil and Gas Company Limited."};export default function Page(){return <LeadershipPage/>}

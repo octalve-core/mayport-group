@@ -1,0 +1,1 @@
+import Link from"next/link";import{upstreamData}from"../data";export function UpstreamHero(){return <section className="inner-hero" style={{backgroundImage:"linear-gradient(180deg,rgba(2,17,32,.18),rgba(2,17,32,.72)),url("+upstreamData.hero+")"}}><div className="shell"><p>{upstreamData.eyebrow}</p><Link href="#page-overview">Explore ↓</Link></div></section>}

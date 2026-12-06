@@ -1,0 +1,1 @@
+import{procurementLogisticsData}from"../data";export function ProcurementLogisticsHero(){return <section className="inner-hero" style={{backgroundImage:"linear-gradient(180deg,rgba(2,17,32,.25),rgba(2,17,32,.68)),url("+procurementLogisticsData.hero+")"}}><div className="shell"><p>{procurementLogisticsData.eyebrow}</p><span>Explore ↓</span></div></section>}

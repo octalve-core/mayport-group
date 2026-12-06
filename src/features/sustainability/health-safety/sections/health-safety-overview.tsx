@@ -1,0 +1,1 @@
+import{healthSafetyData}from"../data";export function HealthSafetyOverview(){return <section className="title-stage section"><div className="shell"><h1>{healthSafetyData.title}</h1><p>{healthSafetyData.summary}</p></div></section>}

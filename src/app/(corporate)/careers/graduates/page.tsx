@@ -1,0 +1,1 @@
+import type{Metadata}from"next";import{GraduatesPage}from"@/src/features/careers/graduates/page";import{graduatesData}from"@/src/features/careers/graduates/data";export const metadata:Metadata={title:graduatesData.title,description:graduatesData.summary};export default function Page(){return <GraduatesPage/>}

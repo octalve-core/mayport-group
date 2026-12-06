@@ -1,0 +1,1 @@
+import{environmentData}from"../data";export function EnvironmentOverview(){return <section id="page-overview" className="title-stage section"><div className="shell"><h1 style={{backgroundImage:"url("+environmentData.hero+")"}}>{environmentData.title}</h1><p>{environmentData.summary}</p></div></section>}

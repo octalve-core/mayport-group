@@ -1,0 +1,1 @@
+export const mediaData={title:"Media",description:"A controlled Mayport administration module with role-restricted access and auditable actions.",items:["News","Press releases","Images","Documents"]};

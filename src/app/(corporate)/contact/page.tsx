@@ -1,0 +1,1 @@
+import type{Metadata}from"next";import{ContactPage}from"@/src/features/contact/overview/page";import{contactData}from"@/src/features/contact/overview/data";export const metadata:Metadata={title:contactData.title,description:contactData.summary};export default function Page(){return <ContactPage/>}

@@ -1,0 +1,1 @@
+import type{Metadata}from"next";import{CompletedPage}from"@/src/features/projects/completed/page";import{completedData}from"@/src/features/projects/completed/data";export const metadata:Metadata={title:completedData.title,description:completedData.summary};export default function Page(){return <CompletedPage/>}

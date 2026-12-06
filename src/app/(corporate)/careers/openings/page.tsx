@@ -1,0 +1,1 @@
+import type{Metadata}from"next";import{OpeningsPage}from"@/src/features/careers/openings/page";import{openingsData}from"@/src/features/careers/openings/data";export const metadata:Metadata={title:openingsData.title,description:openingsData.summary};export default function Page(){return <OpeningsPage/>}

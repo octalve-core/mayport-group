@@ -1,0 +1,1 @@
+import{pressReleasesData}from"../data";export function PressReleasesHero(){return <section className="inner-hero" style={{backgroundImage:"linear-gradient(180deg,rgba(2,17,32,.25),rgba(2,17,32,.68)),url("+pressReleasesData.hero+")"}}><div className="shell"><p>{pressReleasesData.eyebrow}</p><span>Explore ↓</span></div></section>}

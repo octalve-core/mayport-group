@@ -1,0 +1,1 @@
+import Link from"next/link";import{graduatesData}from"../data";export function GraduatesHero(){return <section className="inner-hero" style={{backgroundImage:"linear-gradient(180deg,rgba(2,17,32,.18),rgba(2,17,32,.72)),url("+graduatesData.hero+")"}}><div className="shell"><p>{graduatesData.eyebrow}</p><Link href="#page-overview">Explore ↓</Link></div></section>}

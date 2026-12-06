@@ -1,0 +1,1 @@
+import{localContentData}from"../data";export function LocalContentOverview(){return <section className="title-stage section"><div className="shell"><h1>{localContentData.title}</h1><p>{localContentData.summary}</p></div></section>}

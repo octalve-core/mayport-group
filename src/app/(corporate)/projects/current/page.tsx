@@ -1,0 +1,1 @@
+import type{Metadata}from"next";import{CurrentPage}from"@/src/features/projects/current/page";import{currentData}from"@/src/features/projects/current/data";export const metadata:Metadata={title:currentData.title,description:currentData.summary};export default function Page(){return <CurrentPage/>}

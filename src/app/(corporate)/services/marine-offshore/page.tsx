@@ -1,0 +1,1 @@
+import type{Metadata}from"next";import{MarineOffshorePage}from"@/src/features/services/marine-offshore/page";import{marineOffshoreData}from"@/src/features/services/marine-offshore/data";export const metadata:Metadata={title:marineOffshoreData.title,description:marineOffshoreData.summary};export default function Page(){return <MarineOffshorePage/>}

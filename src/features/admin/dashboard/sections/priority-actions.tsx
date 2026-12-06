@@ -1,0 +1,1 @@
+import{priorityActions}from"../data";export function PriorityActions(){return <section><h2>Priority actions</h2>{priorityActions.map(x=><div className="task" key={x}><i/><span>{x}</span><button>Open</button></div>)}</section>}

@@ -1,0 +1,1 @@
+import type{Metadata}from"next";import{HealthSafetyPage}from"@/src/features/sustainability/health-safety/page";import{healthSafetyData}from"@/src/features/sustainability/health-safety/data";export const metadata:Metadata={title:healthSafetyData.title,description:healthSafetyData.summary};export default function Page(){return <HealthSafetyPage/>}

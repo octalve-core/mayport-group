@@ -1,0 +1,1 @@
+import{servicesData}from"../data";export function ServicesHero(){return <section className="inner-hero" style={{backgroundImage:"linear-gradient(180deg,rgba(2,17,32,.25),rgba(2,17,32,.68)),url("+servicesData.hero+")"}}><div className="shell"><p>{servicesData.eyebrow}</p><span>Explore ↓</span></div></section>}

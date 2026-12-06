@@ -1,0 +1,1 @@
+import{projectsData}from"../data";export function ProjectsOverview(){return <section className="title-stage section"><div className="shell"><h1>{projectsData.title}</h1><p>{projectsData.summary}</p></div></section>}

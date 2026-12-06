@@ -1,0 +1,1 @@
+import type{Metadata}from"next";import{UpstreamPage}from"@/src/features/services/upstream/page";import{upstreamData}from"@/src/features/services/upstream/data";export const metadata:Metadata={title:upstreamData.title,description:upstreamData.summary};export default function Page(){return <UpstreamPage/>}

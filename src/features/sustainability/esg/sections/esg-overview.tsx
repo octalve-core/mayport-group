@@ -1,0 +1,1 @@
+import{esgData}from"../data";export function EsgOverview(){return <section id="page-overview" className="title-stage section"><div className="shell"><h1 style={{backgroundImage:"url("+esgData.hero+")"}}>{esgData.title}</h1><p>{esgData.summary}</p></div></section>}

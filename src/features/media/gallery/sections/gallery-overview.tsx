@@ -1,0 +1,1 @@
+import{galleryData}from"../data";export function GalleryOverview(){return <section id="page-overview" className="title-stage section"><div className="shell"><h1 style={{backgroundImage:"url("+galleryData.hero+")"}}>{galleryData.title}</h1><p>{galleryData.summary}</p></div></section>}

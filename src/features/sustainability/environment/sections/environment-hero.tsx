@@ -1,0 +1,1 @@
+import Link from"next/link";import{environmentData}from"../data";export function EnvironmentHero(){return <section className="inner-hero" style={{backgroundImage:"linear-gradient(180deg,rgba(2,17,32,.18),rgba(2,17,32,.72)),url("+environmentData.hero+")"}}><div className="shell"><p>{environmentData.eyebrow}</p><Link href="#page-overview">Explore ↓</Link></div></section>}

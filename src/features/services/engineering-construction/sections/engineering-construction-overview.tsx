@@ -1,0 +1,1 @@
+import{engineeringConstructionData}from"../data";export function EngineeringConstructionOverview(){return <section className="title-stage section"><div className="shell"><h1>{engineeringConstructionData.title}</h1><p>{engineeringConstructionData.summary}</p></div></section>}

@@ -1,0 +1,1 @@
+import{procurementLogisticsData}from"../data";export function ProcurementLogisticsOverview(){return <section className="title-stage section"><div className="shell"><h1>{procurementLogisticsData.title}</h1><p>{procurementLogisticsData.summary}</p></div></section>}

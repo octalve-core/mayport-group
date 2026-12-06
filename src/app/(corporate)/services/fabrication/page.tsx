@@ -1,0 +1,1 @@
+import type{Metadata}from"next";import{FabricationPage}from"@/src/features/services/fabrication/page";import{fabricationData}from"@/src/features/services/fabrication/data";export const metadata:Metadata={title:fabricationData.title,description:fabricationData.summary};export default function Page(){return <FabricationPage/>}

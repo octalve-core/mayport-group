@@ -1,0 +1,1 @@
+import Link from"next/link";import{fabricationData}from"../data";export function FabricationHero(){return <section className="inner-hero" style={{backgroundImage:"linear-gradient(180deg,rgba(2,17,32,.18),rgba(2,17,32,.72)),url("+fabricationData.hero+")"}}><div className="shell"><p>{fabricationData.eyebrow}</p><Link href="#page-overview">Explore ↓</Link></div></section>}

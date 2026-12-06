@@ -1,0 +1,1 @@
+import{graduatesData}from"../data";export function GraduatesOverview(){return <section id="page-overview" className="title-stage section"><div className="shell"><h1 style={{backgroundImage:"url("+graduatesData.hero+")"}}>{graduatesData.title}</h1><p>{graduatesData.summary}</p></div></section>}

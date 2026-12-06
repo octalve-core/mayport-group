@@ -1,0 +1,1 @@
+import type{Metadata}from"next";import{WhoWeArePage}from"@/src/features/company/who-we-are/page";import{whoWeAreData}from"@/src/features/company/who-we-are/data";export const metadata:Metadata={title:whoWeAreData.title,description:whoWeAreData.summary};export default function Page(){return <WhoWeArePage/>}

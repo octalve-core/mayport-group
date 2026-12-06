@@ -1,0 +1,1 @@
+import{fabricationData}from"../data";export function FabricationOverview(){return <section id="page-overview" className="title-stage section"><div className="shell"><h1 style={{backgroundImage:"url("+fabricationData.hero+")"}}>{fabricationData.title}</h1><p>{fabricationData.summary}</p></div></section>}

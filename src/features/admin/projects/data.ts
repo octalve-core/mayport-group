@@ -1,0 +1,1 @@
+export const projectsData={title:"Projects",description:"A controlled Mayport administration module with role-restricted access and auditable actions.",items:["Current projects","Completed projects","Case studies","Locations"]};

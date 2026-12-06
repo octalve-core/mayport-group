@@ -1,0 +1,1 @@
+import{caseStudiesData}from"../data";export function CaseStudiesHero(){return <section className="inner-hero" style={{backgroundImage:"linear-gradient(180deg,rgba(2,17,32,.25),rgba(2,17,32,.68)),url("+caseStudiesData.hero+")"}}><div className="shell"><p>{caseStudiesData.eyebrow}</p><span>Explore ↓</span></div></section>}

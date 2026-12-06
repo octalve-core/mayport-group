@@ -1,0 +1,1 @@
+import{completedData}from"../data";export function CompletedOverview(){return <section id="page-overview" className="title-stage section"><div className="shell"><h1 style={{backgroundImage:"url("+completedData.hero+")"}}>{completedData.title}</h1><p>{completedData.summary}</p></div></section>}

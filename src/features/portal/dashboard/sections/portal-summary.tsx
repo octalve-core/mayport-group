@@ -1,0 +1,1 @@
+import{portalMetrics}from"../data";export function PortalSummary(){return <div className="metric-grid portal-metrics">{portalMetrics.map(x=><article key={x[0]}><span>{x[0]}</span><strong>{x[1]}</strong><small>{x[2]}</small></article>)}</div>}

@@ -1,0 +1,1 @@
+export const settingsData={title:"Settings",description:"A controlled Mayport administration module with role-restricted access and auditable actions.",items:["Company profile","Forms","Notifications","Retention"]};

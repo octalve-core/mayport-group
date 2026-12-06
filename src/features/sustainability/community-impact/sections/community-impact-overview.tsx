@@ -1,0 +1,1 @@
+import{communityImpactData}from"../data";export function CommunityImpactOverview(){return <section className="title-stage section"><div className="shell"><h1>{communityImpactData.title}</h1><p>{communityImpactData.summary}</p></div></section>}

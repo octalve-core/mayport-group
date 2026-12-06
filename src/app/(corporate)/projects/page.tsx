@@ -1,0 +1,1 @@
+import type{Metadata}from"next";import{ProjectsPage}from"@/src/features/projects/overview/page";import{projectsData}from"@/src/features/projects/overview/data";export const metadata:Metadata={title:projectsData.title,description:projectsData.summary};export default function Page(){return <ProjectsPage/>}

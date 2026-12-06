@@ -1,0 +1,1 @@
+import type{Metadata}from"next";import{CertificationsPage}from"@/src/features/company/certifications/page";import{certificationsData}from"@/src/features/company/certifications/data";export const metadata:Metadata={title:certificationsData.title,description:certificationsData.summary};export default function Page(){return <CertificationsPage/>}

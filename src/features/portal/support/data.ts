@@ -1,0 +1,1 @@
+export const supportData={title:"Support",description:"A secure staff workspace module for company information, resources and assigned activity.",items:["IT request","Administration request","Facilities request","My requests"]};

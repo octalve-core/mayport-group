@@ -1,0 +1,1 @@
+import{mediaData}from"../data";export function MediaOverview(){return <section className="title-stage section"><div className="shell"><h1>{mediaData.title}</h1><p>{mediaData.summary}</p></div></section>}

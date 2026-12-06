@@ -1,0 +1,1 @@
+import{sustainabilityData}from"../data";export function SustainabilityHero(){return <section className="inner-hero" style={{backgroundImage:"linear-gradient(180deg,rgba(2,17,32,.25),rgba(2,17,32,.68)),url("+sustainabilityData.hero+")"}}><div className="shell"><p>{sustainabilityData.eyebrow}</p><span>Explore ↓</span></div></section>}

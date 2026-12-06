@@ -1,0 +1,1 @@
+export const documentsData={title:"Documents",description:"A secure staff workspace module for company information, resources and assigned activity.",items:["Policies","Assigned documents","Forms","Download centre"]};

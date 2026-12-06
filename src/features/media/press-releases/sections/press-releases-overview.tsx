@@ -1,0 +1,1 @@
+import{pressReleasesData}from"../data";export function PressReleasesOverview(){return <section className="title-stage section"><div className="shell"><h1>{pressReleasesData.title}</h1><p>{pressReleasesData.summary}</p></div></section>}

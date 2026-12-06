@@ -1,0 +1,2 @@
+import{requireRole}from"../lib/auth/session";import{WorkspaceShell}from"../components/workspace-shell";import{AdminDashboardPage}from"@/src/features/admin/dashboard/page";
+export default async function Admin(){const s=await requireRole(["super_admin","corporate_admin","editor","approver","hr_admin","hse_officer","operations_editor","enquiry_officer","auditor"]);return <WorkspaceShell mode="admin" name={s.name} role={s.role}><AdminDashboardPage name={s.name}/></WorkspaceShell>}

@@ -1,0 +1,1 @@
+import type{Metadata}from"next";import{DocumentsPage}from"@/src/features/media/documents/page";import{documentsData}from"@/src/features/media/documents/data";export const metadata:Metadata={title:documentsData.title,description:documentsData.summary};export default function Page(){return <DocumentsPage/>}

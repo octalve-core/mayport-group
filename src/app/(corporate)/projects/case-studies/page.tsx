@@ -1,0 +1,1 @@
+import type{Metadata}from"next";import{CaseStudiesPage}from"@/src/features/projects/case-studies/page";import{caseStudiesData}from"@/src/features/projects/case-studies/data";export const metadata:Metadata={title:caseStudiesData.title,description:caseStudiesData.summary};export default function Page(){return <CaseStudiesPage/>}

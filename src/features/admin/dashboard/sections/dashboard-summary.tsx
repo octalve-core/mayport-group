@@ -1,0 +1,1 @@
+import{dashboardMetrics}from"../data";export function DashboardSummary(){return <div className="metric-grid">{dashboardMetrics.map(x=><article key={x.label}><span>{x.label}</span><strong>{x.value}</strong><small>{x.detail}</small></article>)}</div>}

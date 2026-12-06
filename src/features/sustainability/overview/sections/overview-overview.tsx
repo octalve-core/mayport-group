@@ -1,0 +1,1 @@
+import{sustainabilityData}from"../data";export function SustainabilityOverview(){return <section className="title-stage section"><div className="shell"><h1>{sustainabilityData.title}</h1><p>{sustainabilityData.summary}</p></div></section>}

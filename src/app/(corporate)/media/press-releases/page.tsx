@@ -1,0 +1,1 @@
+import type{Metadata}from"next";import{PressReleasesPage}from"@/src/features/media/press-releases/page";import{pressReleasesData}from"@/src/features/media/press-releases/data";export const metadata:Metadata={title:pressReleasesData.title,description:pressReleasesData.summary};export default function Page(){return <PressReleasesPage/>}

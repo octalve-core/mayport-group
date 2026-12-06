@@ -1,0 +1,1 @@
+import type{Metadata}from"next";import{ValuesPage}from"@/src/features/company/values/page";import{valuesData}from"@/src/features/company/values/data";export const metadata:Metadata={title:valuesData.title,description:valuesData.summary};export default function Page(){return <ValuesPage/>}

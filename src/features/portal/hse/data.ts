@@ -1,0 +1,1 @@
+export const hseData={title:"Hse",description:"A secure staff workspace module for company information, resources and assigned activity.",items:["Safety alerts","Toolbox talks","Incident reporting","Emergency contacts"]};

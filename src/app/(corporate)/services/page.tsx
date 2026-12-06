@@ -1,0 +1,1 @@
+import type{Metadata}from"next";import{ServicesPage}from"@/src/features/services/overview/page";import{servicesData}from"@/src/features/services/overview/data";export const metadata:Metadata={title:servicesData.title,description:servicesData.summary};export default function Page(){return <ServicesPage/>}

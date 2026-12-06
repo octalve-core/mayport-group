@@ -1,0 +1,1 @@
+import{Header}from"@/src/app/components/header";import{Footer}from"@/src/app/components/footer";export default function CorporateLayout({children}:{children:React.ReactNode}){return <><Header/>{children}<Footer/></>}

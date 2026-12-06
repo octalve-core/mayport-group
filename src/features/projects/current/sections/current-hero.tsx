@@ -1,0 +1,1 @@
+import Link from"next/link";import{currentData}from"../data";export function CurrentHero(){return <section className="inner-hero" style={{backgroundImage:"linear-gradient(180deg,rgba(2,17,32,.18),rgba(2,17,32,.72)),url("+currentData.hero+")"}}><div className="shell"><p>{currentData.eyebrow}</p><Link href="#page-overview">Explore ↓</Link></div></section>}

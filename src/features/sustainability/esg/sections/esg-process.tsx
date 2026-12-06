@@ -1,0 +1,1 @@
+import{esgData}from"../data";import{EsgProcessStep}from"../components/esg-process-step";export function EsgProcess(){return <section className="section process-section"><div className="shell"><p className="eyebrow">Our process</p><h2>A clear route to reliable outcomes.</h2><ol>{esgData.process.map((x,i)=><EsgProcessStep title={x} index={i} key={x}/>)}</ol></div></section>}

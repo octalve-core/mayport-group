@@ -1,0 +1,1 @@
+import{calibrationTechnicalData}from"../data";export function CalibrationTechnicalOverview(){return <section className="title-stage section"><div className="shell"><h1>{calibrationTechnicalData.title}</h1><p>{calibrationTechnicalData.summary}</p></div></section>}

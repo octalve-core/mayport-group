@@ -1,0 +1,1 @@
+import{localContentData}from"../data";export function LocalContentHero(){return <section className="inner-hero" style={{backgroundImage:"linear-gradient(180deg,rgba(2,17,32,.25),rgba(2,17,32,.68)),url("+localContentData.hero+")"}}><div className="shell"><p>{localContentData.eyebrow}</p><span>Explore ↓</span></div></section>}

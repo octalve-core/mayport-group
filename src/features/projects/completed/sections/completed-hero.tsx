@@ -1,0 +1,1 @@
+import Link from"next/link";import{completedData}from"../data";export function CompletedHero(){return <section className="inner-hero" style={{backgroundImage:"linear-gradient(180deg,rgba(2,17,32,.18),rgba(2,17,32,.72)),url("+completedData.hero+")"}}><div className="shell"><p>{completedData.eyebrow}</p><Link href="#page-overview">Explore ↓</Link></div></section>}

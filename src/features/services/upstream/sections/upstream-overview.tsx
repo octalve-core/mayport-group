@@ -1,0 +1,1 @@
+import{upstreamData}from"../data";export function UpstreamOverview(){return <section id="page-overview" className="title-stage section"><div className="shell"><h1 style={{backgroundImage:"url("+upstreamData.hero+")"}}>{upstreamData.title}</h1><p>{upstreamData.summary}</p></div></section>}

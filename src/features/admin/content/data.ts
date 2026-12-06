@@ -1,0 +1,1 @@
+export const contentData={title:"Content",description:"A controlled Mayport administration module with role-restricted access and auditable actions.",items:["Pages","Homepage stories","Navigation","SEO metadata"]};

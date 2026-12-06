@@ -1,0 +1,1 @@
+import{marineOffshoreData}from"../data";export function MarineOffshoreOverview(){return <section className="title-stage section"><div className="shell"><h1>{marineOffshoreData.title}</h1><p>{marineOffshoreData.summary}</p></div></section>}

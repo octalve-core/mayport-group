@@ -1,0 +1,1 @@
+import type{Metadata}from"next";import{MediaPage}from"@/src/features/media/overview/page";import{mediaData}from"@/src/features/media/overview/data";export const metadata:Metadata={title:mediaData.title,description:mediaData.summary};export default function Page(){return <MediaPage/>}

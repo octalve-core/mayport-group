@@ -1,0 +1,1 @@
+export const trainingData={title:"Training",description:"A secure staff workspace module for company information, resources and assigned activity.",items:["Assigned learning","HSE modules","Technical learning","Completion history"]};

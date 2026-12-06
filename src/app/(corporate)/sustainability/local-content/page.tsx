@@ -1,0 +1,1 @@
+import type{Metadata}from"next";import{LocalContentPage}from"@/src/features/sustainability/local-content/page";import{localContentData}from"@/src/features/sustainability/local-content/data";export const metadata:Metadata={title:localContentData.title,description:localContentData.summary};export default function Page(){return <LocalContentPage/>}

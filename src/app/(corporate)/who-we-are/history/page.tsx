@@ -1,0 +1,1 @@
+import type{Metadata}from"next";import{HistoryPage}from"@/src/features/company/history/page";import{historyData}from"@/src/features/company/history/data";export const metadata:Metadata={title:historyData.title,description:historyData.summary};export default function Page(){return <HistoryPage/>}

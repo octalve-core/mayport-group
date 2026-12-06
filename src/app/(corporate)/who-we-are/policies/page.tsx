@@ -1,0 +1,1 @@
+import type{Metadata}from"next";import{PoliciesPage}from"@/src/features/company/policies/page";import{policiesData}from"@/src/features/company/policies/data";export const metadata:Metadata={title:policiesData.title,description:policiesData.summary};export default function Page(){return <PoliciesPage/>}

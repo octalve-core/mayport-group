@@ -1,0 +1,1 @@
+import{documentsData}from"../data";export function DocumentsOverview(){return <section id="page-overview" className="title-stage section"><div className="shell"><h1 style={{backgroundImage:"url("+documentsData.hero+")"}}>{documentsData.title}</h1><p>{documentsData.summary}</p></div></section>}

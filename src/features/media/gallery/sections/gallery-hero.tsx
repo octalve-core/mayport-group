@@ -1,0 +1,1 @@
+import Link from"next/link";import{galleryData}from"../data";export function GalleryHero(){return <section className="inner-hero" style={{backgroundImage:"linear-gradient(180deg,rgba(2,17,32,.18),rgba(2,17,32,.72)),url("+galleryData.hero+")"}}><div className="shell"><p>{galleryData.eyebrow}</p><Link href="#page-overview">Explore ↓</Link></div></section>}

@@ -1,0 +1,1 @@
+export const careersData={title:"Careers",description:"A controlled Mayport administration module with role-restricted access and auditable actions.",items:["Vacancies","Applications","Shortlists","Response templates"]};

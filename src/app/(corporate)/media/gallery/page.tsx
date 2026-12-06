@@ -1,0 +1,1 @@
+import type{Metadata}from"next";import{GalleryPage}from"@/src/features/media/gallery/page";import{galleryData}from"@/src/features/media/gallery/data";export const metadata:Metadata={title:galleryData.title,description:galleryData.summary};export default function Page(){return <GalleryPage/>}

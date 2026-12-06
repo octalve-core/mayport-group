@@ -1,0 +1,1 @@
+import type{Metadata}from"next";import{EnvironmentPage}from"@/src/features/sustainability/environment/page";import{environmentData}from"@/src/features/sustainability/environment/data";export const metadata:Metadata={title:environmentData.title,description:environmentData.summary};export default function Page(){return <EnvironmentPage/>}

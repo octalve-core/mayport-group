@@ -1,0 +1,1 @@
+export const enquiriesData={title:"Enquiries",description:"A controlled Mayport administration module with role-restricted access and auditable actions.",items:["New","Reviewing","Contacted","Closed"]};

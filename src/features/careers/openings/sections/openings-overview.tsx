@@ -1,0 +1,1 @@
+import{openingsData}from"../data";export function OpeningsOverview(){return <section id="page-overview" className="title-stage section"><div className="shell"><h1 style={{backgroundImage:"url("+openingsData.hero+")"}}>{openingsData.title}</h1><p>{openingsData.summary}</p></div></section>}

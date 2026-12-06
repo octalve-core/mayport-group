@@ -1,0 +1,1 @@
+import type{Metadata}from"next";import{EsgPage}from"@/src/features/sustainability/esg/page";import{esgData}from"@/src/features/sustainability/esg/data";export const metadata:Metadata={title:esgData.title,description:esgData.summary};export default function Page(){return <EsgPage/>}

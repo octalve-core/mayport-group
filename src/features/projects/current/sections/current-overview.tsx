@@ -1,0 +1,1 @@
+import{currentData}from"../data";export function CurrentOverview(){return <section id="page-overview" className="title-stage section"><div className="shell"><h1 style={{backgroundImage:"url("+currentData.hero+")"}}>{currentData.title}</h1><p>{currentData.summary}</p></div></section>}

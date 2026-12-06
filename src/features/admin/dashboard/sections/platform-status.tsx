@@ -1,0 +1,1 @@
+export function PlatformStatus(){return <section><h2>Platform status</h2><p><b className="status-dot"/> Public website operational</p><p><b className="status-dot"/> Forms receiving submissions</p><p><b className="status-dot"/> Backup policy active</p></section>}
