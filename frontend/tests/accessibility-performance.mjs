@@ -11,11 +11,11 @@ try {
   const context=await browser.newContext({viewport,reducedMotion:"reduce"});
   // Local deterministic fixture; external stock media excluded from timing.
   await context.route("https://images.unsplash.com/**",route=>route.abort());
+  await context.addInitScript({path:axePath});
   for(const path of ["/","/who-we-are","/services","/services/upstream","/sustainability","/careers/openings","/contact/enquiry","/sign-in"]){
    const page=await context.newPage();
    const response=await page.goto(base+path,{waitUntil:"load"});
    assert.equal(response.status(),200,path);
-   await page.addScriptTag({path:axePath});
    const audit=await page.evaluate(async()=>{const a=await window.axe.run({runOnly:{type:"tag",values:["wcag2a","wcag2aa","wcag21a","wcag21aa"]}});return a.violations.map(v=>({id:v.id,impact:v.impact,nodes:v.nodes.map(n=>n.target.join(" ")).slice(0,8),count:v.nodes.length}));});
    const perf=await page.evaluate(()=>{const n=performance.getEntriesByType("navigation")[0];return {domContentLoaded:Math.round(n.domContentLoadedEventEnd),load:Math.round(n.loadEventEnd),transferBytes:n.transferSize};});
    assert.ok(perf.load>0&&perf.load<15000,"Local load regression "+path);
