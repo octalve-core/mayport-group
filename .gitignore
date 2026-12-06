@@ -11,3 +11,4 @@ coverage
 *.before-*.ts
 *.before-*.tsx
 .DS_Store
+next-env.d.ts
