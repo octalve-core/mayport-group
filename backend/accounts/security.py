@@ -65,7 +65,7 @@ def throttle(request, scope, identifier=None):
 
 
 def role_binding(user):
-    return f"{user.role}:{int(user.is_staff)}:{int(user.is_superuser)}"
+    return f"{user.role}:{int(user.is_staff)}:{int(user.is_superuser)}:{user.department}"
 
 
 def establish_session(request, user, credential=None):

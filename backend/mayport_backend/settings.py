@@ -97,7 +97,7 @@ REST_FRAMEWORK = {
     "DEFAULT_AUTHENTICATION_CLASSES": ["rest_framework.authentication.SessionAuthentication"],
     "DEFAULT_PERMISSION_CLASSES": ["rest_framework.permissions.IsAuthenticated"],
     "DEFAULT_RENDERER_CLASSES": ["rest_framework.renderers.JSONRenderer"],
-    "DEFAULT_PARSER_CLASSES": ["rest_framework.parsers.JSONParser"],
+    "DEFAULT_PARSER_CLASSES": ["business.parsers.BoundedJSONParser"],
 }
 MAYPORT_AUTH_ENABLED = env.bool("MAYPORT_AUTH_ENABLED", default=False)
 MAYPORT_RP_ID = env.str("MAYPORT_RP_ID", default="")

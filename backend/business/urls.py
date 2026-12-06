@@ -12,6 +12,7 @@ urlpatterns=[
     path("content/<uuid:pk>/revisions/",views.content_revisions),
     path("content/<uuid:pk>/actions/",views.content_action),
     path("staff/resources/",views.staff_resources),
+    path("staff/resources/<slug:slug>/",views.staff_detail),
     path("enquiries/",views.enquiries),
     path("enquiries/<uuid:pk>/",views.enquiry_detail),
     path("applications/",views.applications),

@@ -11,7 +11,7 @@ from rest_framework.permissions import BasePermission, IsAuthenticated
 from rest_framework.response import Response
 from accounts.policy import allowed
 from .models import Content, Revision, Enquiry, Application, Asset, Notification, BusinessEvent
-from .policy import KINDS, content_scope, scoped, global_admin, DEPARTMENTS, locked_actor
+from .policy import KINDS, content_scope, scoped, global_admin, DEPARTMENTS, locked_actor, can_draft, can_review
 from .serializers import (CreateContent, ReviseContent, ContentAction, PageQuery, EnquiryChange,
                           ApplicationChange, RegisterAsset, StrictSerializer)
 from .services import (create_content, revise_content, transition_content, published_revisions,
@@ -50,8 +50,10 @@ def content_record(obj):
             "updated_at":obj.updated_at}
 
 
-def revision_record(row, private=False):
+def revision_record(row, private=False, summary_only=False):
     payload={"title":row.title,"summary":row.summary,"body":row.body,"closes_at":row.closes_at,"revision":row.number}
+    if summary_only:
+        payload.pop("body")
     if private:
         payload.update({"author_id":str(row.author_id),"created_at":row.created_at})
     else:
@@ -92,7 +94,7 @@ def public_queryset(kind):
 @authentication_classes([])
 @permission_classes([BusinessEnabled])
 def public_content(request,kind):
-    return page_response(request,public_queryset(kind),revision_record,("-item__published_at","-id"))
+    return page_response(request,public_queryset(kind),lambda row:revision_record(row,summary_only=True),("-item__published_at","-id"))
 
 
 @never_cache
@@ -109,6 +111,8 @@ def public_detail(request,kind,slug):
 def content_collection(request):
     if request.method == "POST":
         return Response(content_record(create_content(request,validated(CreateContent,request.data))),status=201)
+    if not can_review(request.user) and not any(can_draft(request.user,kind) for kind in KINDS):
+        raise PermissionDenied()
     return page_response(request,content_scope(Content.objects.all(),request.user),content_record,("-updated_at","-id"))
 
 
@@ -142,6 +146,10 @@ def content_action(request,pk):
 @api_view(["GET"])
 @permission_classes([BusinessEnabled,IsAuthenticated])
 def staff_resources(request):
+    return page_response(request,staff_queryset(request),lambda row:revision_record(row,summary_only=True),("-item__published_at","-id"))
+
+
+def staff_queryset(request):
     require_capability(request,"staff.read")
     qs=published_revisions(staff=True)
     if not global_admin(request.user):
@@ -149,7 +157,14 @@ def staff_resources(request):
         if request.user.department in DEPARTMENTS:
             departments.append(request.user.department)
         qs=qs.filter(item__department__in=departments)
-    return page_response(request,qs,revision_record,("-item__published_at","-id"))
+    return qs
+
+
+@never_cache
+@api_view(["GET"])
+@permission_classes([BusinessEnabled,IsAuthenticated])
+def staff_detail(request,slug):
+    return Response(revision_record(get_object_or_404(staff_queryset(request),item__slug=slug)))
 
 
 @never_cache
@@ -194,7 +209,6 @@ def application_detail(request,pk):
 def assets(request):
     if request.method=="POST":
         return Response(asset_record(register_asset(request,validated(RegisterAsset,request.data))),status=201)
-    from .policy import can_draft
     permitted=[kind for kind in ("media","document","staff") if can_draft(request.user,kind)]
     if not permitted:
         raise PermissionDenied()
@@ -210,7 +224,7 @@ def notification_record(obj):
 @permission_classes([BusinessEnabled,IsAuthenticated])
 def notifications(request):
     require_capability(request,"staff.read")
-    return page_response(request,Notification.objects.filter(recipient=request.user),notification_record)
+    return page_response(request,scoped(Notification.objects.filter(recipient=request.user),request.user),notification_record)
 
 
 @never_cache
@@ -222,7 +236,7 @@ def notification_read(request,pk):
         actor=locked_actor(request)
         if not allowed(actor,"staff.read"):
             raise PermissionDenied()
-        obj=get_object_or_404(Notification.objects.select_for_update().filter(recipient=actor),pk=pk)
+        obj=get_object_or_404(scoped(Notification.objects.select_for_update().filter(recipient=actor),actor),pk=pk)
         if obj.read_at is None:
             obj.read_at=timezone.now()
             obj.save(update_fields=["read_at"])

@@ -42,7 +42,7 @@ class FoundationTests(TestCase):
         self.client.force_login(user)
         session = self.client.session
         session['security_stamp'] = str(user.security_stamp)
-        session['role_binding'] = 'staff:0:0'
+        session['role_binding'] = 'staff:0:0:'
         session.save()
         response = self.client.get("/api/v1/accounts/me/")
         self.assertEqual(response.status_code, 200)

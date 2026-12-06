@@ -19,6 +19,8 @@ class Content(models.Model):
         constraints = [
             models.UniqueConstraint(fields=["kind", "slug"], name="biz_content_kind_slug"),
             models.CheckConstraint(condition=models.Q(kind__in=["page","service","project","news","media","document","vacancy","staff"]), name="biz_content_kind_valid"),
+            models.CheckConstraint(condition=models.Q(department__in=["corporate","communications","operations","hse","hr","procurement","general"]) | models.Q(kind="staff", department="all-staff"), name="biz_content_department_valid"),
+            models.CheckConstraint(condition=~models.Q(kind="vacancy") | models.Q(department="hr"), name="biz_vacancy_hr_only"),
             models.CheckConstraint(condition=models.Q(state__in=["draft","review","approved","published","archived"]), name="biz_content_state_valid"),
             models.CheckConstraint(condition=models.Q(revision__gte=1, version__gte=1), name="biz_content_versions_positive"),
             models.CheckConstraint(condition=models.Q(published_version__isnull=True, published_at__isnull=True) | models.Q(published_version__isnull=False, published_version__gte=1, published_version__lte=models.F("revision"), published_at__isnull=False), name="biz_content_publication_valid"),
@@ -40,6 +42,7 @@ class Revision(models.Model):
     class Meta:
         constraints = [
             models.UniqueConstraint(fields=["item","number"], name="biz_revision_item_number"),
+            models.UniqueConstraint(fields=["item","id"], name="biz_revision_item_id"),
             models.CheckConstraint(condition=models.Q(number__gte=1), name="biz_revision_positive"),
         ]
 
@@ -108,6 +111,7 @@ class Asset(models.Model):
 
 
 class Notification(models.Model):
+    department = models.CharField(max_length=120, db_index=True)
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
     recipient = models.ForeignKey("accounts.User", on_delete=models.PROTECT, related_name="business_notifications")
     action = models.CharField(max_length=40)

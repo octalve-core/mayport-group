@@ -41,7 +41,7 @@ class SecurityTests(TestCase):
         self.browser.force_login(self.admin)
         session = self.browser.session
         session["security_stamp"] = str(self.admin.security_stamp)
-        session["role_binding"] = "super_admin:1:1"
+        session["role_binding"] = "super_admin:1:1:"
         session.save()
         self.assertEqual(self.browser.get("/api/v1/accounts/me/").status_code, 403)
 

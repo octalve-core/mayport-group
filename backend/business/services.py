@@ -19,8 +19,8 @@ def event(request, action, kind, object_id, revision=None, actor=None, *, depart
                                  revision=revision, request_id=getattr(request,"request_id",None))
 
 
-def notify(recipient_id, action, object_id):
-    Notification.objects.create(recipient_id=recipient_id,action=action,object_id=object_id)
+def notify(recipient_id, action, object_id, department):
+    Notification.objects.create(recipient_id=recipient_id,action=action,object_id=object_id,department=department)
 
 
 def snapshot_data(data,kind):
@@ -90,7 +90,7 @@ def transition_content(request,pk,data):
         item.state = "review"
         reviewers = User.objects.filter(is_active=True,role=User.Role.APPROVER,department=item.department).exclude(pk=revision.author_id)
         for recipient in reviewers.values_list("pk",flat=True):
-            notify(recipient,"content_review_requested",item.pk)
+            notify(recipient,"content_review_requested",item.pk,item.department)
     else:
         if not can_review(actor) or actor.pk == revision.author_id:
             raise PermissionDenied("A distinct authorised reviewer is required.")
@@ -110,7 +110,7 @@ def transition_content(request,pk,data):
             item.published_at = None
         else:
             raise Conflict()
-        notify(revision.author_id,"content_"+action,item.pk)
+        notify(revision.author_id,"content_"+action,item.pk,item.department)
     item.version += 1
     item.save()
     event(request,"content_"+action,"content",item.pk,item.revision,actor,department=item.department)
@@ -139,7 +139,7 @@ def change_enquiry(request,pk,data):
                 raise ValidationError("Assignee is not eligible for this department.")
         obj.assignee = assignee
         if assignee:
-            notify(assignee.pk,"enquiry_assigned",obj.pk)
+            notify(assignee.pk,"enquiry_assigned",obj.pk,obj.department)
     if "status" in data:
         transitions={"new":{"in_progress"},"in_progress":{"resolved"},"resolved":{"in_progress","closed"},"closed":set()}
         if data["status"] not in transitions[obj.status]:
