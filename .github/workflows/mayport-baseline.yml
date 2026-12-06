@@ -1,0 +1,39 @@
+name: Mayport baseline
+on:
+  push:
+    branches: [development/full-platform-integration]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: mayport-baseline-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  frontend:
+    name: Existing frontend verification
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      NEXT_TELEMETRY_DISABLED: '1'
+      CI: 'true'
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Set up Node
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22.16.0'
+      - name: Install declared package manager
+        run: npm install --global pnpm@11.19.0
+      - name: Report versions
+        run: node --version && pnpm --version
+      - name: Install locked dependencies
+        run: pnpm install --frozen-lockfile
+      - name: Generate Next.js types
+        run: pnpm exec next typegen
+      - name: Verify unchanged application
+        run: pnpm check
