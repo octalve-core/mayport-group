@@ -1,0 +1,18 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+import {allowedRoute,allowedSetCookie,selectedCookies} from "../src/lib/django/policy.ts";
+const q=(value="")=>new URLSearchParams(value);
+test("gateway permits only known methods and routes",()=>{
+ assert.equal(allowedRoute("POST",["auth","login"],q()),true);
+ assert.equal(allowedRoute("GET",["business","content"],q("page=2")),true);
+ for(const [method,parts,query] of [["DELETE",["business","content"],""],["GET",["admin"],""],["GET",["auth","../accounts"],""],["GET",["business","content"],"url=https://example.com"],["GET",["business","content"],"page=2&page=3"],["POST",["auth","login"],"page=1"],["GET",["business","public","content","staff"],""]])assert.equal(allowedRoute(method,parts,q(query)),false);
+});
+test("legacy and unrelated cookies never reach Django",()=>{
+ assert.equal(selectedCookies("mayport_session=old; __Host-mayport_django_session=valid; unrelated=secret; __Host-mayport_csrf=token",true),"__Host-mayport_django_session=valid; __Host-mayport_csrf=token");
+ assert.equal(selectedCookies("mayport_django_session=insecure; __Host-mayport_django_session=valid",true),"__Host-mayport_django_session=valid");
+});
+test("cookie relay rejects domain, missing secure and unexpected names",()=>{
+ const valid="__Host-mayport_django_session=abc; Path=/; Secure; HttpOnly; SameSite=Lax";
+ assert.equal(allowedSetCookie(valid,true),true);
+ for(const value of [valid+"; Domain=example.com",valid.replace("; Secure",""),valid.replace("; HttpOnly",""),valid.replace("__Host-mayport_django_session","mayport_session")])assert.equal(allowedSetCookie(value,true),false);
+});

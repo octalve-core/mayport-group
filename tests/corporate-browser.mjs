@@ -70,6 +70,7 @@ try {
   await desktop.waitForURL("**/contact/enquiry?type=vendor");
   await desktop.waitForFunction(()=>document.querySelector('select[name="type"]')?.value==="vendor");
   // Intercept the frontend submission; do not write to a database.
+  await desktop.route("**/api/platform/business/public/intake/csrf", route=>route.fulfill({status:200,contentType:"application/json",body:JSON.stringify({csrf_token:"a".repeat(64),privacy_version:"test"})}));
   await desktop.route("**/api/enquiries", route=>route.fulfill({status:201,contentType:"application/json",body:JSON.stringify({ok:true,reference:"ENQ-TEST-001"})}));
   await desktop.locator('input[name="name"]').fill("Browser Test");
   await desktop.locator('input[name="email"]').fill("test@example.invalid");

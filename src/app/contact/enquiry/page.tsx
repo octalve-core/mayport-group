@@ -1,6 +1,7 @@
 "use client";
 import { FormEvent, useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import { platform } from "@/src/lib/django/client";
 import { Header } from "../../components/header";
 import { Footer } from "../../components/footer";
 import { Turnstile } from "@/src/components/security/turnstile";
@@ -26,12 +27,14 @@ export default function Enquiry() {
     setReference("");
     const form = e.currentTarget;
     const data = Object.fromEntries(new FormData(form));
-    data.turnstileToken = data["cf-turnstile-response"];
+
     try {
+      if(data.companyWebsite){setState("error");return;}
+      const token = await platform<{csrf_token:string;privacy_version:string}>("business/public/intake/csrf");
       const response = await fetch("/api/enquiries", {
         method: "POST",
-        headers: { "content-type": "application/json" },
-        body: JSON.stringify(data),
+        headers: { "content-type": "application/json", "x-csrftoken": token.csrf_token },
+        body: JSON.stringify({name:data.name,email:data.email,phone:data.phone,organisation:data.organisation,category:data.type,message:data.message,privacy_version:token.privacy_version,turnstile_token:data["cf-turnstile-response"]||""}),
       });
       if (!response.ok) { setState("error"); return; }
       const result = await response.json() as { reference?: unknown };
