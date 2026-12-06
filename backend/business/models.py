@@ -130,3 +130,19 @@ class BusinessEvent(models.Model):
     revision = models.PositiveIntegerField(null=True, blank=True)
     request_id = models.UUIDField(null=True, blank=True)
     created_at = models.DateTimeField(auto_now_add=True, db_index=True)
+
+
+class LegacyImportReceipt(models.Model):
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    source_table = models.CharField(max_length=40)
+    source_id = models.UUIDField()
+    source_sha256 = models.CharField(max_length=64)
+    source_reference = models.CharField(max_length=40, blank=True)
+    source_consent_at = models.DateTimeField(null=True, blank=True)
+    import_actor = models.ForeignKey("accounts.User", on_delete=models.PROTECT)
+    imported_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(fields=["source_table","source_id"],name="biz_legacy_source_unique"),
+        ]
