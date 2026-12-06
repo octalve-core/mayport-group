@@ -33,6 +33,8 @@ const groups = [
       ["Current projects", "/projects/current"],
       ["Completed projects", "/projects/completed"],
       ["Case studies", "/projects/case-studies"],
+      ["Project locations", "/projects/locations"],
+      ["Sustainability overview", "/sustainability"],
       ["Health & safety", "/sustainability/health-safety"],
       ["Environment", "/sustainability/environment"],
       ["Community impact", "/sustainability/community-impact"],
@@ -68,7 +70,7 @@ const groups = [
 ];
 export function Footer() {
   return (
-    <footer>
+    <footer className="mp-corporate-footer">
       <div className="shell">
         <div className="footer-intro">
           <div>
@@ -98,7 +100,7 @@ export function Footer() {
         <div className="footer-directory">
           {groups.map((group) => (
             <div key={group.title}>
-              <h4>{group.title}</h4>
+              <h2>{group.title}</h2>
               {group.links.map(([label, href]) => (
                 <Link key={`${href}-${label}`} href={href}>
                   {label}
@@ -126,7 +128,7 @@ export function Footer() {
           </div>
         </div>
         <div className="footer-utility">
-          <nav>
+          <nav aria-label="Website policies">
             <Link href="/site-map">Site map</Link>
             <Link href="/accessibility">Accessibility</Link>
             <Link href="/terms">Terms of use</Link>
@@ -139,17 +141,7 @@ export function Footer() {
           <span>
             © 2026 Mayport Oil & Gas Company Limited. All rights reserved.
           </span>
-          <div>
-            <Link href="https://www.facebook.com/" aria-label="Facebook">
-              Facebook
-            </Link>
-            <Link href="https://www.instagram.com/" aria-label="Instagram">
-              Instagram
-            </Link>
-            <Link href="https://www.linkedin.com/" aria-label="LinkedIn">
-              LinkedIn
-            </Link>
-          </div>
+          <Link href="/contact">Contact Mayport →</Link>
         </div>
       </div>
     </footer>

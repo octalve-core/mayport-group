@@ -5,7 +5,7 @@ import { HomeAssurance } from "./sections/home-assurance";
 import { HomeNews } from "./sections/home-news";
 export function HomePage() {
   return (
-    <main>
+    <main id="mayport-content" tabIndex={-1}>
       <HeroCarousel />
       <HomeIntroduction />
       <HomeCapabilities />

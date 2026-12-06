@@ -24,7 +24,7 @@ export default function Enquiry() {
   return (
     <>
       <Header />
-      <main className="form-page section">
+      <main id="mayport-content" tabIndex={-1} className="form-page section">
         <div className="shell form-layout">
           <div>
             <p className="eyebrow">Secure enquiry</p>
