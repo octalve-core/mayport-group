@@ -33,9 +33,12 @@ export async function relay(request:Request,parts:string[]){
   for(const value of upstream.headers.getSetCookie())if(allowedSetCookie(value,config.secure))out.append("Set-Cookie",value);
   const retry=upstream.headers.get("retry-after");if(retry&&/^\d{1,8}$/.test(retry))out.set("Retry-After",retry);
   if(!upstream.headers.get("content-type")?.startsWith("application/json")||upstream.status>=500)return new Response(JSON.stringify({detail:"Service temporarily unavailable."}),{status:upstream.status>=500?503:upstream.status,headers:out});
-  const text=await upstream.text();
-  if(text.length>4_000_000)return failure(503);
-  JSON.parse(text);
+  const reader=upstream.body?.getReader();
+  if(!reader)return failure(503);
+  const chunks:Uint8Array[]=[];let size=0;
+  try{for(;;){const {done,value}=await reader.read();if(done)break;size+=value.byteLength;if(size>4_000_000){await reader.cancel();return failure(503);}chunks.push(value);}}finally{reader.releaseLock();}
+  const bytes=new Uint8Array(size);let offset=0;for(const chunk of chunks){bytes.set(chunk,offset);offset+=chunk.byteLength;}
+  const text=new TextDecoder("utf-8",{fatal:true}).decode(bytes);JSON.parse(text);
   return new Response(text,{status:upstream.status,headers:out});
  }catch{return failure(503);}
 }

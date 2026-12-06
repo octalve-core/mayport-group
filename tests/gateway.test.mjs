@@ -16,3 +16,9 @@ test("cookie relay rejects domain, missing secure and unexpected names",()=>{
  assert.equal(allowedSetCookie(valid,true),true);
  for(const value of [valid+"; Domain=example.com",valid.replace("; Secure",""),valid.replace("; HttpOnly",""),valid.replace("__Host-mayport_django_session","mayport_session")])assert.equal(allowedSetCookie(value,true),false);
 });
+
+test("ambiguous traversal, invalid UUID and write query parameters are rejected",()=>{
+ for(const parts of [["auth","%2e%2e"],["business","content","not-a-uuid"],["business","staff","resources","a/b"],["business","content","a".repeat(161)]])assert.equal(allowedRoute("GET",parts,q()),false);
+ assert.equal(allowedRoute("GET",["business","content"],q("page=0")),false);
+ assert.equal(allowedRoute("GET",["business","content"],q("page=10001")),false);
+});
