@@ -4,7 +4,8 @@ from django.views.decorators.http import require_GET
 from rest_framework.decorators import api_view
 from rest_framework.response import Response
 from rest_framework.exceptions import PermissionDenied
-from accounts.policy import allowed
+from accounts.policy import allowed, ROLE_CAPABILITIES
+from business.policy import KINDS, can_draft, can_review, global_admin
 from accounts.models import SecurityEvent
 
 
@@ -23,6 +24,11 @@ def current_account(request):
         "id": str(request.user.pk),
         "name": request.user.name,
         "role": request.user.role,
+        "department": request.user.department,
+        "capabilities": sorted(ROLE_CAPABILITIES.get(request.user.role, ())),
+        "draft_kinds": [kind for kind in KINDS if can_draft(request.user,kind)],
+        "can_review": can_review(request.user),
+        "global_scope": global_admin(request.user),
     })
     response["Cache-Control"] = "no-store"
     return response

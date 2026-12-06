@@ -1,75 +1,44 @@
 "use client";
-import { FormEvent, useState } from "react";
+import {useState,type FormEvent} from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { Turnstile } from "@/src/components/security/turnstile";
-export default function SignIn() {
-  const [error, setError] = useState(""),
-    [busy, setBusy] = useState(false);
-  async function submit(e: FormEvent<HTMLFormElement>) {
-    e.preventDefault();
-    setBusy(true);
-    setError("");
-    const f = new FormData(e.currentTarget),
-      r = await fetch("/api/auth/sign-in", {
-        method: "POST",
-        headers: { "content-type": "application/json" },
-        body: JSON.stringify({
-          email: f.get("email"),
-          password: f.get("password"),
-          turnstileToken: f.get("cf-turnstile-response"),
-        }),
-      });
-    if (r.ok) {
-      location.assign("/admin");
-      return;
-    }
-    const d = await r.json().catch(() => ({ message: "Unable to sign in." }));
-    setError(d.message);
-    setBusy(false);
-  }
-  return (
-    <main className="auth-page">
-      <section>
-        <Image
-          src="/brand/mayport-logo.png"
-          alt="Mayport"
-          width={2048}
-          height={1066}
-        />
-        <p className="eyebrow">Secure access</p>
-        <h1>Company administration</h1>
-        <p>
-          Use your authorised Mayport credentials. Access is logged and
-          restricted by role.
-        </p>
-        <form onSubmit={submit}>
-          <label>
-            Email address
-            <input name="email" type="email" autoComplete="username" required />
-          </label>
-          <label>
-            Password
-            <input
-              name="password"
-              type="password"
-              autoComplete="current-password"
-              minLength={12}
-              required
-            />
-          </label>
-          <Turnstile />
-          {error && (
-            <p role="alert" className="form-error">
-              {error}
-            </p>
-          )}
-          <button disabled={busy}>
-            {busy ? "Verifying…" : "Sign in securely →"}
-          </button>
-        </form>
-        <Link href="/">← Return to website</Link>
-      </section>
-    </main>
-  );
+import {platform,PlatformError} from "@/src/lib/django/client";
+import type {Account} from "@/src/app/lib/auth/session";
+type Ceremony={status:string;challenge_id:string;public_key:unknown};
+type NativeCredential=PublicKeyCredential & {toJSON:()=>unknown};
+const webauthn=()=>PublicKeyCredential as unknown as {
+ parseRequestOptionsFromJSON:(input:unknown)=>PublicKeyCredentialRequestOptions;
+ parseCreationOptionsFromJSON:(input:unknown)=>PublicKeyCredentialCreationOptions;
+};
+export default function SignIn(){
+ const [mode,setMode]=useState<"login"|"enroll">("login");
+ const [busy,setBusy]=useState(false),[error,setError]=useState(""),[notice,setNotice]=useState("");
+ async function submit(e:FormEvent<HTMLFormElement>){
+  e.preventDefault();if(busy)return;setBusy(true);setError("");setNotice("");
+  const form=e.currentTarget;const values=new FormData(form);const password=values.get("password");
+  try{
+   const result=await platform<Ceremony>("auth/"+mode,"POST",mode==="login"?{email:values.get("email"),password}:{code:values.get("code"),password});
+   form.reset();
+   if(result.status==="passkey_required"){
+    if(!window.isSecureContext||typeof PublicKeyCredential==="undefined")throw new Error("Passkeys require a compatible browser and secure connection.");
+    const api=webauthn();
+    if(typeof api.parseRequestOptionsFromJSON!=="function"||typeof api.parseCreationOptionsFromJSON!=="function")throw new Error("Update your browser to use administrator passkeys.");
+    setNotice("Complete verification using your registered device or security key.");
+    const credential=await (mode==="login"?navigator.credentials.get({publicKey:api.parseRequestOptionsFromJSON(result.public_key)}):navigator.credentials.create({publicKey:api.parseCreationOptionsFromJSON(result.public_key)})) as NativeCredential|null;
+    if(!credential||typeof credential.toJSON!=="function")throw new Error("Passkey verification was not completed.");
+    const finish=await platform<Ceremony>("auth/"+mode+"/finish","POST",{challenge_id:result.challenge_id,credential:credential.toJSON()});
+    if(mode==="enroll"&&finish.status==="enrolled"){setMode("login");setNotice("Passkey enrolled. Sign in again with your password and passkey.");return;}
+    if(finish.status!=="authenticated")throw new Error("Authentication incomplete.");
+   }else if(result.status!=="authenticated")throw new Error("Authentication incomplete.");
+   const account=await platform<Account>("accounts/me");
+   location.assign(account.role==="staff"?"/portal":"/admin");
+  }catch(err){setError(err instanceof PlatformError?err.message:"Unable to complete sign-in or passkey verification. Try again or contact your authorised administrator.");setNotice("");}
+  finally{setBusy(false);}
+ }
+ return <main className="auth-page"><section><Image src="/brand/mayport-logo.png" alt="Mayport" width={2048} height={1066}/><p className="eyebrow">Mayport secure access</p><h1>{mode==="login"?"Welcome to your workspace":"Enrol your administrator passkey"}</h1><p>{mode==="login"?"Use your authorised company account. Privileged roles require an additional passkey.":"Use the single-use enrolment or recovery code provided by your authorised operator."}</p><form key={mode} onSubmit={submit}>
+ {mode==="login"?<label>Email address<input name="email" type="email" autoComplete="username" required maxLength={320}/></label>:<label>Enrolment code<input name="code" autoComplete="off" required maxLength={43} minLength={43}/></label>}
+ <label>Password<input name="password" type="password" autoComplete="current-password" required maxLength={1024}/></label>
+ {error&&<p role="alert" className="form-error">{error}</p>}{notice&&<p role="status">{notice}</p>}
+ <button disabled={busy}>{busy?"Verifying…":mode==="login"?"Sign in securely →":"Register passkey →"}</button></form>
+ <button type="button" disabled={busy} onClick={()=>{setMode(mode==="login"?"enroll":"login");setError("");setNotice("");}}>{mode==="login"?"Have an authorised enrolment code?":"Return to sign in"}</button><Link href="/">← Return to website</Link></section></main>;
 }
