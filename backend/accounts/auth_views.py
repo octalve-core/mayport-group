@@ -6,6 +6,7 @@ import uuid
 from datetime import timedelta
 
 from django.conf import settings
+from django.core.exceptions import RequestDataTooBig
 from django.contrib.auth import authenticate, logout
 from django.db import DatabaseError, IntegrityError, transaction
 from django.http import JsonResponse
@@ -21,7 +22,7 @@ from webauthn.helpers.structs import AuthenticatorSelectionCriteria, PublicKeyCr
 
 from .models import Ceremony, EnrollmentGrant, Passkey, User
 from .policy import privileged
-from .security import audit, digest, establish_session, fingerprint, invalidate, throttle
+from .security import audit, digest, establish_session, fingerprint, invalidate, role_binding, throttle
 
 
 def denied(status=403):
@@ -34,7 +35,7 @@ def payload(request, fields):
     try:
         raw = request.body
         data = json.loads(raw) if len(raw) <= 32768 else None
-    except (ValueError, UnicodeError):
+    except (ValueError, UnicodeError, RequestDataTooBig, RecursionError):
         return None
     return data if isinstance(data, dict) and set(data) == set(fields) else None
 
@@ -56,7 +57,7 @@ def valid_text(value, maximum):
 
 
 def password_binding(user):
-    return fingerprint("ceremony-password", user.password)
+    return fingerprint("ceremony-password-role", user.password + ":" + role_binding(user))
 
 
 def begin(request, user, purpose, options):
@@ -92,6 +93,8 @@ def sign_in(request):
     if not data or not valid_text(data["email"], 320) or not valid_text(data["password"], 1024):
         return denied(400)
     email = data["email"].strip().lower()
+    if not email or len(email) > 320:
+        return denied(400)
     limit = limited(request, "login", email)
     if limit:
         return limit
@@ -211,7 +214,7 @@ def finish(request, purpose):
             establish_session(request, user, credential)
             audit("passkey_login_success", actor=user.pk, subject=user.pk, request=request)
             return JsonResponse({"status": "authenticated"})
-        except (WebAuthnException, ValueError, TypeError, KeyError, IntegrityError):
+        except (WebAuthnException, ValueError, TypeError, KeyError, IntegrityError, OverflowError):
             audit("ceremony_denied", subject=user.pk, request=request)
             return denied()
 

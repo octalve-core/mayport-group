@@ -1,6 +1,8 @@
 from unittest.mock import patch
 from types import SimpleNamespace
-from django.test import Client, TestCase, override_settings
+from django.test import Client, TestCase, TransactionTestCase, override_settings
+from concurrent.futures import ThreadPoolExecutor
+from django.db import close_old_connections
 from django.utils import timezone
 from accounts.models import AuthThrottleBucket, Ceremony, Passkey, SecurityEvent, User
 from accounts.policy import allowed
@@ -39,6 +41,7 @@ class SecurityTests(TestCase):
         self.browser.force_login(self.admin)
         session = self.browser.session
         session["security_stamp"] = str(self.admin.security_stamp)
+        session["role_binding"] = "super_admin:1:1"
         session.save()
         self.assertEqual(self.browser.get("/api/v1/accounts/me/").status_code, 403)
 
@@ -59,6 +62,7 @@ class SecurityTests(TestCase):
             self.assertTrue(verifier.call_args.kwargs["require_user_verification"])
             self.assertEqual(self.post("login/finish", assertion).status_code, 403)
         self.assertEqual(self.browser.get("/api/v1/accounts/me/").status_code, 200)
+        self.assertEqual(self.browser.get("/api/v1/audit/security-events/").status_code, 200)
         issue_enrollment(self.admin.pk, recovery=True)
         self.assertEqual(self.browser.get("/api/v1/accounts/me/").status_code, 403)
         self.assertFalse(Passkey.objects.filter(user=self.admin, revoked_at__isnull=True).exists())
@@ -96,3 +100,45 @@ class SecurityTests(TestCase):
     @override_settings(MAYPORT_AUTH_ENABLED=False)
     def test_feature_gate(self):
         self.assertEqual(self.browser.get("/api/v1/auth/csrf/").status_code, 404)
+
+
+    def test_staff_cannot_read_audit_and_role_change_revokes(self):
+        self.assertEqual(self.login(self.user).status_code, 200)
+        self.assertEqual(self.browser.get("/api/v1/audit/security-events/").status_code, 403)
+        self.user.role = User.Role.EDITOR
+        self.user.save(update_fields=["role"])
+        self.assertEqual(self.browser.get("/api/v1/accounts/me/").status_code, 403)
+
+    def test_challenge_cross_browser_and_failure_consumption(self):
+        from webauthn.helpers.exceptions import WebAuthnException
+        code = issue_enrollment(self.admin.pk)
+        challenge = self.post("enroll", {"code": code, "password": PASSWORD}).json()["challenge_id"]
+        original = self.browser
+        self.browser = Client(enforce_csrf_checks=True)
+        body = {"challenge_id": challenge, "credential": {}}
+        self.assertEqual(self.post("enroll/finish", body).status_code, 403)
+        self.assertIsNone(Ceremony.objects.get(pk=challenge).used_at)
+        self.browser = original
+        with patch("accounts.auth_views.verify_registration_response", side_effect=WebAuthnException("invalid")):
+            self.assertEqual(self.post("enroll/finish", body).status_code, 403)
+        self.assertIsNotNone(Ceremony.objects.get(pk=challenge).used_at)
+        self.assertEqual(self.post("enroll/finish", body).status_code, 403)
+
+    def test_logout_removes_session(self):
+        self.assertEqual(self.login(self.user).status_code, 200)
+        self.assertEqual(self.post("logout", {}).status_code, 200)
+        self.assertEqual(self.browser.get("/api/v1/accounts/me/").status_code, 403)
+
+
+class ConcurrentThrottleTests(TransactionTestCase):
+    def test_parallel_attempts_share_one_bucket(self):
+        def attempt(_):
+            close_old_connections()
+            try:
+                return spend("parallel", "account", 4, 60)
+            finally:
+                close_old_connections()
+        with ThreadPoolExecutor(max_workers=8) as pool:
+            results = list(pool.map(attempt, range(12)))
+        self.assertEqual(results.count(0), 4)
+        self.assertEqual(AuthThrottleBucket.objects.get().attempts, 4)

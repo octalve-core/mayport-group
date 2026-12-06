@@ -1,5 +1,5 @@
 from django.urls import path
-from .views import health, current_account
+from .views import health, current_account, security_events
 from accounts import auth_views
 
 urlpatterns = [
@@ -11,4 +11,5 @@ urlpatterns = [
     path("api/v1/auth/logout/", auth_views.sign_out),
     path("api/v1/health/", health, name="health"),
     path("api/v1/accounts/me/", current_account, name="current-account"),
+    path("api/v1/audit/security-events/", security_events, name="security-events"),
 ]

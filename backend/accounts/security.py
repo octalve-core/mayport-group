@@ -64,11 +64,16 @@ def throttle(request, scope, identifier=None):
     return spend(scope + ":identity", identifier, 8, 900) if identifier else 0
 
 
+def role_binding(user):
+    return f"{user.role}:{int(user.is_staff)}:{int(user.is_superuser)}"
+
+
 def establish_session(request, user, credential=None):
     # Called while holding the account row lock, after password/MFA verification.
     request.session.flush()
     login(request, user, backend="django.contrib.auth.backends.ModelBackend")
     request.session["security_stamp"] = str(user.security_stamp)
+    request.session["role_binding"] = role_binding(user)
     request.session["passkey"] = str(credential.pk) if credential else ""
     request.session.set_expiry(settings.SESSION_COOKIE_AGE)
 
@@ -81,7 +86,8 @@ class SessionBoundaryMiddleware:
         user = request.user
         if user.is_authenticated:
             valid = (settings.MAYPORT_AUTH_ENABLED and user.is_active
-                     and request.session.get("security_stamp") == str(user.security_stamp))
+                     and request.session.get("security_stamp") == str(user.security_stamp)
+                     and request.session.get("role_binding") == role_binding(user))
             if valid and privileged(user):
                 try:
                     credential = uuid.UUID(request.session.get("passkey", ""))
