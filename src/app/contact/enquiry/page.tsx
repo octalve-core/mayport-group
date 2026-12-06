@@ -1,5 +1,6 @@
 "use client";
-import { FormEvent, useState } from "react";
+import { FormEvent, useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import { Header } from "../../components/header";
 import { Footer } from "../../components/footer";
 import { Turnstile } from "@/src/components/security/turnstile";
@@ -7,19 +8,44 @@ export default function Enquiry() {
   const [state, setState] = useState<"idle" | "busy" | "success" | "error">(
     "idle",
   );
+  const formRef = useRef<HTMLFormElement>(null);
+  const [reference, setReference] = useState("");
+  const permittedTypes = ["service","partnership","vendor","media","career","general"];
+  useEffect(() => {
+    const value = new URLSearchParams(window.location.search).get("type");
+    const select = formRef.current?.elements.namedItem("type");
+    if (select instanceof HTMLSelectElement && value && ["service","partnership","vendor","media","career","general"].includes(value)) select.value = value;
+  }, []);
+  function resetVerification() {
+    (window as Window & {turnstile?: {reset: () => void}}).turnstile?.reset();
+  }
   async function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    if (state === "busy") return;
     setState("busy");
-    const form = e.currentTarget,
-      data = Object.fromEntries(new FormData(form));
+    setReference("");
+    const form = e.currentTarget;
+    const data = Object.fromEntries(new FormData(form));
     data.turnstileToken = data["cf-turnstile-response"];
-    const r = await fetch("/api/enquiries", {
-      method: "POST",
-      headers: { "content-type": "application/json" },
-      body: JSON.stringify(data),
-    });
-    setState(r.ok ? "success" : "error");
-    if (r.ok) form.reset();
+    try {
+      const response = await fetch("/api/enquiries", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify(data),
+      });
+      if (!response.ok) { setState("error"); return; }
+      const result = await response.json() as { reference?: unknown };
+      if (typeof result.reference === "string") setReference(result.reference);
+      setState("success");
+      const selected = typeof data.type === "string" && permittedTypes.includes(data.type) ? data.type : "";
+      form.reset();
+      const select = form.elements.namedItem("type");
+      if (select instanceof HTMLSelectElement) select.value = selected;
+    } catch {
+      setState("error");
+    } finally {
+      resetVerification();
+    }
   }
   return (
     <>
@@ -34,21 +60,21 @@ export default function Enquiry() {
               do not submit confidential technical or personal information.
             </p>
           </div>
-          <form onSubmit={submit}>
+          <form ref={formRef} className="mp05-form" onSubmit={submit} aria-busy={state === "busy"}>
             <label>
-              Full name *<input name="name" required maxLength={160} />
+              Full name *<input name="name" required minLength={2} maxLength={160} autoComplete="name" />
             </label>
             <label>
               Work email *
-              <input name="email" type="email" required maxLength={320} />
+              <input name="email" type="email" required maxLength={320} autoComplete="email" />
             </label>
             <label>
               Phone number
-              <input name="phone" type="tel" maxLength={40} />
+              <input name="phone" type="tel" maxLength={40} autoComplete="tel" />
             </label>
             <label>
               Organisation
-              <input name="organisation" maxLength={180} />
+              <input name="organisation" maxLength={180} autoComplete="organization" />
             </label>
             <label>
               Enquiry type *
@@ -64,19 +90,20 @@ export default function Enquiry() {
             </label>
             <label>
               Message *
-              <textarea name="message" required maxLength={5000} rows={7} />
+              <textarea name="message" required minLength={10} maxLength={5000} rows={7} />
             </label>
             <label className="honeypot">
               Company website
               <input name="companyWebsite" tabIndex={-1} autoComplete="off" />
             </label>
+            <p className="mp05-privacy-note">We use the information you submit to review and respond to your enquiry. Read our <Link href="/privacy">privacy notice</Link> before submitting.</p>
             <Turnstile />
             <button disabled={state === "busy"}>
               {state === "busy" ? "Submitting…" : "Submit enquiry →"}
             </button>
             {state === "success" && (
               <p role="status" className="form-success">
-                Thank you. Your enquiry has been received.
+                Thank you. Your enquiry has been received.{reference && <> Your reference is <strong>{reference}</strong>.</>}
               </p>
             )}
             {state === "error" && (

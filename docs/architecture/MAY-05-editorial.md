@@ -1,0 +1,11 @@
+# MAY-05 corporate editorial redesign
+
+Primary references: user-supplied Chevron screenshots; https://www.chevron.com/who-we-are ; https://www.chevron.com/what-we-do ; https://www.chevron.com/sustainability ; https://careers.chevron.com/en . Secondary reference: https://www.shell.com/ . Responsive and semantic guidance: https://www.w3.org/TR/WCAG22/ ; https://nextjs.org/docs/app/api-reference/components/image .
+
+Each feature retains its own route, page and independent editorial section or existing purpose-built section. Shared primitives render presentation only; no global generic page-data template. Existing unreferenced legacy section files remain for comparison until content acceptance. New visual patterns: alternating photo/text panels, mosaic, editorial list, timeline, thematic disclosure, link directory, evidence notice and closing section.
+
+Company overview, history, values, certification, policy, locations and leadership redesigned. Seven service divisions use individually ordered and titled sections, retaining the existing technical scope. Projects, sustainability, media, careers and contact pages now distinguish their actual audience and topic. Existing leadership identities, portraits and biographies preserved. Unverified project names, dates, certificate numbers, emissions statistics, client logos, vacancies and news are not fabricated. Existing local photographs are illustrative pending rights and subject verification. Solid-colour banners are intentional where suitable media is unavailable. Remote stock photos remain in the homepage and some legacy/leadership sections; asset replacement and rights approval remain open.
+
+Contact enquiry type is selected from the allowed query values, network errors are handled, successful response references are shown when present, and the existing Turnstile widget is reset after attempts. No production form submission, recruitment upload, database change or authentication change is made. Legacy Next.js API remains pending migration to Django.
+
+Automated browser checks verify routes, reflow, title geometry and selected interaction flows. These are not formal WCAG conformance certification or pixel-perfect visual acceptance. No production deployment.
