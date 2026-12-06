@@ -31,7 +31,7 @@ for origin in CSRF_TRUSTED_ORIGINS:
 
 INSTALLED_APPS = [
     "django.contrib.auth", "django.contrib.contenttypes", "django.contrib.sessions",
-    "rest_framework", "accounts",
+    "rest_framework", "accounts", "business",
 ]
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
@@ -109,6 +109,18 @@ if MAYPORT_AUTH_ENABLED:
             or origin.scheme not in ({"https"} if DEPLOYED else {"http", "https"})
             or (origin.scheme == "http" and origin.hostname != "localhost")):
         raise ImproperlyConfigured("Authentication requires an exact WebAuthn origin and RP ID")
+# Business and public intake are independent, disabled until integration acceptance.
+MAYPORT_BUSINESS_ENABLED = env.bool("MAYPORT_BUSINESS_ENABLED", default=False)
+MAYPORT_PUBLIC_INTAKE_ENABLED = env.bool("MAYPORT_PUBLIC_INTAKE_ENABLED", default=False)
+MAYPORT_TURNSTILE_SECRET = env.str("MAYPORT_TURNSTILE_SECRET", default="")
+MAYPORT_TURNSTILE_HOSTNAME = env.str("MAYPORT_TURNSTILE_HOSTNAME", default="")
+MAYPORT_PRIVACY_VERSION = env.str("MAYPORT_PRIVACY_VERSION", default="")
+if MAYPORT_PUBLIC_INTAKE_ENABLED and (
+    not MAYPORT_BUSINESS_ENABLED or not MAYPORT_TURNSTILE_SECRET
+    or not MAYPORT_TURNSTILE_HOSTNAME or "*" in MAYPORT_TURNSTILE_HOSTNAME
+    or not MAYPORT_PRIVACY_VERSION or len(MAYPORT_PRIVACY_VERSION) > 40
+):
+    raise ImproperlyConfigured("Public intake requires business activation, Turnstile and approved privacy version")
 LANGUAGE_CODE = "en-us"
 TIME_ZONE = "UTC"
 USE_TZ = True
