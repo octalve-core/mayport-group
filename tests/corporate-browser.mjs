@@ -1,0 +1,81 @@
+import assert from "node:assert/strict";
+import { mkdir } from "node:fs/promises";
+import { createRequire } from "node:module";
+const require = createRequire(process.env.MAYPORT_BROWSER_PACKAGE + "/package.json");
+const { chromium } = require("playwright");
+const browser = await chromium.launch();
+const base = process.env.MAYPORT_BROWSER_URL || "http://127.0.0.1:3000";
+await mkdir("ui-screenshots", { recursive: true });
+const widths = [320,375,430,768,1024,1100,1200,1280,1440,1920];
+const routes = ["/","/services/upstream","/who-we-are/leadership","/sustainability/environment","/careers/graduates","/media","/contact","/privacy"];
+try {
+  for (const width of widths) {
+    const page = await browser.newPage({ viewport: { width, height: 900 }, reducedMotion: "reduce" });
+    // Isolate layout from unreliable third-party stock image delivery.
+    await page.route("https://images.unsplash.com/**", route => route.abort());
+    for (const path of routes) {
+      const response = await page.goto(base + path, { waitUntil: "domcontentloaded" });
+      assert.equal(response.status(),200,path);
+      await page.locator(".mp-header").waitFor();
+      const geometry = await page.evaluate(() => ({
+        scrollWidth: document.documentElement.scrollWidth,
+        width: document.documentElement.clientWidth,
+        titles: [...document.querySelectorAll(".title-stage h1")].map(el => {
+          const r=el.getBoundingClientRect(); const s=getComputedStyle(el);
+          return {left:r.left,right:r.right,height:r.height, size:parseFloat(s.fontSize), line:parseFloat(s.lineHeight), fill:s.webkitTextFillColor, background:s.backgroundColor, blend:s.backgroundBlendMode};
+        }),
+      }));
+      assert.ok(geometry.scrollWidth <= geometry.width+1, `Horizontal overflow ${width} ${path}: ${geometry.scrollWidth}`);
+      for (const title of geometry.titles) {
+        assert.ok(title.left >= -1 && title.right <= width+1 && title.height >= title.size && title.line >= title.size, `Title geometry ${width} ${path}`);
+        if (title.fill === "rgba(0, 0, 0, 0)") {
+          assert.equal(title.blend, "multiply");
+          assert.notEqual(title.background,"rgba(0, 0, 0, 0)");
+        }
+      }
+      if ([375,1440].includes(width) && ["/","/services/upstream","/careers/graduates"].includes(path)) {
+        await page.screenshot({path:`ui-screenshots/${width}-${path.replaceAll("/","-")||"home"}.png`, fullPage:true, animations:"disabled"});
+      }
+    }
+    await page.close();
+  }
+  const desktop=await browser.newPage({viewport:{width:1440,height:900}, reducedMotion:"reduce"});
+  await desktop.goto(base);
+  const services=desktop.getByRole("button",{name:"What we do"});
+  await services.hover();
+  await desktop.locator("#desktop-mega-menu").waitFor({state:"visible"});
+  await desktop.locator("#desktop-mega-menu").getByRole("link",{name:"Upstream services"}).hover();
+  await desktop.keyboard.press("Escape");
+  // Escape is dispatched to a focused element; explicitly exercise keyboard disclosure.
+  await services.focus();
+  await desktop.keyboard.press("Escape");
+  await services.press("Enter");
+  await desktop.locator("#desktop-mega-menu").waitFor({state:"visible"});
+  await desktop.keyboard.press("Escape");
+  await desktop.locator("#desktop-mega-menu").waitFor({state:"hidden"});
+  assert.equal(await services.evaluate(el=>document.activeElement===el),true);
+  await desktop.getByRole("button",{name:"Search Mayport"}).click();
+  await desktop.getByLabel("Find a page").fill("leadership");
+  await desktop.getByRole("dialog").getByRole("link",{name:"Leadership",exact:true}).waitFor();
+  await desktop.keyboard.press("Escape");
+  await desktop.getByRole("dialog").waitFor({state:"hidden"});
+  await desktop.close();
+  const mobile=await browser.newPage({viewport:{width:1024,height:768},reducedMotion:"reduce"});
+  await mobile.goto(base);
+  const opener=mobile.getByRole("button",{name:"Open navigation"});
+  await opener.click();
+  const dialog=mobile.getByRole("dialog");
+  await dialog.waitFor();
+  await dialog.getByRole("button",{name:"Toggle What we do links"}).click();
+  await dialog.getByRole("link",{name:"Upstream services"}).waitFor();
+  await mobile.keyboard.press("Escape");
+  await dialog.waitFor({state:"hidden"});
+  assert.equal(await opener.evaluate(el=>document.activeElement===el),true);
+  await opener.click();
+  await dialog.getByRole("button",{name:"Toggle What we do links"}).click();
+  await dialog.getByRole("link",{name:"Upstream services"}).click();
+  await mobile.waitForURL("**/services/upstream");
+  await dialog.waitFor({state:"hidden"});
+  await mobile.close();
+  console.log("Corporate layout and navigation browser checks passed");
+} finally { await browser.close(); }

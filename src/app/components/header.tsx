@@ -53,7 +53,7 @@ export function Header() {
     setMobileGroup(null);
     dialog.current?.showModal();
     document.documentElement.classList.add("mp-dialog-open");
-    if (next === "search") requestAnimationFrame(() => searchInput.current?.focus());
+    requestAnimationFrame(() => { if (next === "search") searchInput.current?.focus(); else dialog.current?.querySelector<HTMLElement>(".mp-dialog-head button")?.focus(); });
   }
   function closeDialog() { dialog.current?.close(); }
 
@@ -100,7 +100,7 @@ export function Header() {
   return <header ref={header} className={"mp-header" + (solid || selected || !photographic ? " mp-solid" : "")}
     onPointerEnter={cancelClose}
     onPointerLeave={event => { if (event.pointerType === "mouse" && !panel.current?.contains(document.activeElement)) { cancelClose(); closeTimer.current = setTimeout(() => setActive(null), 180); } }}
-    onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget as Node)) closePanel(); }}
+    onBlur={event => { if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget as Node)) closePanel(); }}
     onKeyDown={event => { if (event.key === "Escape" && active !== null) { event.preventDefault(); closePanel(true); } }}>
     <a className="mp-skip" href="#mayport-content">Skip to content</a>
     <div className="mp-header-bar shell">

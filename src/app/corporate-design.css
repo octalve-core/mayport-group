@@ -201,3 +201,21 @@ main[id=mayport-content] { scroll-margin-top:5.25rem; }
 @media(forced-colors:active) {
   .title-stage h1[style] { color:CanvasText!important; -webkit-text-fill-color:CanvasText!important; background:none!important; }
 }
+
+/* Avoid fixed-height cropping at narrow/short viewports: the active slide sets height. */
+.home-hero { display:grid; }
+.hero-slide { grid-area:1/1; position:relative; inset:auto; min-height:max(37rem,80svh); }
+.hero-slide:not(.active) { position:absolute; inset:0; pointer-events:none; }
+.hero-slide-copy { margin-top:auto; margin-bottom:0; }
+.hero-slide-copy h1 { max-width: min(65rem,100%); }
+.mp-header-bar { grid-template-columns:minmax(0,1fr) 8rem minmax(0,1fr); }
+@media(min-width:1200px) and (max-width:1399px) {
+  .mp-header-bar { gap:.6rem; width:calc(100% - 3rem); }
+  .mp-desktop-nav { gap:.55rem; }
+  .mp-chevron { margin-left:.1rem; }
+}
+@media(max-width:1199px) { .mp-header-bar { grid-template-columns:1fr auto; } }
+@media(max-height:500px) and (orientation:landscape) {
+  .hero-slide { min-height:34rem; }
+  .mp-dialog[data-mode=search] { inset:0; max-height:100dvh; }
+}
