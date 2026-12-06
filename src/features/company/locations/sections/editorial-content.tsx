@@ -1,0 +1,3 @@
+import { locationsData } from "../data";
+import { EditorialSection, TextPanels, EvidenceNotice } from "@/src/components/shared/corporate-editorial";
+export function EditorialContent(){return <><EditorialSection eyebrow="Operating base" title="Connecting requirements to operational support." tone="paper"><TextPanels items={locationsData.capabilities.map(title=>({title}))}/></EditorialSection><EditorialSection eyebrow="Plan your visit" title="Confirm the appropriate office or site."><EvidenceNotice title="Location and appointment enquiries" text="Contact Mayport to confirm the appropriate office, operational site and visitor arrangements before travelling. Site access may be restricted." label="Contact the company"/></EditorialSection></>}

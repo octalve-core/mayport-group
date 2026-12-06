@@ -1,1 +1,4 @@
-import{HistoryHero}from"./sections/history-hero";import{HistoryOverview}from"./sections/history-overview";import{HistoryCapabilities}from"./sections/history-capabilities";import{HistoryExpertise}from"./sections/history-expertise";import{HistorySafety}from"./sections/history-safety";import{HistoryProcess}from"./sections/history-process";import{HistoryCta}from"./sections/history-cta";export function HistoryPage(){return <main className="page-layout-1"><HistoryHero/><HistoryOverview/><HistoryCapabilities/><HistoryExpertise/><HistorySafety/><HistoryProcess/><HistoryCta/></main>}
+import { historyData } from "./data";
+import { EditorialContent } from "./sections/editorial-content";
+import { CorporateIntro, ClosingSection } from "@/src/components/shared/corporate-editorial";
+export function HistoryPage(){return <main className="mp05-page" data-page="history"><CorporateIntro eyebrow={historyData.eyebrow} title={historyData.title} summary={historyData.summary} tone="rust" /><EditorialContent/><ClosingSection title="Connect with Mayport." text="Find the right information or discuss your requirements with our team." href="/contact" label="Contact Mayport"/></main>}

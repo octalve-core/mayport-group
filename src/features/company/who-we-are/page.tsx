@@ -1,20 +1,4 @@
-import { WhoWeAreHero } from "./sections/who-we-are-hero";
-import { WhoWeAreOverview } from "./sections/who-we-are-overview";
-import { WhoWeAreCapabilities } from "./sections/who-we-are-capabilities";
-import { WhoWeAreExpertise } from "./sections/who-we-are-expertise";
-import { WhoWeAreSafety } from "./sections/who-we-are-safety";
-import { WhoWeAreProcess } from "./sections/who-we-are-process";
-import { WhoWeAreCta } from "./sections/who-we-are-cta";
-export function WhoWeArePage() {
-  return (
-    <main className="page-layout-2">
-      <WhoWeAreHero />
-      <WhoWeAreOverview />
-      <WhoWeAreCapabilities />
-      <WhoWeAreExpertise />
-      <WhoWeAreSafety />
-      <WhoWeAreProcess />
-      <WhoWeAreCta />
-    </main>
-  );
-}
+import { whoWeAreData } from "./data";
+import { EditorialContent } from "./sections/editorial-content";
+import { CorporateIntro, ClosingSection } from "@/src/components/shared/corporate-editorial";
+export function WhoWeArePage(){return <main className="mp05-page" data-page="who-we-are"><CorporateIntro eyebrow={whoWeAreData.eyebrow} title={whoWeAreData.title} summary={whoWeAreData.summary} tone="navy" image="/images/company/mayport-introduction.png"/><EditorialContent/><ClosingSection title="Connect with Mayport." text="Find the right information or discuss your requirements with our team." href="/contact" label="Contact Mayport"/></main>}

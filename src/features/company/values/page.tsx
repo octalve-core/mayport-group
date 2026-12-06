@@ -1,20 +1,4 @@
-import { ValuesHero } from "./sections/values-hero";
-import { ValuesOverview } from "./sections/values-overview";
-import { ValuesCapabilities } from "./sections/values-capabilities";
-import { ValuesExpertise } from "./sections/values-expertise";
-import { ValuesSafety } from "./sections/values-safety";
-import { ValuesProcess } from "./sections/values-process";
-import { ValuesCta } from "./sections/values-cta";
-export function ValuesPage() {
-  return (
-    <main className="page-layout-1">
-      <ValuesHero />
-      <ValuesOverview />
-      <ValuesCapabilities />
-      <ValuesExpertise />
-      <ValuesSafety />
-      <ValuesProcess />
-      <ValuesCta />
-    </main>
-  );
-}
+import { valuesData } from "./data";
+import { EditorialContent } from "./sections/editorial-content";
+import { CorporateIntro, ClosingSection } from "@/src/components/shared/corporate-editorial";
+export function ValuesPage(){return <main className="mp05-page" data-page="values"><CorporateIntro eyebrow={valuesData.eyebrow} title={valuesData.title} summary={valuesData.summary} tone="plum" /><EditorialContent/><ClosingSection title="Connect with Mayport." text="Find the right information or discuss your requirements with our team." href="/contact" label="Contact Mayport"/></main>}
