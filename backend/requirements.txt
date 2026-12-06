@@ -16,3 +16,4 @@ pyasn1-modules==0.4.2
 pyOpenSSL==26.4.0
 cffi==2.1.1
 pycparser==3.12
+gunicorn==27.0.1

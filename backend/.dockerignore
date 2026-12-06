@@ -1,0 +1,12 @@
+.env
+.env.*
+!.env.example
+.venv
+__pycache__
+**/__pycache__
+*.pyc
+*.dump
+*.backup
+*.migration.json
+migration-private
+.git
