@@ -1,20 +1,3 @@
-import { ContactHero } from "./sections/overview-hero";
-import { ContactOverview } from "./sections/overview-overview";
-import { ContactCapabilities } from "./sections/overview-capabilities";
-import { ContactExpertise } from "./sections/overview-expertise";
-import { ContactSafety } from "./sections/overview-safety";
-import { ContactProcess } from "./sections/overview-process";
-import { ContactCta } from "./sections/overview-cta";
-export function ContactPage() {
-  return (
-    <main className="page-layout-3">
-      <ContactHero />
-      <ContactOverview />
-      <ContactCapabilities />
-      <ContactExpertise />
-      <ContactSafety />
-      <ContactProcess />
-      <ContactCta />
-    </main>
-  );
-}
+import { EditorialContent } from "./sections/editorial-content";
+import { CorporateIntro, ClosingSection } from "@/src/components/shared/corporate-editorial";
+export function ContactPage(){return <main className="mp05-page" data-page="contact/overview"><CorporateIntro eyebrow="Contact" title="Contact Mayport" summary="Connect with the appropriate team for service requirements, vendor enquiries, partnerships, media or general corporate information." tone="teal"/><EditorialContent/><ClosingSection title="Let’s start a conversation." text="Contact Mayport for information relevant to your requirements." href="/contact/enquiry" label="Start an enquiry tone="teal"/></main>}
