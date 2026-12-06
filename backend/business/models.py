@@ -21,7 +21,7 @@ class Content(models.Model):
             models.CheckConstraint(condition=models.Q(kind__in=["page","service","project","news","media","document","vacancy","staff"]), name="biz_content_kind_valid"),
             models.CheckConstraint(condition=models.Q(state__in=["draft","review","approved","published","archived"]), name="biz_content_state_valid"),
             models.CheckConstraint(condition=models.Q(revision__gte=1, version__gte=1), name="biz_content_versions_positive"),
-            models.CheckConstraint(condition=models.Q(published_version__isnull=True, published_at__isnull=True) | models.Q(published_version__gte=1, published_version__lte=models.F("revision"), published_at__isnull=False), name="biz_content_publication_valid"),
+            models.CheckConstraint(condition=models.Q(published_version__isnull=True, published_at__isnull=True) | models.Q(published_version__isnull=False, published_version__gte=1, published_version__lte=models.F("revision"), published_at__isnull=False), name="biz_content_publication_valid"),
             models.CheckConstraint(condition=~models.Q(state="archived") | models.Q(published_version__isnull=True), name="biz_archived_not_public"),
         ]
 
@@ -117,6 +117,7 @@ class Notification(models.Model):
 
 
 class BusinessEvent(models.Model):
+    department = models.CharField(max_length=120, blank=True, db_index=True)
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
     actor = models.ForeignKey("accounts.User", on_delete=models.PROTECT, null=True, blank=True, related_name="business_events")
     action = models.CharField(max_length=40)

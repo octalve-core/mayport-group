@@ -14,8 +14,8 @@ class Conflict(APIException):
     default_detail = "The record changed or the requested transition is not available."
 
 
-def event(request, action, kind, object_id, revision=None, actor=None):
-    BusinessEvent.objects.create(actor=actor, action=action, object_kind=kind, object_id=object_id,
+def event(request, action, kind, object_id, revision=None, actor=None, *, department):
+    BusinessEvent.objects.create(actor=actor, department=department, action=action, object_kind=kind, object_id=object_id,
                                  revision=revision, request_id=getattr(request,"request_id",None))
 
 
@@ -44,6 +44,8 @@ def create_content(request,data):
         raise PermissionDenied()
     if data["department"] == "all-staff" and (data["kind"] != "staff" or not global_admin(actor)):
         raise PermissionDenied()
+    if data["kind"] == "vacancy" and data["department"] != "hr":
+        raise ValidationError("Vacancies belong to the HR department.")
     snapshot = snapshot_data(data,data["kind"])
     try:
         with transaction.atomic():
@@ -51,7 +53,7 @@ def create_content(request,data):
             Revision.objects.create(item=item,number=1,author=actor,**snapshot)
     except IntegrityError as exc:
         raise Conflict("That content identifier is already in use.") from exc
-    event(request,"content_created","content",item.pk,1,actor)
+    event(request,"content_created","content",item.pk,1,actor,department=item.department)
     return item
 
 
@@ -69,7 +71,7 @@ def revise_content(request,pk,data):
     item.state = "draft"
     Revision.objects.create(item=item,number=item.revision,author=actor,**snapshot_data(data,item.kind))
     item.save()
-    event(request,"content_revised","content",item.pk,item.revision,actor)
+    event(request,"content_revised","content",item.pk,item.revision,actor,department=item.department)
     return item
 
 
@@ -111,7 +113,7 @@ def transition_content(request,pk,data):
         notify(revision.author_id,"content_"+action,item.pk)
     item.version += 1
     item.save()
-    event(request,"content_"+action,"content",item.pk,item.revision,actor)
+    event(request,"content_"+action,"content",item.pk,item.revision,actor,department=item.department)
     return item
 
 
@@ -145,7 +147,7 @@ def change_enquiry(request,pk,data):
         obj.status=data["status"]
     obj.version += 1
     obj.save()
-    event(request,"enquiry_updated","enquiry",obj.pk,actor=actor)
+    event(request,"enquiry_updated","enquiry",obj.pk,actor=actor,department=obj.department)
     return obj
 
 
@@ -162,7 +164,7 @@ def change_application(request,pk,data):
     obj.status=data["status"]
     obj.version+=1
     obj.save()
-    event(request,"application_updated","application",obj.pk,actor=actor)
+    event(request,"application_updated","application",obj.pk,actor=actor,department=obj.department)
     return obj
 
 
@@ -174,5 +176,5 @@ def register_asset(request,data):
     # This is a quarantine reservation, not proof of a stored or scanned file.
     import uuid
     obj=Asset.objects.create(**data,object_key="quarantine/"+uuid.uuid4().hex,created_by=actor)
-    event(request,"asset_reserved","asset",obj.pk,actor=actor)
+    event(request,"asset_reserved","asset",obj.pk,actor=actor,department=obj.department)
     return obj
