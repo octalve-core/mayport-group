@@ -14,10 +14,11 @@ try {
     const page = await browser.newPage({ viewport: { width, height: 900 }, reducedMotion: "reduce" });
     // Isolate layout from unreliable third-party stock image delivery.
     await page.route("https://images.unsplash.com/**", route => route.abort());
-    for (const path of ([375,1440].includes(width) ? [...routes,...additionalRoutes] : routes)) {
+    for (const path of ([320,375,1440].includes(width) ? [...routes,...additionalRoutes] : routes)) {
       const response = await page.goto(base + path, { waitUntil: "domcontentloaded" });
       assert.equal(response.status(),200,path);
       await page.locator(".mp-header").waitFor();
+      if (path !== "/") assert.equal(await page.locator("main h1").count(),1,`Single primary heading ${path}`);
       const geometry = await page.evaluate(() => ({
         scrollWidth: document.documentElement.scrollWidth,
         width: document.documentElement.clientWidth,
@@ -34,7 +35,7 @@ try {
           assert.notEqual(title.background,"rgba(0, 0, 0, 0)");
         }
       }
-      if ([375,1440].includes(width) && ["/","/services/upstream","/careers/graduates","/services","/sustainability","/media"].includes(path)) {
+      if ([375,1440].includes(width) && ["/","/services/upstream","/careers/graduates","/services","/sustainability","/media","/who-we-are","/who-we-are/history","/who-we-are/leadership","/projects","/projects/case-studies","/careers/openings","/contact"].includes(path)) {
         await page.screenshot({path:`ui-screenshots/${width}-${path.replaceAll("/","-")||"home"}.png`, fullPage:true, animations:"disabled"});
       }
     }
@@ -64,6 +65,26 @@ try {
   const section = desktop.locator(".mp-thematic-stack");
   await section.locator("summary").nth(1).click();
   assert.equal(await section.locator("details").nth(1).evaluate(el=>el.open),true);
+  await desktop.goto(base + "/contact");
+  await desktop.getByRole("link",{name:"Explore vendor registration",exact:false}).click();
+  await desktop.waitForURL("**/contact/enquiry?type=vendor");
+  await desktop.waitForFunction(()=>document.querySelector('select[name="type"]')?.value==="vendor");
+  // Intercept the frontend submission; do not write to a database.
+  await desktop.route("**/api/enquiries", route=>route.fulfill({status:201,contentType:"application/json",body:JSON.stringify({ok:true,reference:"ENQ-TEST-001"})}));
+  await desktop.locator('input[name="name"]').fill("Browser Test");
+  await desktop.locator('input[name="email"]').fill("test@example.invalid");
+  await desktop.locator('textarea[name="message"]').fill("Synthetic browser test enquiry.");
+  await desktop.getByRole("button",{name:"Submit enquiry",exact:false}).click();
+  await desktop.getByRole("status").filter({hasText:"ENQ-TEST-001"}).waitFor();
+  assert.equal(await desktop.locator('select[name="type"]').inputValue(),"vendor");
+  await desktop.unroute("**/api/enquiries");
+  await desktop.route("**/api/enquiries",route=>route.abort());
+  await desktop.locator('input[name="name"]').fill("Browser Test");
+  await desktop.locator('input[name="email"]').fill("test@example.invalid");
+  await desktop.locator('textarea[name="message"]').fill("Synthetic network error enquiry.");
+  await desktop.getByRole("button",{name:"Submit enquiry",exact:false}).click();
+  await desktop.getByRole("alert").filter({hasText:"could not submit"}).waitFor();
+  assert.equal(await desktop.getByRole("button",{name:"Submit enquiry",exact:false}).isEnabled(),true);
   await desktop.close();
   const mobile=await browser.newPage({viewport:{width:1024,height:768},reducedMotion:"reduce"});
   await mobile.goto(base);
