@@ -1,71 +1,37 @@
 # Mayport Group digital platform
 
-Independent production-oriented source for Mayport Oil & Gas Company Limited. The project contains the corporate website, secure administration architecture and staff workspace. It does not depend on OpenAI services.
+Independent Mayport corporate website, administration and staff platform. Django is the sole database and authentication authority.
 
-## Requirements
+## Repository
+- `frontend/`: Next.js, TypeScript, Tailwind, local assets and frontend/browser tests.
+- `backend/`: Django, DRF, PostgreSQL models, migrations and security tests.
+- `docs/architecture/`: decisions, migration and acceptance records.
+- Legacy Drizzle source is retained temporarily for migration evidence only. Do not execute old database or authentication scripts.
 
-- Node.js 22.13 or newer
-- pnpm 11
-- PostgreSQL 15 or newer
-- Cloudflare Turnstile keys for production forms
-- S3-compatible object storage such as Cloudflare R2 for production uploads
-
-## Local installation
-
-```bash
-pnpm install
+## Local development
+Frontend (Node 22.16+, pnpm 11.19):
+```sh
+cd frontend
+pnpm install --frozen-lockfile
 cp .env.example .env.local
-pnpm db:generate
-pnpm db:migrate
 pnpm dev
 ```
+Public static pages can be reviewed with the Django gateway disabled.
 
-Open `http://localhost:3000`.
-
-The database commands require a working `DATABASE_URL`. Static public pages can be reviewed before a database is connected, but enquiries, authentication and administration persistence require PostgreSQL.
-
-## Validation
-
-```bash
-pnpm typecheck
-pnpm lint
-pnpm build
+Backend (Python 3.12+, PostgreSQL 16):
+```sh
+cd backend
+python -m venv .venv
+# Activate the virtual environment for your operating system.
+python -m pip install -r requirements.txt
+# Export settings from .env.example using your local secret manager/shell.
+python manage.py migrate
+python manage.py runserver 127.0.0.1:8000
 ```
+For a local integrated environment, set the exact localhost browser origin and RP ID in both apps and enable the gateway and auth/business flags only against disposable development data. No frontend DATABASE_URL is needed.
 
-Or run all three:
+## Verification
+Run `pnpm --dir frontend check`, and from backend run `python manage.py check`, `python manage.py makemigrations --check --dry-run`, and `python manage.py test`. CI also runs corporate browser checks and live gateway/WebAuthn integration.
 
-```bash
-pnpm check
-```
-
-## Architecture
-
-- `src/app/(corporate)` — explicit public App Router routes
-- `src/features/home` — independently editable homepage components and sections
-- `src/features/company` — company and leadership feature folders
-- `src/features/services` — one independent folder per service
-- `src/features/projects` — project overview, current, completed, cases and locations
-- `src/features/sustainability` — HSE, environment, community, local content and ESG
-- `src/features/media` — newsroom, releases, gallery and documents
-- `src/features/careers` — careers, vacancies and graduate pages
-- `src/features/admin` — independently editable administration modules
-- `src/features/portal` — independently editable staff workspace modules
-- `src/app/api` — server-side API endpoints
-- `src/app/lib/auth` — signed sessions, password verification and role enforcement
-- `src/app/lib/db/schema.ts` — PostgreSQL/Drizzle schema
-- `drizzle` — generated SQL migrations
-- `src/lib/validation` — Zod request contracts
-- `src/lib/security` — origin, Turnstile and privacy-preserving request controls
-
-## Images and content
-
-Every inner page owns its text and hero image in its local `data.ts`. Temporary licensed stock references can be replaced there without changing section code. Approved Mayport leadership portraits and supplied hero assets are stored under `public/images`.
-
-## Security notes
-
-- Never commit `.env.local` or production credentials.
-- Use separate database credentials for development, staging and production.
-- Enable Cloudflare WAF, rate limits, Turnstile, DNSSEC and Full (Strict) TLS.
-- Restrict `/admin` through application authentication, MFA and preferably Cloudflare Access.
-- Store private documents in R2 and issue short-lived signed links.
-- Run migrations, backup verification and an independent security review before launch.
+## Deployment
+Configure the Next.js hosting project root directory as `frontend`; the Python service uses `backend`. Never change live project settings or activate gateway/intake flags before staging and cutover approval. Keep secrets out of Git and frontend public environment variables. See MAY-08 migration and infrastructure documents.

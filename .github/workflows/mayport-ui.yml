@@ -13,6 +13,9 @@ concurrency:
 jobs:
   corporate:
     runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: frontend
     timeout-minutes: 25
     env:
       NEXT_TELEMETRY_DISABLED: '1'
@@ -49,5 +52,5 @@ jobs:
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: mayport-corporate-screenshots
-          path: ui-screenshots/
+          path: frontend/ui-screenshots/
           if-no-files-found: ignore

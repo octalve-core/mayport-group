@@ -14,6 +14,9 @@ jobs:
   frontend:
     name: Existing frontend verification
     runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: frontend
     timeout-minutes: 20
     env:
       NEXT_TELEMETRY_DISABLED: '1'
