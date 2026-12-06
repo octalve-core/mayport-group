@@ -1,0 +1,86 @@
+{
+  "source_commit": "b160da10299c1728efe071e934caa2157dc86ff0",
+  "approval": "repository-derived drafts; corporate factual approval outstanding",
+  "records": [
+    {
+      "kind": "page",
+      "slug": "who-we-are",
+      "department": "corporate",
+      "title": "Who we are",
+      "summary": "Mayport Oil and Gas Company Limited is an integrated Nigerian energy-services enterprise supporting upstream, downstream, construction, marine, fabrication, calibration and offshore operations.",
+      "body": "Capabilities\n- Integrated service delivery\n- Professional technical teams\n- Flexible project mobilisation\n- Local and international standards\n\nExpertise\n- Energy services\n- Marine operations\n- Industrial construction\n- Technical assurance\n\nProcess\n- Understand the client need\n- Assemble the right disciplines\n- Deliver under clear controls\n- Build lasting operational value\n\nSafety\n- Integrity\n- Collaboration\n- Diversity\n- Excellence",
+      "source_path": "frontend/src/features/company/who-we-are/data.ts",
+      "source_git_blob": "00c56630debd0741b8072919bf86c1efdd6b9200"
+    },
+    {
+      "kind": "service",
+      "slug": "upstream",
+      "department": "operations",
+      "title": "Upstream services",
+      "summary": "From drilling support and well services to exploration data and production operations, Mayport coordinates specialist capability around safe and controlled field execution.",
+      "body": "Capabilities\n- Drilling rig supply and operation\n- Casing and tubing running\n- Well completion and testing\n- Well-control monitoring\n\nExpertise\n- Directional drilling analysis\n- Wireline and well logging\n- LWD and MWD support\n- Seismic data acquisition\n\nProcess\n- Review well programme\n- Confirm people and equipment\n- Execute under approved procedures\n- Capture and report well data\n\nSafety\n- Permit-to-work discipline\n- Well-control readiness\n- Equipment certification\n- Stop-work authority",
+      "source_path": "frontend/src/features/services/upstream/data.ts",
+      "source_git_blob": "46003f1c9ad8da02fc0b0288e100c97a7c7753cb"
+    },
+    {
+      "kind": "service",
+      "slug": "downstream",
+      "department": "operations",
+      "title": "Downstream services",
+      "summary": "Mayport supports processing, storage, distribution and industrial facilities with coordinated maintenance, materials and operational services.",
+      "body": "Capabilities\n- Facility support\n- Storage and distribution\n- Process equipment services\n- Operational maintenance\n\nExpertise\n- Work-pack development\n- Shutdown coordination\n- Mechanical support\n- Asset-integrity assistance\n\nProcess\n- Assess facility requirement\n- Plan interfaces and isolation\n- Execute controlled work\n- Test, document and hand over\n\nSafety\n- Isolation assurance\n- Hazardous-area awareness\n- Environmental controls\n- Completion verification",
+      "source_path": "frontend/src/features/services/downstream/data.ts",
+      "source_git_blob": "f0d8cc09377cf98438d7709c317fe359a63f8f6a"
+    },
+    {
+      "kind": "service",
+      "slug": "marine-offshore",
+      "department": "operations",
+      "title": "Marine and offshore services",
+      "summary": "Mayport provides coordinated marine logistics, offshore construction support and operational assistance for work in demanding coastal and offshore environments.",
+      "body": "Capabilities\n- Marine logistics\n- Offshore construction support\n- Vessel coordination\n- Personnel and materials movement\n\nExpertise\n- Lift and voyage planning\n- Marine-interface control\n- Offshore mobilisation\n- Operational communications\n\nProcess\n- Confirm offshore requirement\n- Plan vessel and interface needs\n- Mobilise under marine controls\n- Track delivery and demobilise\n\nSafety\n- Marine risk assessment\n- Weather monitoring\n- Certified lifting systems\n- Journey and personnel control",
+      "source_path": "frontend/src/features/services/marine-offshore/data.ts",
+      "source_git_blob": "55b5f33e0e830dbd19433d859b67ea7f8ac2b576"
+    },
+    {
+      "kind": "service",
+      "slug": "engineering-construction",
+      "department": "operations",
+      "title": "Engineering and construction",
+      "summary": "Mayport supports projects from scope definition and technical coordination through construction, upgrade, installation and disciplined handover.",
+      "body": "Capabilities\n- Construction and upgrades\n- Civil and mechanical works\n- Installation support\n- Commissioning coordination\n\nExpertise\n- Design-interface review\n- Method statements\n- Construction planning\n- Quality documentation\n\nProcess\n- Validate scope and constructability\n- Develop execution controls\n- Build and inspect\n- Commission and hand over\n\nSafety\n- Approved work methods\n- Daily task risk review\n- Quality inspection points\n- Controlled change management",
+      "source_path": "frontend/src/features/services/engineering-construction/data.ts",
+      "source_git_blob": "0f1141e4af6fcc225d393e3928f50a23c5e29a06"
+    },
+    {
+      "kind": "service",
+      "slug": "fabrication",
+      "department": "operations",
+      "title": "Fabrication services",
+      "summary": "Mayport delivers workshop and site fabrication support with attention to material control, dimensional accuracy, weld quality and documented inspection.",
+      "body": "Capabilities\n- Structural fabrication\n- Piping fabrication\n- Offshore fabrication support\n- Repair and modification\n\nExpertise\n- Material traceability\n- Fit-up and welding\n- Dimensional control\n- NDT coordination\n\nProcess\n- Review drawings and materials\n- Prepare fabrication sequence\n- Fabricate and inspect\n- Coat, preserve and release\n\nSafety\n- Hot-work controls\n- Welder qualification\n- Lifting discipline\n- Inspection records",
+      "source_path": "frontend/src/features/services/fabrication/data.ts",
+      "source_git_blob": "a8442cddab4389aa3da30ba7ff1dbca6d2615bdf"
+    },
+    {
+      "kind": "service",
+      "slug": "calibration-technical",
+      "department": "operations",
+      "title": "Calibration and technical services",
+      "summary": "Mayport helps operators maintain confidence in measurement, instrumentation and technical systems through controlled calibration and verification support.",
+      "body": "Capabilities\n- Instrument calibration\n- Measurement verification\n- Technical inspection\n- Maintenance support\n\nExpertise\n- Pressure and temperature\n- Electrical measurement\n- Test-equipment control\n- Calibration records\n\nProcess\n- Identify instrument and range\n- Confirm reference standard\n- Calibrate and evaluate\n- Label, certify and report\n\nSafety\n- Traceable standards\n- Controlled test environment\n- Competent technicians\n- Exception reporting",
+      "source_path": "frontend/src/features/services/calibration-technical/data.ts",
+      "source_git_blob": "42d6975e832b8cf88cdd38b6d9ad36bc62e4027a"
+    },
+    {
+      "kind": "service",
+      "slug": "procurement-logistics",
+      "department": "operations",
+      "title": "Procurement and logistics",
+      "summary": "Mayport coordinates compliant sourcing, expediting, inspection and delivery of industrial materials and equipment for energy-sector requirements.",
+      "body": "Capabilities\n- Technical procurement\n- Materials supply\n- Expediting and inspection\n- Special transportation\n\nExpertise\n- Vendor qualification\n- Specification compliance\n- Logistics planning\n- Delivery documentation\n\nProcess\n- Validate requisition\n- Source and technically evaluate\n- Inspect and expedite\n- Deliver with records\n\nSafety\n- Approved vendors\n- Material conformity\n- Load security\n- Chain-of-custody records",
+      "source_path": "frontend/src/features/services/procurement-logistics/data.ts",
+      "source_git_blob": "57b245097f963ff3202ab67fbe494be94ee7df9b"
+    }
+  ]
+}

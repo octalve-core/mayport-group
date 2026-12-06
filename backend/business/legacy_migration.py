@@ -33,6 +33,7 @@ MAPPED={
 KINDS={"pages":("page","corporate"),"services":("service","operations"),"projects":("project","operations"),
        "news_posts":("news","communications"),"vacancies":("vacancy","hr")}
 MAX_ROWS=10000
+MAX_SNAPSHOT_BYTES=64*1024*1024
 
 class MigrationBlocked(Exception):
     pass
@@ -51,13 +52,17 @@ def source_snapshot(dsn):
             cur.execute("SET LOCAL statement_timeout = '30s'")
             cur.execute("SELECT current_database() AS db")
             db=cur.fetchone()["db"]
-            counts={}; records={}
+            counts={}; records={}; total_bytes=0
             for table in TABLES:
                 cur.execute(f'SELECT count(*) AS total FROM public."{table}"')
                 counts[table]=cur.fetchone()["total"]
                 if table in MAPPED:
                     if counts[table]>MAX_ROWS:
                         raise MigrationBlocked("Mapped source table exceeds rehearsal limit: "+table)
+                    cur.execute(f'SELECT coalesce(sum(octet_length(row_to_json(q)::text)),0) AS bytes FROM (SELECT {MAPPED[table][0]} FROM public."{table}") q')
+                    total_bytes+=cur.fetchone()["bytes"]
+                    if total_bytes>MAX_SNAPSHOT_BYTES:
+                        raise MigrationBlocked("Mapped snapshot exceeds 64 MiB; prepare a reviewed bounded extract.")
                     cur.execute(f'SELECT {MAPPED[table][0]} FROM public."{table}" ORDER BY id')
                     records[table]=cur.fetchall()
             return db,counts,records
@@ -87,6 +92,7 @@ def normalize(table,row):
         return {"id":pk,"email":email(row["email"]),"name":bounded(row["name"],160),
                 "role":"staff","department":"","is_active":False}
     if table=="enquiries":
+        bounded(row["reference"],40)
         category=row["type"]
         if category not in CATEGORY_DEPARTMENT or row["status"] not in ("new","in_progress","resolved","closed"):
             raise MigrationBlocked("unknown_category_or_status")

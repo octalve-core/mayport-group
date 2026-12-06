@@ -1,5 +1,6 @@
 import json
 import os
+import psycopg
 from urllib.parse import urlsplit
 from django.conf import settings
 from django.core.management.base import BaseCommand, CommandError
@@ -34,6 +35,6 @@ class Command(BaseCommand):
             if source==target:
                 raise MigrationBlocked("Source and target database names must differ.")
             report=reconcile(counts,records,actor,apply=options["apply"],expected_digest=options["expected_digest"])
-        except (MigrationBlocked,User.DoesNotExist,DatabaseError,ValueError) as exc:
+        except (MigrationBlocked,User.DoesNotExist,DatabaseError,psycopg.Error,ValueError) as exc:
             raise CommandError(str(exc) if isinstance(exc,MigrationBlocked) else "Migration failed; check protected operator logs.") from None
         self.stdout.write(json.dumps(report,sort_keys=True))

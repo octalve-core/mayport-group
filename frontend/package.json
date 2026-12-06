@@ -13,10 +13,6 @@
     "test": "node --experimental-strip-types --test tests/*.test.mjs",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
-    "auth:hash": "node scripts/hash-password.mjs",
-    "db:generate": "drizzle-kit generate",
-    "db:migrate": "drizzle-kit migrate",
-    "db:studio": "drizzle-kit studio",
     "check": "pnpm test && pnpm typecheck && pnpm lint && pnpm build"
   },
   "dependencies": {
