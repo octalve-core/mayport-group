@@ -7,13 +7,14 @@ const browser = await chromium.launch();
 const base = process.env.MAYPORT_BROWSER_URL || "http://127.0.0.1:3000";
 await mkdir("ui-screenshots", { recursive: true });
 const widths = [320,375,430,768,1024,1100,1200,1280,1440,1920];
-const routes = ["/","/services/upstream","/who-we-are/leadership","/sustainability/environment","/careers/graduates","/media","/contact","/privacy"];
+const routes = ["/","/services/upstream","/services","/who-we-are/leadership","/sustainability/environment","/sustainability","/careers/graduates","/media","/contact","/privacy"];
+const additionalRoutes = ["/accessibility","/careers/apply","/careers/openings","/careers","/cookies","/media/documents","/media/gallery","/media/press-releases","/projects/case-studies","/projects/completed","/projects/current","/projects/locations","/projects","/services/calibration-technical","/services/downstream","/services/engineering-construction","/services/fabrication","/services/marine-offshore","/services/procurement-logistics","/site-map","/sustainability/community-impact","/sustainability/esg","/sustainability/health-safety","/sustainability/local-content","/terms","/who-we-are/certifications","/who-we-are/history","/who-we-are/locations","/who-we-are","/who-we-are/policies","/who-we-are/values","/who-we-are/leadership/victor-emeka","/who-we-are/leadership/juliana-emeka","/who-we-are/leadership/jennifer-emeka","/contact/enquiry"];
 try {
   for (const width of widths) {
     const page = await browser.newPage({ viewport: { width, height: 900 }, reducedMotion: "reduce" });
     // Isolate layout from unreliable third-party stock image delivery.
     await page.route("https://images.unsplash.com/**", route => route.abort());
-    for (const path of routes) {
+    for (const path of ([375,1440].includes(width) ? [...routes,...additionalRoutes] : routes)) {
       const response = await page.goto(base + path, { waitUntil: "domcontentloaded" });
       assert.equal(response.status(),200,path);
       await page.locator(".mp-header").waitFor();
@@ -33,7 +34,7 @@ try {
           assert.notEqual(title.background,"rgba(0, 0, 0, 0)");
         }
       }
-      if ([375,1440].includes(width) && ["/","/services/upstream","/careers/graduates"].includes(path)) {
+      if ([375,1440].includes(width) && ["/","/services/upstream","/careers/graduates","/services","/sustainability","/media"].includes(path)) {
         await page.screenshot({path:`ui-screenshots/${width}-${path.replaceAll("/","-")||"home"}.png`, fullPage:true, animations:"disabled"});
       }
     }
@@ -59,6 +60,10 @@ try {
   await desktop.getByRole("dialog").getByRole("link",{name:"Leadership",exact:true}).waitFor();
   await desktop.keyboard.press("Escape");
   await desktop.getByRole("dialog").waitFor({state:"hidden"});
+  await desktop.goto(base + "/sustainability");
+  const section = desktop.locator(".mp-thematic-stack");
+  await section.locator("summary").nth(1).click();
+  assert.equal(await section.locator("details").nth(1).evaluate(el=>el.open),true);
   await desktop.close();
   const mobile=await browser.newPage({viewport:{width:1024,height:768},reducedMotion:"reduce"});
   await mobile.goto(base);
