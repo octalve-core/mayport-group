@@ -57,6 +57,7 @@ jobs:
       - name: Production configuration check (no database writes)
         env:
           MAYPORT_ENV: production
+          MAYPORT_GATEWAY_SECRET: synthetic-check-only-gateway-secret-1234567890-abcdef
           DJANGO_ALLOWED_HOSTS: api.example.invalid
-          DATABASE_URL: postgresql://mayport_ci:ephemeral_ci_password@127.0.0.1:5432/mayport_ci?sslmode=require
+          DATABASE_URL: postgresql://mayport_ci:ephemeral_ci_password@127.0.0.1:5432/mayport_ci?sslmode=verify-full
         run: python manage.py check --deploy --fail-level ERROR

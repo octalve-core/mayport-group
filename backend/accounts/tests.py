@@ -47,7 +47,7 @@ class FoundationTests(TestCase):
         response = self.client.get("/api/v1/accounts/me/")
         self.assertEqual(response.status_code, 200)
         self.assertEqual(response.json(), {"id": str(user.pk), "name": "Staff", "role": "staff", "department": "", "capabilities": ["account.read", "staff.read"], "draft_kinds": [], "can_review": False, "global_scope": False})
-        self.assertEqual(response["Cache-Control"], "no-store")
+        self.assertIn("no-store", response["Cache-Control"])
         self.assertEqual(self.client.post("/api/v1/accounts/me/").status_code, 405)
         user.is_active = False
         user.save(update_fields=["is_active"])

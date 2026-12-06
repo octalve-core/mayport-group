@@ -19,7 +19,7 @@ const securityHeaders = [
   },
   {
     key: "Strict-Transport-Security",
-    value: "max-age=63072000; includeSubDomains; preload",
+    value: "max-age=31536000" + (process.env.MAYPORT_HSTS_SUBDOMAINS_VERIFIED === "true" ? "; includeSubDomains" + (process.env.MAYPORT_HSTS_PRELOAD_APPROVED === "true" ? "; preload" : "") : ""),
   },
 ];
 

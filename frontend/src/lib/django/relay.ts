@@ -15,6 +15,7 @@ export async function relay(request:Request,parts:string[]){
  const config=configuration();
  if(!config)return failure(503);
  const headers=new Headers({accept:"application/json"});
+ if(config.gatewaySecret)headers.set("x-mayport-gateway",config.gatewaySecret);
  const cookie=selectedCookies(request.headers.get("cookie")||"",config.secure);
  if(cookie)headers.set("cookie",cookie);
  let body:Uint8Array<ArrayBuffer>|undefined;
@@ -31,6 +32,7 @@ export async function relay(request:Request,parts:string[]){
   if(upstream.status>=300&&upstream.status<400)return failure(503);
   const out=new Headers({"Cache-Control":"private, no-store","X-Content-Type-Options":"nosniff","Content-Type":"application/json"});
   for(const value of upstream.headers.getSetCookie())if(allowedSetCookie(value,config.secure))out.append("Set-Cookie",value);
+  const requestId=upstream.headers.get("x-request-id");if(requestId&&/^[0-9a-f-]{36}$/.test(requestId))out.set("X-Request-ID",requestId);
   const retry=upstream.headers.get("retry-after");if(retry&&/^\d{1,8}$/.test(retry))out.set("Retry-After",retry);
   if(!upstream.headers.get("content-type")?.startsWith("application/json")||upstream.status>=500)return new Response(JSON.stringify({detail:"Service temporarily unavailable."}),{status:upstream.status>=500?503:upstream.status,headers:out});
   const reader=upstream.body?.getReader();

@@ -11,7 +11,9 @@ export function configuration() {
    if(url.protocol!=="https:" && !(process.env.MAYPORT_LOCAL_INTEGRATION==="true" && url.protocol==="http:" && ["localhost","127.0.0.1"].includes(url.hostname)))return null;
   }
   if(backend.origin===origin.origin)return null;
-  return {backend:backend.origin,origin:origin.origin,secure:origin.protocol==="https:"};
+  const gatewaySecret=process.env.MAYPORT_GATEWAY_SECRET||"";
+  if(origin.protocol==="https:"&&(gatewaySecret.length<48||new Set(gatewaySecret).size<12))return null;
+  return {backend:backend.origin,origin:origin.origin,secure:origin.protocol==="https:",gatewaySecret};
  } catch{return null;}
 }
 export async function djangoRead<T>(path:string,authenticated=false):Promise<{status:number;data:T|null}> {
@@ -19,6 +21,7 @@ export async function djangoRead<T>(path:string,authenticated=false):Promise<{st
  if(!config)return {status:503,data:null};
  try {
   const headers=new Headers({accept:"application/json"});
+  if(config.gatewaySecret)headers.set("x-mayport-gateway",config.gatewaySecret);
   if(authenticated){
    const jar=await cookies();
    const cookie=selectedCookies(jar.getAll().map(c=>c.name+"="+c.value).join("; "),config.secure);

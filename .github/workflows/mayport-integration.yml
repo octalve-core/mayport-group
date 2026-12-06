@@ -29,6 +29,8 @@ jobs:
           --health-retries 5
     env:
       MAYPORT_ENV: test
+      MAYPORT_GATEWAY_REQUIRED: 'true'
+      MAYPORT_GATEWAY_SECRET: synthetic-integration-only-gateway-secret-1234567890-abcdef
       DATABASE_URL: postgresql://mayport_ci:ephemeral_ci_password@127.0.0.1:5432/mayport_integration
       DJANGO_ALLOWED_HOSTS: localhost,127.0.0.1,testserver
       DJANGO_CSRF_TRUSTED_ORIGINS: http://localhost:3000

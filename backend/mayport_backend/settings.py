@@ -36,6 +36,7 @@ INSTALLED_APPS = [
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
     "mayport_backend.middleware.RequestIDMiddleware",
+    "mayport_backend.middleware.GatewayBoundaryMiddleware",
     "django.contrib.sessions.middleware.SessionMiddleware",
     "django.middleware.common.CommonMiddleware",
     "django.middleware.csrf.CsrfViewMiddleware",
@@ -55,8 +56,8 @@ if database["ENGINE"] != "django.db.backends.postgresql":
 database["CONN_MAX_AGE"] = 0
 database["DISABLE_SERVER_SIDE_CURSORS"] = True
 database.setdefault("OPTIONS", {})
-if DEPLOYED and database["OPTIONS"].get("sslmode") not in {"require", "verify-ca", "verify-full"}:
-    raise ImproperlyConfigured("Deployed PostgreSQL connections require TLS")
+if DEPLOYED and database["OPTIONS"].get("sslmode") != "verify-full":
+    raise ImproperlyConfigured("Deployed PostgreSQL connections require TLS verify-full")
 
 AUTH_USER_MODEL = "accounts.User"
 AUTH_PASSWORD_VALIDATORS = [
@@ -83,10 +84,15 @@ SECURE_SSL_REDIRECT = DEPLOYED
 # Enable only after verifying the hosting ingress strips untrusted forwarded headers.
 if DEPLOYED and env.bool("MAYPORT_TRUST_PROXY_SSL", default=False):
     SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
-SECURE_HSTS_SECONDS = 31536000 if ENVIRONMENT == "production" else 0
+SECURE_HSTS_SECONDS = 31536000 if ENVIRONMENT == "production" else (86400 if ENVIRONMENT == "staging" else 0)
 # Subdomains/preload require domain-wide HTTPS verification before activation.
-SECURE_HSTS_INCLUDE_SUBDOMAINS = False
-SECURE_HSTS_PRELOAD = False
+SECURE_HSTS_INCLUDE_SUBDOMAINS = ENVIRONMENT == "production" and env.bool("MAYPORT_HSTS_SUBDOMAINS_VERIFIED", default=False)
+SECURE_HSTS_PRELOAD = SECURE_HSTS_INCLUDE_SUBDOMAINS and env.bool("MAYPORT_HSTS_PRELOAD_APPROVED", default=False)
+MAYPORT_GATEWAY_SECRET = env.str("MAYPORT_GATEWAY_SECRET", default="")
+MAYPORT_GATEWAY_REQUIRED = DEPLOYED or env.bool("MAYPORT_GATEWAY_REQUIRED", default=False)
+if MAYPORT_GATEWAY_REQUIRED and (len(MAYPORT_GATEWAY_SECRET) < 48 or len(set(MAYPORT_GATEWAY_SECRET)) < 12 or MAYPORT_GATEWAY_SECRET == SECRET_KEY):
+    raise ImproperlyConfigured("A separate strong gateway secret is required")
+# Never accept client-IP headers until the external ingress is separately verified.
 SECURE_CONTENT_TYPE_NOSNIFF = True
 SECURE_REFERRER_POLICY = "strict-origin-when-cross-origin"
 X_FRAME_OPTIONS = "DENY"
@@ -125,3 +131,11 @@ LANGUAGE_CODE = "en-us"
 TIME_ZONE = "UTC"
 USE_TZ = True
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
+
+# Log only deliberately constructed operational events; never log request payloads.
+LOGGING = {
+    "version": 1, "disable_existing_loggers": False,
+    "handlers": {"mayport_console": {"class": "logging.StreamHandler", "formatter": "mayport_message"}},
+    "formatters": {"mayport_message": {"format": "%(message)s"}},
+    "loggers": {"mayport.operations": {"handlers": ["mayport_console"], "level": "INFO", "propagate": False}},
+}
