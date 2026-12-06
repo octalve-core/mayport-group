@@ -8,3 +8,11 @@ sqlparse==0.6.0
 psycopg-binary==3.3.6
 typing-extensions==4.16.0
 tzdata==2026.5
+webauthn==3.0.1
+cryptography==50.0.2
+cbor2==6.3.0
+pyasn1==0.6.5
+pyasn1-modules==0.4.2
+pyOpenSSL==26.4.0
+cffi==2.1.1
+pycparser==3.12

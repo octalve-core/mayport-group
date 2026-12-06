@@ -39,6 +39,7 @@ class User(AbstractUser):
         STAFF = "staff", "Staff"
         AUDITOR = "auditor", "Auditor"
 
+    security_stamp = models.UUIDField(default=uuid.uuid4, editable=False)
     username = None
     first_name = None
     last_name = None
@@ -59,3 +60,46 @@ class User(AbstractUser):
 
     def get_short_name(self):
         return self.name
+
+class AuthThrottleBucket(models.Model):
+    fingerprint = models.CharField(max_length=64, primary_key=True)
+    attempts = models.PositiveIntegerField(default=0)
+    expires_at = models.DateTimeField(db_index=True)
+
+
+class Passkey(models.Model):
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    user = models.ForeignKey(User, on_delete=models.PROTECT)
+    credential_digest = models.CharField(max_length=64, unique=True)
+    credential_id = models.BinaryField()
+    public_key = models.BinaryField()
+    sign_count = models.PositiveBigIntegerField(default=0)
+    created_at = models.DateTimeField(auto_now_add=True)
+    revoked_at = models.DateTimeField(null=True, blank=True)
+
+
+class EnrollmentGrant(models.Model):
+    user = models.ForeignKey(User, on_delete=models.PROTECT)
+    digest = models.CharField(max_length=64, unique=True)
+    expires_at = models.DateTimeField(db_index=True)
+    used_at = models.DateTimeField(null=True, blank=True)
+
+
+class Ceremony(models.Model):
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    user = models.ForeignKey(User, on_delete=models.PROTECT)
+    purpose = models.CharField(max_length=12)
+    challenge = models.BinaryField()
+    binding = models.CharField(max_length=64)
+    security_stamp = models.UUIDField()
+    password_binding = models.CharField(max_length=64)
+    expires_at = models.DateTimeField(db_index=True)
+    used_at = models.DateTimeField(null=True, blank=True)
+
+
+class SecurityEvent(models.Model):
+    created_at = models.DateTimeField(auto_now_add=True, db_index=True)
+    action = models.CharField(max_length=40)
+    actor_id = models.UUIDField(null=True, blank=True)
+    subject_id = models.UUIDField(null=True, blank=True)
+    request_id = models.UUIDField(null=True, blank=True)

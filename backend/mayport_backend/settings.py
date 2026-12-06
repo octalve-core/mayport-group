@@ -40,6 +40,7 @@ MIDDLEWARE = [
     "django.middleware.common.CommonMiddleware",
     "django.middleware.csrf.CsrfViewMiddleware",
     "django.contrib.auth.middleware.AuthenticationMiddleware",
+    "accounts.security.SessionBoundaryMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
 ]
 ROOT_URLCONF = "mayport_backend.urls"
@@ -98,6 +99,16 @@ REST_FRAMEWORK = {
     "DEFAULT_RENDERER_CLASSES": ["rest_framework.renderers.JSONRenderer"],
     "DEFAULT_PARSER_CLASSES": ["rest_framework.parsers.JSONParser"],
 }
+MAYPORT_AUTH_ENABLED = env.bool("MAYPORT_AUTH_ENABLED", default=False)
+MAYPORT_RP_ID = env.str("MAYPORT_RP_ID", default="")
+MAYPORT_WEBAUTHN_ORIGIN = env.str("MAYPORT_WEBAUTHN_ORIGIN", default="")
+if MAYPORT_AUTH_ENABLED:
+    origin = urlsplit(MAYPORT_WEBAUTHN_ORIGIN)
+    if (not MAYPORT_RP_ID or origin.hostname != MAYPORT_RP_ID or origin.username or origin.password
+            or origin.path or origin.query or origin.fragment or "*" in MAYPORT_RP_ID
+            or origin.scheme not in ({"https"} if DEPLOYED else {"http", "https"})
+            or (origin.scheme == "http" and origin.hostname != "localhost")):
+        raise ImproperlyConfigured("Authentication requires an exact WebAuthn origin and RP ID")
 LANGUAGE_CODE = "en-us"
 TIME_ZONE = "UTC"
 USE_TZ = True

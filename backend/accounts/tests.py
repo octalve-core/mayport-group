@@ -1,7 +1,7 @@
 from uuid import UUID
 from django.contrib.auth import get_user_model
 from django.db import IntegrityError, transaction
-from django.test import TestCase
+from django.test import TestCase, override_settings
 
 User = get_user_model()
 
@@ -36,9 +36,13 @@ class FoundationTests(TestCase):
     def test_account_requires_authentication(self):
         self.assertEqual(self.client.get("/api/v1/accounts/me/").status_code, 403)
 
+    @override_settings(MAYPORT_AUTH_ENABLED=True)
     def test_account_view_is_read_only_and_revokes_inactive_user(self):
         user = User.objects.create_user("staff@example.com", name="Staff")
         self.client.force_login(user)
+        session = self.client.session
+        session['security_stamp'] = str(user.security_stamp)
+        session.save()
         response = self.client.get("/api/v1/accounts/me/")
         self.assertEqual(response.status_code, 200)
         self.assertEqual(response.json(), {"id": str(user.pk), "name": "Staff", "role": "staff"})
