@@ -1,4 +1,5 @@
 import { configuration } from "./server";
+import {trustedEdgeIp} from "./edge-trust";
 import { allowedRoute, allowedSetCookie, selectedCookies } from "./policy";
 
 function failure(status:number){return Response.json({detail:status===503?"Service temporarily unavailable.":"Request could not be accepted."},{status,headers:{"Cache-Control":"private, no-store","X-Content-Type-Options":"nosniff"}});}
@@ -16,6 +17,11 @@ export async function relay(request:Request,parts:string[]){
  if(!config)return failure(503);
  const headers=new Headers({accept:"application/json"});
  if(config.gatewaySecret)headers.set("x-mayport-gateway",config.gatewaySecret);
+ if(process.env.MAYPORT_TRUST_EDGE_IP==="true"){
+  const ip=trustedEdgeIp(request.headers,process.env.MAYPORT_EDGE_IP_SECRET||"");
+  if(!config.secure||!ip)return failure(403);
+  headers.set("x-mayport-client-ip",ip);
+ }
  const cookie=selectedCookies(request.headers.get("cookie")||"",config.secure);
  if(cookie)headers.set("cookie",cookie);
  let body:Uint8Array<ArrayBuffer>|undefined;

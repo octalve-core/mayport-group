@@ -92,7 +92,9 @@ MAYPORT_GATEWAY_SECRET = env.str("MAYPORT_GATEWAY_SECRET", default="")
 MAYPORT_GATEWAY_REQUIRED = DEPLOYED or env.bool("MAYPORT_GATEWAY_REQUIRED", default=False)
 if MAYPORT_GATEWAY_REQUIRED and (len(MAYPORT_GATEWAY_SECRET) < 48 or len(set(MAYPORT_GATEWAY_SECRET)) < 12 or MAYPORT_GATEWAY_SECRET == SECRET_KEY):
     raise ImproperlyConfigured("A separate strong gateway secret is required")
-# Never accept client-IP headers until the external ingress is separately verified.
+MAYPORT_TRUST_EDGE_IP = env.bool("MAYPORT_TRUST_EDGE_IP", default=False)
+if MAYPORT_TRUST_EDGE_IP and not MAYPORT_GATEWAY_REQUIRED:
+    raise ImproperlyConfigured("Edge IP trust requires authenticated gateway")
 SECURE_CONTENT_TYPE_NOSNIFF = True
 SECURE_REFERRER_POLICY = "strict-origin-when-cross-origin"
 X_FRAME_OPTIONS = "DENY"

@@ -72,6 +72,9 @@ jobs:
           umask 077
           python backend/manage.py migrate --noinput
           python backend/manage.py seed_integration_test --output "$MAYPORT_TEST_FIXTURES"
+          PGPASSWORD=ephemeral_ci_password psql -X -v ON_ERROR_STOP=1 -h 127.0.0.1 -U mayport_ci -d mayport_integration -c "CREATE ROLE mayport_runtime LOGIN PASSWORD 'synthetic_runtime_ci_password' NOSUPERUSER NOCREATEDB NOCREATEROLE NOINHERIT"
+          PGPASSWORD=ephemeral_ci_password psql -X -v ON_ERROR_STOP=1 -h 127.0.0.1 -U mayport_ci -d mayport_integration -f backend/migration/runtime_privileges.sql
+          export DATABASE_URL=postgresql://mayport_runtime:synthetic_runtime_ci_password@127.0.0.1:5432/mayport_integration
           python backend/manage.py runserver 127.0.0.1:8000 --noreload > "$RUNNER_TEMP/django.log" 2>&1 &
           django=$!
           pnpm --dir frontend start --hostname 127.0.0.1 > "$RUNNER_TEMP/next.log" 2>&1 &

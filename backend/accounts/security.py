@@ -29,10 +29,13 @@ def audit(action, *, actor=None, subject=None, request=None):
 
 
 def client_ip(request):
-    # Never trust arbitrary forwarding headers. Verified ingress/BFF IP propagation
-    # is a separate integration gate; meanwhile proxy clients share this limit.
+    # Only the authenticated gateway may transmit an independently verified IP.
+    # Until the edge is configured, fall back to the connection address.
+    candidate=request.META.get("REMOTE_ADDR", "")
+    if settings.MAYPORT_TRUST_EDGE_IP and getattr(request,"mayport_gateway_verified",False):
+        candidate=request.META.get("HTTP_X_MAYPORT_CLIENT_IP",candidate)
     try:
-        return ipaddress.ip_address(request.META.get("REMOTE_ADDR", "")).compressed
+        return ipaddress.ip_address(candidate).compressed
     except ValueError:
         return "unattributed"
 

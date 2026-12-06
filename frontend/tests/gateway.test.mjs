@@ -22,3 +22,12 @@ test("ambiguous traversal, invalid UUID and write query parameters are rejected"
  assert.equal(allowedRoute("GET",["business","content"],q("page=0")),false);
  assert.equal(allowedRoute("GET",["business","content"],q("page=10001")),false);
 });
+
+test("edge IP requires authenticated ingress and a single valid address",async()=>{
+ const {trustedEdgeIp}=await import("../src/lib/django/edge-trust.ts");
+ const secret="fixture-only-distinct-edge-secret-1234567890-abcdef";
+ assert.equal(trustedEdgeIp(new Headers({"cf-connecting-ip":"192.0.2.1"}),secret),null);
+ assert.equal(trustedEdgeIp(new Headers({"x-mayport-edge-key":"fake","cf-connecting-ip":"192.0.2.1"}),secret),null);
+ assert.equal(trustedEdgeIp(new Headers({"x-mayport-edge-key":secret,"cf-connecting-ip":"192.0.2.1, 192.0.2.2"}),secret),null);
+ assert.equal(trustedEdgeIp(new Headers({"x-mayport-edge-key":secret,"cf-connecting-ip":"2001:db8::1"}),secret),"2001:db8::1");
+});

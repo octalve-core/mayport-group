@@ -32,3 +32,11 @@ class GatewayHardeningTests(TestCase):
             SecurityEvent.objects.filter(pk=row.pk).update(action="changed")
         with self.assertRaises(DatabaseError),transaction.atomic():
             SecurityEvent.objects.filter(pk=row.pk).delete()
+
+
+    @override_settings(MAYPORT_TRUST_EDGE_IP=True)
+    def test_only_authenticated_gateway_can_supply_ip(self):
+        meta={"REMOTE_ADDR":"192.0.2.4","HTTP_X_MAYPORT_CLIENT_IP":"203.0.113.1"}
+        self.assertEqual(client_ip(SimpleNamespace(META=meta)),"192.0.2.4")
+        self.assertEqual(client_ip(SimpleNamespace(META=meta,mayport_gateway_verified=True)),"203.0.113.1")
+        self.assertEqual(client_ip(SimpleNamespace(META={**meta,"HTTP_X_MAYPORT_CLIENT_IP":"bad"},mayport_gateway_verified=True)),"unattributed")

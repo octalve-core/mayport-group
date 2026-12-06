@@ -41,6 +41,7 @@ async function api(page,path,method="GET",data={}){
  },{path,method,data});
 }
 try{
+ const direct=await fetch("http://127.0.0.1:8000/api/v1/auth/csrf/");assert.equal(direct.status,403);
  const anon=await makeContext();const publicPage=await anon.newPage();
  await publicPage.goto(base+"/admin");await publicPage.waitForURL("**/sign-in");
  assert.equal((await api(publicPage,"accounts/me")).status,403);

@@ -42,4 +42,5 @@ class GatewayBoundaryMiddleware:
             expected=settings.MAYPORT_GATEWAY_SECRET
             if not expected or len(supplied)>256 or not hmac.compare_digest(supplied.encode(),expected.encode()):
                 return JsonResponse({"detail":"Request could not be accepted."},status=403)
+            request.mayport_gateway_verified=True
         return self.get_response(request)
