@@ -1,22 +1,4 @@
-import { requireRole } from "@/src/app/lib/auth/session";
-import { WorkspaceShell } from "@/src/app/components/workspace-shell";
-import { AnnouncementsPage } from "@/src/features/portal/announcements/page";
-export default async function Page() {
-  const session = await requireRole([
-    "super_admin",
-    "corporate_admin",
-    "editor",
-    "approver",
-    "hr_admin",
-    "hse_officer",
-    "operations_editor",
-    "enquiry_officer",
-    "staff",
-    "auditor",
-  ]);
-  return (
-    <WorkspaceShell mode="portal" name={session.name} role={session.role}>
-      <AnnouncementsPage />
-    </WorkspaceShell>
-  );
-}
+import {requireRole} from "@/src/app/lib/auth/session";
+import {WorkspaceShell} from "@/src/app/components/workspace-shell";
+import {WorkspaceConsole} from "@/src/features/workspace/components/workspace-console";
+export default async function Page(){const account=await requireRole(["super_admin","corporate_admin","editor","approver","hr_admin","hse_officer","operations_editor","enquiry_officer","auditor","staff"]);return <WorkspaceShell mode="portal" name={account.name} role={account.role} account={account}><WorkspaceConsole account={account} section="portal"/></WorkspaceShell>}
