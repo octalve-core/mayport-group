@@ -1,0 +1,6 @@
+import { downstreamData } from "../data";
+import { EditorialSection, TextPanels, ProcessTimeline, ClosingSection } from "@/src/components/shared/corporate-editorial";
+export function EditorialContent(){return <><EditorialSection eyebrow="Service scope" title="Keeping facilities ready for operation." tone="paper"><TextPanels layout="list" items={downstreamData.capabilities.map(title=>({title}))}/></EditorialSection>
+<EditorialSection eyebrow="Quality and HSE" title="Controls relevant to the scope." tone="paper"><TextPanels layout="pair" items={downstreamData.safety.map(title=>({title}))}/></EditorialSection>
+<EditorialSection eyebrow="Technical disciplines" title="Facility and shutdown interfaces" tone="rust"><TextPanels layout="pair" items={downstreamData.expertise.map(title=>({title}))}/></EditorialSection>
+<EditorialSection eyebrow="Delivery sequence" title="Safe facility handover"><ProcessTimeline items={downstreamData.process.map(title=>({title}))}/></EditorialSection><ClosingSection title="Discuss your downstream facility needs." text="Tell us about the scope, location and technical requirements so the appropriate team can review your enquiry." href="/contact/enquiry?type=service" label="Request a service" tone="rust"/></>}

@@ -1,0 +1,6 @@
+import { engineeringConstructionData } from "../data";
+import { EditorialSection, TextPanels, ProcessTimeline, ClosingSection } from "@/src/components/shared/corporate-editorial";
+export function EditorialContent(){return <><EditorialSection eyebrow="Delivery sequence" title="Construction and commissioning controls"><ProcessTimeline items={engineeringConstructionData.process.map(title=>({title}))}/></EditorialSection>
+<EditorialSection eyebrow="Service scope" title="From constructability to handover." tone="paper"><TextPanels layout="mosaic" items={engineeringConstructionData.capabilities.map(title=>({title}))}/></EditorialSection>
+<EditorialSection eyebrow="Technical disciplines" title="Engineering interfaces" tone="navy"><TextPanels layout="list" items={engineeringConstructionData.expertise.map(title=>({title}))}/></EditorialSection>
+<EditorialSection eyebrow="Quality and HSE" title="Controls relevant to the scope." tone="paper"><TextPanels layout="pair" items={engineeringConstructionData.safety.map(title=>({title}))}/></EditorialSection><ClosingSection title="Discuss an engineering or construction scope." text="Tell us about the scope, location and technical requirements so the appropriate team can review your enquiry." href="/contact/enquiry?type=service" label="Request a service" tone="navy"/></>}

@@ -1,0 +1,6 @@
+import { marineOffshoreData } from "../data";
+import { EditorialSection, TextPanels, ProcessTimeline, ClosingSection } from "@/src/components/shared/corporate-editorial";
+export function EditorialContent(){return <><EditorialSection eyebrow="Technical disciplines" title="Marine coordination and readiness" tone="teal"><TextPanels layout="list" items={marineOffshoreData.expertise.map(title=>({title}))}/></EditorialSection>
+<EditorialSection eyebrow="Service scope" title="Connecting shore and offshore." tone="paper"><TextPanels layout="pair" items={marineOffshoreData.capabilities.map(title=>({title}))}/></EditorialSection>
+<EditorialSection eyebrow="Delivery sequence" title="Marine-interface assurance"><ProcessTimeline items={marineOffshoreData.process.map(title=>({title}))}/></EditorialSection>
+<EditorialSection eyebrow="Quality and HSE" title="Controls relevant to the scope." tone="paper"><TextPanels layout="pair" items={marineOffshoreData.safety.map(title=>({title}))}/></EditorialSection><ClosingSection title="Plan your marine support requirement." text="Tell us about the scope, location and technical requirements so the appropriate team can review your enquiry." href="/contact/enquiry?type=service" label="Request a service" tone="teal"/></>}

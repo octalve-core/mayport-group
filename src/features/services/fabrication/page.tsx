@@ -1,1 +1,4 @@
-import{FabricationHero}from"./sections/fabrication-hero";import{FabricationOverview}from"./sections/fabrication-overview";import{FabricationCapabilities}from"./sections/fabrication-capabilities";import{FabricationExpertise}from"./sections/fabrication-expertise";import{FabricationSafety}from"./sections/fabrication-safety";import{FabricationProcess}from"./sections/fabrication-process";import{FabricationCta}from"./sections/fabrication-cta";export function FabricationPage(){return <main className="page-layout-4"><FabricationHero/><FabricationOverview/><FabricationCapabilities/><FabricationExpertise/><FabricationSafety/><FabricationProcess/><FabricationCta/></main>}
+import { fabricationData } from "./data";
+import { CorporateIntro } from "@/src/components/shared/corporate-editorial";
+import { EditorialContent } from "./sections/editorial-content";
+export function FabricationPage(){return <main className="mp05-page" data-page="fabrication"><CorporateIntro eyebrow={fabricationData.eyebrow} title={fabricationData.title} summary={fabricationData.summary} tone="plum" /><EditorialContent/></main>}

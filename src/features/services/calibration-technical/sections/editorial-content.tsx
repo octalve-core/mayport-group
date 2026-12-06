@@ -1,0 +1,6 @@
+import { calibrationTechnicalData } from "../data";
+import { EditorialSection, TextPanels, ProcessTimeline, ClosingSection } from "@/src/components/shared/corporate-editorial";
+export function EditorialContent(){return <><EditorialSection eyebrow="Technical disciplines" title="Measurement disciplines" tone="forest"><TextPanels layout="pair" items={calibrationTechnicalData.expertise.map(title=>({title}))}/></EditorialSection>
+<EditorialSection eyebrow="Delivery sequence" title="The calibration sequence"><ProcessTimeline items={calibrationTechnicalData.process.map(title=>({title}))}/></EditorialSection>
+<EditorialSection eyebrow="Service scope" title="Confidence in measurement." tone="paper"><TextPanels layout="list" items={calibrationTechnicalData.capabilities.map(title=>({title}))}/></EditorialSection>
+<EditorialSection eyebrow="Quality and HSE" title="Controls relevant to the scope." tone="paper"><TextPanels layout="pair" items={calibrationTechnicalData.safety.map(title=>({title}))}/></EditorialSection><ClosingSection title="Discuss a calibration or inspection requirement." text="Tell us about the scope, location and technical requirements so the appropriate team can review your enquiry." href="/contact/enquiry?type=service" label="Request a service" tone="forest"/></>}

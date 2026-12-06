@@ -1,0 +1,6 @@
+import { procurementLogisticsData } from "../data";
+import { EditorialSection, TextPanels, ProcessTimeline, ClosingSection } from "@/src/components/shared/corporate-editorial";
+export function EditorialContent(){return <><EditorialSection eyebrow="Delivery sequence" title="From requisition to delivery"><ProcessTimeline items={procurementLogisticsData.process.map(title=>({title}))}/></EditorialSection>
+<EditorialSection eyebrow="Technical disciplines" title="Procurement and logistics disciplines" tone="rust"><TextPanels layout="list" items={procurementLogisticsData.expertise.map(title=>({title}))}/></EditorialSection>
+<EditorialSection eyebrow="Service scope" title="The right materials, coordinated responsibly." tone="paper"><TextPanels layout="mosaic" items={procurementLogisticsData.capabilities.map(title=>({title}))}/></EditorialSection>
+<EditorialSection eyebrow="Quality and HSE" title="Controls relevant to the scope." tone="paper"><TextPanels layout="pair" items={procurementLogisticsData.safety.map(title=>({title}))}/></EditorialSection><ClosingSection title="Discuss your sourcing and delivery needs." text="Tell us about the scope, location and technical requirements so the appropriate team can review your enquiry." href="/contact/enquiry?type=service" label="Request a service" tone="rust"/></>}

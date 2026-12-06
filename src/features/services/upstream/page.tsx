@@ -1,1 +1,4 @@
-import{UpstreamHero}from"./sections/upstream-hero";import{UpstreamOverview}from"./sections/upstream-overview";import{UpstreamCapabilities}from"./sections/upstream-capabilities";import{UpstreamExpertise}from"./sections/upstream-expertise";import{UpstreamSafety}from"./sections/upstream-safety";import{UpstreamProcess}from"./sections/upstream-process";import{UpstreamCta}from"./sections/upstream-cta";export function UpstreamPage(){return <main className="page-layout-4"><UpstreamHero/><UpstreamOverview/><UpstreamCapabilities/><UpstreamExpertise/><UpstreamSafety/><UpstreamProcess/><UpstreamCta/></main>}
+import { upstreamData } from "./data";
+import { CorporateIntro } from "@/src/components/shared/corporate-editorial";
+import { EditorialContent } from "./sections/editorial-content";
+export function UpstreamPage(){return <main className="mp05-page" data-page="upstream"><CorporateIntro eyebrow={upstreamData.eyebrow} title={upstreamData.title} summary={upstreamData.summary} tone="navy" image="/images/home/refinery-night.png"/><EditorialContent/></main>}

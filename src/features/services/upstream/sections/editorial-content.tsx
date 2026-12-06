@@ -1,0 +1,6 @@
+import { upstreamData } from "../data";
+import { EditorialSection, TextPanels, ProcessTimeline, ClosingSection } from "@/src/components/shared/corporate-editorial";
+export function EditorialContent(){return <><EditorialSection eyebrow="Service scope" title="Supporting the well programme." tone="paper"><TextPanels layout="mosaic" items={upstreamData.capabilities.map(title=>({title}))}/></EditorialSection>
+<EditorialSection eyebrow="Technical disciplines" title="Technical expertise across the well lifecycle" tone="navy"><TextPanels layout="list" items={upstreamData.expertise.map(title=>({title}))}/></EditorialSection>
+<EditorialSection eyebrow="Delivery sequence" title="Well-site controls"><ProcessTimeline items={upstreamData.process.map(title=>({title}))}/></EditorialSection>
+<EditorialSection eyebrow="Quality and HSE" title="Controls relevant to the scope." tone="paper"><TextPanels layout="pair" items={upstreamData.safety.map(title=>({title}))}/></EditorialSection><ClosingSection title="Discuss an upstream requirement." text="Tell us about the scope, location and technical requirements so the appropriate team can review your enquiry." href="/contact/enquiry?type=service" label="Request a service" tone="navy"/></>}

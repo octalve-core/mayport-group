@@ -1,1 +1,4 @@
-import{DownstreamHero}from"./sections/downstream-hero";import{DownstreamOverview}from"./sections/downstream-overview";import{DownstreamCapabilities}from"./sections/downstream-capabilities";import{DownstreamExpertise}from"./sections/downstream-expertise";import{DownstreamSafety}from"./sections/downstream-safety";import{DownstreamProcess}from"./sections/downstream-process";import{DownstreamCta}from"./sections/downstream-cta";export function DownstreamPage(){return <main className="page-layout-2"><DownstreamHero/><DownstreamOverview/><DownstreamCapabilities/><DownstreamExpertise/><DownstreamSafety/><DownstreamProcess/><DownstreamCta/></main>}
+import { downstreamData } from "./data";
+import { CorporateIntro } from "@/src/components/shared/corporate-editorial";
+import { EditorialContent } from "./sections/editorial-content";
+export function DownstreamPage(){return <main className="mp05-page" data-page="downstream"><CorporateIntro eyebrow={downstreamData.eyebrow} title={downstreamData.title} summary={downstreamData.summary} tone="rust" image="/images/home/refinery-night.png"/><EditorialContent/></main>}
