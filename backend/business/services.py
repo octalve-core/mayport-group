@@ -1,5 +1,5 @@
 from django.db import IntegrityError, transaction
-from django.db.models import F
+from django.db.models import F, Q
 from django.shortcuts import get_object_or_404
 from django.utils import timezone
 from rest_framework.exceptions import APIException, PermissionDenied, ValidationError
@@ -88,7 +88,10 @@ def transition_content(request,pk,data):
         if item.state != "draft":
             raise Conflict()
         item.state = "review"
-        reviewers = User.objects.filter(is_active=True,role=User.Role.APPROVER,department=item.department).exclude(pk=revision.author_id)
+        reviewers = User.objects.filter(is_active=True).filter(
+            Q(role=User.Role.APPROVER,department=item.department) |
+            Q(role=User.Role.SUPER_ADMIN,is_staff=True,is_superuser=True)
+        ).exclude(pk=revision.author_id)
         for recipient in reviewers.values_list("pk",flat=True):
             notify(recipient,"content_review_requested",item.pk,item.department)
     else:

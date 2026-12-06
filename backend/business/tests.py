@@ -128,7 +128,8 @@ class BusinessTests(TestCase):
         submitted=self.action(self.e,item,"submit")
         self.assertEqual(post(self.a,f"content/{item['id']}/actions/",{"version":item["version"],"action":"approve"}).status_code,409)
         self.assertEqual(post(self.e,f"content/{item['id']}/revisions/",{"version":submitted["version"],"title":"Edit","body":"Edit"}).status_code,409)
-        self.assertEqual(self.e.delete(PREFIX+f"content/{item['id']}/").status_code,405)
+        token=self.e.get("/api/v1/auth/csrf/").json()["csrf_token"]
+        self.assertEqual(self.e.delete(PREFIX+f"content/{item['id']}/",HTTP_X_CSRFTOKEN=token).status_code,405)
 
     def test_department_change_and_revocation(self):
         item=self.create()
@@ -259,3 +260,66 @@ class DatabaseIntegrityTests(TransactionTestCase):
             Content.objects.filter(pk=item.pk).update(revision=2)
         row.refresh_from_db()
         self.assertEqual(row.title,"Original")
+
+
+    def test_business_audit_is_append_only(self):
+        event=BusinessEvent.objects.create(action="test_event",object_kind="content",object_id=uuid4(),department="communications")
+        with self.assertRaises(DatabaseError),transaction.atomic():
+            BusinessEvent.objects.filter(pk=event.pk).update(action="changed")
+        with self.assertRaises(DatabaseError),transaction.atomic():
+            BusinessEvent.objects.filter(pk=event.pk).delete()
+        self.assertEqual(BusinessEvent.objects.get(pk=event.pk).action,"test_event")
+
+
+@override_settings(MAYPORT_BUSINESS_ENABLED=True,MAYPORT_AUTH_ENABLED=True)
+class ConcurrentWorkflowTests(TransactionTestCase):
+    def test_two_reviewers_cannot_commit_same_version(self):
+        from concurrent.futures import ThreadPoolExecutor
+        from threading import Barrier
+        from django.db import close_old_connections
+
+        editor=account(User.Role.EDITOR,"communications")
+        clients=[browser(account(User.Role.APPROVER,"communications")) for _ in range(2)]
+        with transaction.atomic():
+            item=Content.objects.create(kind="news",slug="concurrent",department="communications",created_by=editor,state="review")
+            Revision.objects.create(item=item,number=1,title="Review",body="Review",author=editor)
+        barrier=Barrier(2)
+
+        def attempt(client):
+            close_old_connections()
+            try:
+                barrier.wait(timeout=10)
+                response=post(client,f"content/{item.pk}/actions/",{"version":1,"action":"approve"})
+                return response.status_code
+            finally:
+                close_old_connections()
+
+        with ThreadPoolExecutor(max_workers=2) as pool:
+            results=list(pool.map(attempt,clients))
+        self.assertEqual(sorted(results),[200,409])
+        item.refresh_from_db()
+        self.assertEqual(item.state,"approved")
+        self.assertEqual(item.version,2)
+        self.assertEqual(BusinessEvent.objects.filter(object_id=item.pk,action="content_approve").count(),1)
+
+
+class FileIntegrityTests(TestCase):
+    def test_valid_stream_and_invalid_size_digest_signature(self):
+        import hashlib
+        from io import BytesIO
+        from .file_integrity import inspect_stream, InvalidAsset
+        body=b"%PDF-1.7\nsynthetic-test"
+        correct={"expected_size":len(body),"expected_sha256":hashlib.sha256(body).hexdigest(),"mime_type":"application/pdf"}
+        self.assertEqual(inspect_stream(BytesIO(body),**correct)["size"],len(body))
+        for changes in ({"expected_size":len(body)-1},{"expected_size":len(body)+1},{"expected_sha256":"0"*64},{"mime_type":"image/png"}):
+            with self.subTest(changes=changes),self.assertRaises(InvalidAsset):
+                inspect_stream(BytesIO(body),**(correct|changes))
+
+    def test_stream_validation_is_not_a_scan(self):
+        from .file_integrity import inspect_stream
+        from io import BytesIO
+        import hashlib
+        data=b"%PDF-1.7\nsynthetic"
+        verified=inspect_stream(BytesIO(data),expected_size=len(data),expected_sha256=hashlib.sha256(data).hexdigest(),mime_type="application/pdf")
+        self.assertNotIn("clean",verified)
+        self.assertNotIn("url",verified)

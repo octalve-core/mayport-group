@@ -5,7 +5,7 @@ from .policy import DEPARTMENTS, KINDS, CATEGORY_DEPARTMENT
 class StrictSerializer(serializers.Serializer):
     def to_internal_value(self, data):
         if not isinstance(data, dict) or set(data) - set(self.fields):
-            raise serializers.ValidationError("Unexpected fields.")
+            raise serializers.ValidationError({"non_field_errors": ["Unexpected fields or invalid object."]})
         return super().to_internal_value(data)
 
 
