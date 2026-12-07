@@ -1,0 +1,23 @@
+@reference "./globals.css";
+/* Tailwind composition with one isolated blend layer for the actual knockout. */
+.ih-hero{@apply relative isolate grid min-h-svh overflow-hidden bg-[#0B2D71] text-[#151515];grid-template-rows:minmax(clamp(22rem,62svh,54rem),1fr) auto auto;}
+.ih-media{@apply absolute inset-0 z-0 bg-[#0B2D71];}
+.ih-media img,.ih-media video{@apply invisible absolute inset-0 size-full object-cover object-center;}
+.ih-media .ih-ready{@apply visible;}
+.ih-hero:not([data-media-state="empty"]) .ih-media::after{content:"";@apply pointer-events-none absolute inset-0;background:linear-gradient(180deg,rgba(11,45,113,.48) 0%,rgba(11,45,113,.12) 30%,rgba(11,45,113,.32) 62%,rgba(11,45,113,.58) 100%);}
+.ih-picture{@apply relative z-[1] flex min-w-0 items-end justify-end pb-9 pt-6; padding-inline:max(5vw,calc((100vw - 76rem)/2));}
+.ih-mask{@apply relative z-[1] min-w-0 bg-white text-center text-[#0B2D71] pt-[clamp(2rem,3.6vw,4rem)] pb-[clamp(.65rem,1.4vw,1.6rem)] px-[max(1rem,5vw)];}
+.ih-mask h1{@apply mx-auto max-w-[86rem] text-balance text-[clamp(3rem,8.1vw,9.5rem)] font-medium leading-[1.08] tracking-[-.035em] [overflow-wrap:anywhere];color:inherit;-webkit-text-fill-color:currentColor;background:none;background-clip:border-box;}
+.ih-medium .ih-mask h1{@apply text-[clamp(2.7rem,6.4vw,7rem)];}
+.ih-long .ih-mask h1{@apply text-[clamp(2.4rem,5.25vw,6rem)];}
+@supports(mix-blend-mode:screen){.ih-hero .ih-mask{@apply mix-blend-screen text-black;}}
+.ih-summary{@apply relative z-[1] grid min-w-0 content-start justify-items-center bg-white px-[max(1rem,5vw)] pb-[clamp(2.5rem,5vw,5.2rem)] text-center;}
+.ih-summary p{@apply m-0 max-w-[50rem] text-pretty text-[clamp(1.15rem,1.48vw,1.55rem)] font-normal leading-[1.43] text-[#151515];}
+.ih-play{@apply grid size-11 cursor-pointer place-items-center rounded-full border-0 bg-white text-[#121212] shadow-sm;}
+.ih-play svg{@apply size-6 fill-current;}
+.ih-play:focus-visible{@apply outline-2 outline-offset-4 outline-[#59B836];}
+@media(max-width:760px){.ih-hero{grid-template-rows:minmax(22rem,67svh) auto auto}.ih-picture{@apply px-6 pt-4 pb-6;}.ih-mask{@apply px-4 pt-9 pb-3;}.ih-mask h1{@apply text-[clamp(2.55rem,11.6vw,4.5rem)] leading-[1.12] tracking-[-.025em];}.ih-medium .ih-mask h1{@apply text-[clamp(2.3rem,9vw,3.5rem)];}.ih-long .ih-mask h1{@apply text-[clamp(2.1rem,8vw,3.1rem)];}.ih-summary{@apply px-4 pb-10;}.ih-summary p{@apply text-[clamp(1.06rem,4.6vw,1.35rem)] leading-[1.45];}}
+@media(forced-colors:active){.ih-hero .ih-mask{mix-blend-mode:normal;color:CanvasText;background:Canvas}.ih-summary{background:Canvas;color:CanvasText}.ih-summary p{color:CanvasText}}
+@media(max-width:1199px){.mn-bar{grid-template-columns:44px minmax(0,1fr) 44px}.mn-logo{@apply col-start-2 row-start-1 justify-self-center;}.mn-mobile-actions{@apply contents;}.mn-mobile-actions>button[aria-label="Open navigation"]{@apply col-start-1 row-start-1;}.mn-mobile-actions>button[aria-label="Search Mayport"]{@apply col-start-3 row-start-1;}}
+.ih-hero[data-media-state="empty"] .ih-picture,.ih-hero[data-media-state="empty"] .ih-media{@apply bg-[#0B2D71];}
+body:has(.ih-hero[data-media-state="empty"]) .mn-header:not(.mn-solid):not(.mn-open){@apply bg-transparent;}

@@ -1,6 +1,6 @@
 import Link from "next/link";
+import {InnerPageHero} from "./inner-page-hero";
 export function InformationPage({
-  eyebrow,
   title,
   intro,
   sections,
@@ -12,13 +12,7 @@ export function InformationPage({
 }) {
   return (
     <main>
-      <section className="info-hero section">
-        <div className="shell">
-          <p className="eyebrow light">{eyebrow}</p>
-          <h1>{title}</h1>
-          <p>{intro}</p>
-        </div>
-      </section>
+      <InnerPageHero title={title} summary={intro}/>
       <section className="section">
         <div className="shell info-content">
           {sections.map((x) => (

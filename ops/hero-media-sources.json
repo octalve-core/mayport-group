@@ -1,0 +1,104 @@
+{
+  "note": "Provisional thematic stock; never represented as Mayport facilities or employees. Source pages are free Unsplash license; verify before publication.",
+  "stock": {
+    "people": {
+      "id": "fQZssL7wHXA",
+      "source": "https://unsplash.com/photos/construction-workers-with-hard-hats-and-vests-talking-fQZssL7wHXA",
+      "cdn": "https://images.unsplash.com/photo-1774599730806-61591b84280e?auto=format&fit=max&fm=jpg&w=1800&q=82"
+    },
+    "port": {
+      "id": "Gpl2T4GTKz4",
+      "source": "https://unsplash.com/photos/ships-docked-at-a-busy-industrial-port-with-factories-Gpl2T4GTKz4",
+      "cdn": "https://images.unsplash.com/photo-1758246140766-c5a767963c05?auto=format&fit=max&fm=jpg&w=1800&q=82"
+    },
+    "oil": {
+      "id": "x-EG-R-bUTI",
+      "source": "https://unsplash.com/photos/a-group-of-oil-pumps-sitting-on-top-of-a-field-x-EG-R-bUTI",
+      "cdn": "https://images.unsplash.com/photo-1648369000096-109763c11e8e?auto=format&fit=max&fm=jpg&w=1800&q=82"
+    },
+    "refinery": {
+      "id": "u13zBF4r56A",
+      "source": "https://unsplash.com/photos/red-and-white-tower-under-blue-sky-during-night-time-u13zBF4r56A",
+      "cdn": "https://images.unsplash.com/photo-1588011930968-eadac80e6a5a?auto=format&fit=max&fm=jpg&w=1800&q=82"
+    },
+    "ship": {
+      "id": "ENO4xnfsPFo",
+      "source": "https://unsplash.com/photos/workers-on-a-ship-deck-overlooking-the-ocean-ENO4xnfsPFo",
+      "cdn": "https://images.unsplash.com/photo-1776661616822-ba34fe4e5638?auto=format&fit=max&fm=jpg&w=1800&q=82"
+    },
+    "team": {
+      "id": "VRT8k7BJ7wk",
+      "source": "https://unsplash.com/photos/business-people-collaborating-in-a-modern-office-meeting-VRT8k7BJ7wk",
+      "cdn": "https://images.unsplash.com/photo-1758518729711-1cbacd55efdb?auto=format&fit=max&fm=jpg&w=1800&q=82"
+    },
+    "construction": {
+      "id": "xufUgY2AeGQ",
+      "source": "https://unsplash.com/photos/construction-workers-in-hard-hats-and-safety-vests-on-site-xufUgY2AeGQ",
+      "cdn": "https://images.unsplash.com/photo-1770822662868-4a612845fcdd?auto=format&fit=max&fm=jpg&w=1800&q=82"
+    },
+    "environment": {
+      "id": "1mb2saqN8EM",
+      "source": "https://unsplash.com/photos/wind-turbines-generate-clean-energy-on-a-scenic-landscape-1mb2saqN8EM",
+      "cdn": "https://images.unsplash.com/photo-1748966006043-3df544d90770?auto=format&fit=max&fm=jpg&w=1800&q=82"
+    },
+    "documents": {
+      "id": "zQXdDfmkevA",
+      "source": "https://unsplash.com/photos/two-colleagues-reviewing-documents-at-an-office-desk-zQXdDfmkevA",
+      "cdn": "https://images.unsplash.com/photo-1758611972678-bc3b29b4718f?auto=format&fit=max&fm=jpg&w=1800&q=82"
+    },
+    "shipping": {
+      "id": "azTSkG93BG4",
+      "source": "https://unsplash.com/photos/container-ships-and-cranes-at-a-busy-port-azTSkG93BG4",
+      "cdn": "https://images.unsplash.com/photo-1769776297263-27b09268b126?auto=format&fit=max&fm=jpg&w=1800&q=82"
+    }
+  },
+  "assignments": {
+    "whoweare/overview-whoweare": "people",
+    "whoweare/values": "team",
+    "whoweare/history": "oil",
+    "whoweare/leadership": "team",
+    "whoweare/certifications": "documents",
+    "whoweare/policies": "documents",
+    "whoweare/locations": "port",
+    "whoweare/victor-emeka": "team",
+    "whoweare/juliana-emeka": "team",
+    "whoweare/jennifer-emeka": "team",
+    "whatwedo/overview-whatwedo": "port",
+    "whatwedo/upstream": "oil",
+    "whatwedo/midstream": "port",
+    "whatwedo/downstream": "refinery",
+    "whatwedo/shipping": "shipping",
+    "whatwedo/marine-offshore": "ship",
+    "whatwedo/procurement-logistics": "shipping",
+    "whatwedo/calibration-technical": "construction",
+    "whatwedo/engineering-construction": "construction",
+    "whatwedo/fabrication": "construction",
+    "projects/overview-projects": "construction",
+    "projects/current": "construction",
+    "projects/completed": "port",
+    "projects/case-studies": "documents",
+    "projects/locations": "port",
+    "sustainability/overview-sustainability": "people",
+    "sustainability/environment": "environment",
+    "sustainability/health-safety": "people",
+    "sustainability/community-impact": "team",
+    "sustainability/local-content": "construction",
+    "sustainability/esg": "environment",
+    "media/overview-media": "team",
+    "media/press-releases": "documents",
+    "media/gallery": "port",
+    "media/documents": "documents",
+    "careers/overview-careers": "people",
+    "careers/graduates": "team",
+    "careers/openings": "team",
+    "careers/apply": "documents",
+    "contact/overview-contact": "team",
+    "contact/enquiry": "documents",
+    "legal/privacy": "documents",
+    "legal/terms": "documents",
+    "legal/cookies": "documents",
+    "legal/accessibility": "team",
+    "legal/site-map": "team",
+    "published/overview-published": "documents"
+  }
+}

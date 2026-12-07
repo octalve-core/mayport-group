@@ -31,6 +31,9 @@ jobs:
         run: |
           npm install --global pnpm@11.19.0
           pnpm install --frozen-lockfile
+          base64 -d tests/fixtures/hero-video.webm.base64 > public/header/legal/privacy.webm
+          mkdir -p src/app/ui-verification
+          cp tests/fixtures/workspace-ui-page.tsx.txt src/app/ui-verification/page.tsx
           pnpm build
       - name: Install isolated browser tooling
         run: |
@@ -40,12 +43,14 @@ jobs:
         env:
           MAYPORT_BROWSER_PACKAGE: ${{ runner.temp }}/mayport-browser
           MAYPORT_BROWSER_URL: http://127.0.0.1:3000
+          MAYPORT_TEST_HERO_VIDEO: '1'
         run: |
           pnpm start --hostname 127.0.0.1 > "$RUNNER_TEMP/mayport-server.log" 2>&1 &
           pid=$!
           trap 'kill "$pid" 2>/dev/null || true' EXIT
           for i in $(seq 1 60); do curl -fsS http://127.0.0.1:3000 >/dev/null && break; sleep 1; done
           curl -fsS http://127.0.0.1:3000 >/dev/null
+          node tests/workspace-browser.mjs
           node tests/corporate-browser.mjs
       - name: Capture screenshots
         if: always()

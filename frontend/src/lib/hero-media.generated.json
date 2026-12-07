@@ -1,0 +1,143 @@
+{
+  "careers/apply": {
+    "image": "/header/careers/apply.webp"
+  },
+  "careers/graduates": {
+    "image": "/header/careers/graduates.webp"
+  },
+  "careers/openings": {
+    "image": "/header/careers/openings.webp"
+  },
+  "careers/overview-careers": {
+    "image": "/header/careers/overview-careers.webp"
+  },
+  "contact/enquiry": {
+    "image": "/header/contact/enquiry.webp"
+  },
+  "contact/overview-contact": {
+    "image": "/header/contact/overview-contact.webp"
+  },
+  "legal/accessibility": {
+    "image": "/header/legal/accessibility.webp"
+  },
+  "legal/cookies": {
+    "image": "/header/legal/cookies.webp"
+  },
+  "legal/privacy": {
+    "image": "/header/legal/privacy.webp"
+  },
+  "legal/site-map": {
+    "image": "/header/legal/site-map.webp"
+  },
+  "legal/terms": {
+    "image": "/header/legal/terms.webp"
+  },
+  "media/documents": {
+    "image": "/header/media/documents.webp"
+  },
+  "media/gallery": {
+    "image": "/header/media/gallery.webp"
+  },
+  "media/overview-media": {
+    "image": "/header/media/overview-media.webp"
+  },
+  "media/press-releases": {
+    "image": "/header/media/press-releases.webp"
+  },
+  "projects/case-studies": {
+    "image": "/header/projects/case-studies.webp"
+  },
+  "projects/completed": {
+    "image": "/header/projects/completed.webp"
+  },
+  "projects/current": {
+    "image": "/header/projects/current.webp"
+  },
+  "projects/locations": {
+    "image": "/header/projects/locations.webp"
+  },
+  "projects/overview-projects": {
+    "image": "/header/projects/overview-projects.webp"
+  },
+  "published/overview-published": {
+    "image": "/header/published/overview-published.webp"
+  },
+  "sustainability/community-impact": {
+    "image": "/header/sustainability/community-impact.webp"
+  },
+  "sustainability/environment": {
+    "image": "/header/sustainability/environment.webp"
+  },
+  "sustainability/esg": {
+    "image": "/header/sustainability/esg.webp"
+  },
+  "sustainability/health-safety": {
+    "image": "/header/sustainability/health-safety.webp"
+  },
+  "sustainability/local-content": {
+    "image": "/header/sustainability/local-content.webp"
+  },
+  "sustainability/overview-sustainability": {
+    "image": "/header/sustainability/overview-sustainability.webp"
+  },
+  "whatwedo/calibration-technical": {
+    "image": "/header/whatwedo/calibration-technical.webp"
+  },
+  "whatwedo/downstream": {
+    "image": "/header/whatwedo/downstream.webp"
+  },
+  "whatwedo/engineering-construction": {
+    "image": "/header/whatwedo/engineering-construction.webp"
+  },
+  "whatwedo/fabrication": {
+    "image": "/header/whatwedo/fabrication.webp"
+  },
+  "whatwedo/marine-offshore": {
+    "image": "/header/whatwedo/marine-offshore.webp"
+  },
+  "whatwedo/midstream": {
+    "image": "/header/whatwedo/midstream.webp"
+  },
+  "whatwedo/overview-whatwedo": {
+    "image": "/header/whatwedo/overview-whatwedo.webp"
+  },
+  "whatwedo/procurement-logistics": {
+    "image": "/header/whatwedo/procurement-logistics.webp"
+  },
+  "whatwedo/shipping": {
+    "image": "/header/whatwedo/shipping.webp"
+  },
+  "whatwedo/upstream": {
+    "image": "/header/whatwedo/upstream.webp"
+  },
+  "whoweare/certifications": {
+    "image": "/header/whoweare/certifications.webp"
+  },
+  "whoweare/history": {
+    "image": "/header/whoweare/history.webp"
+  },
+  "whoweare/jennifer-emeka": {
+    "image": "/header/whoweare/jennifer-emeka.webp"
+  },
+  "whoweare/juliana-emeka": {
+    "image": "/header/whoweare/juliana-emeka.webp"
+  },
+  "whoweare/leadership": {
+    "image": "/header/whoweare/leadership.webp"
+  },
+  "whoweare/locations": {
+    "image": "/header/whoweare/locations.webp"
+  },
+  "whoweare/overview-whoweare": {
+    "image": "/header/whoweare/overview-whoweare.webp"
+  },
+  "whoweare/policies": {
+    "image": "/header/whoweare/policies.webp"
+  },
+  "whoweare/values": {
+    "image": "/header/whoweare/values.webp"
+  },
+  "whoweare/victor-emeka": {
+    "image": "/header/whoweare/victor-emeka.webp"
+  }
+}

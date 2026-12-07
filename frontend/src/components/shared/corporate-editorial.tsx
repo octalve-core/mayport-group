@@ -1,4 +1,5 @@
 import Image from "next/image";
+import {InnerPageHero} from "./inner-page-hero";
 import Link from "next/link";
 import type { ReactNode } from "react";
 
@@ -6,8 +7,8 @@ type Tone = "navy" | "teal" | "plum" | "rust" | "forest" | "paper" | "white";
 type Entry = {title:string;text?:string};
 type Destination = {title:string;text:string;href:string};
 
-export function CorporateIntro({eyebrow,title,summary,image,tone="navy"}:{eyebrow:string;title:string;summary:string;image?:string;tone?:Tone}) {
- return <><section className={"mp05-banner mp05-"+tone}>{image && <Image src={image} alt="" fill sizes="100vw" priority/>}<div className="shell mp05-banner-copy"><p className="mp-kicker">{eyebrow}</p><a href="#page-overview" className="mp-arrow">Explore this page ↓</a></div></section><section id="page-overview" className="title-stage mp05-title"><div className="shell"><h1 style={image?{backgroundImage:"url('"+image+"')"}:undefined}>{title}</h1><p>{summary}</p></div></section></>;
+export function CorporateIntro({title,summary}:{eyebrow:string;title:string;summary:string;image?:string;tone?:Tone}) {
+ return <InnerPageHero title={title} summary={summary}/>;
 }
 export function EditorialSection({eyebrow,title,intro,tone="white",children}:{eyebrow:string;title:string;intro?:string;tone?:Tone;children:ReactNode}) {
  return <section className={"mp-editorial mp05-"+tone}><div className="shell"><div className="mp-editorial-heading"><p className="mp-kicker">{eyebrow}</p><h2>{title}</h2>{intro && <p>{intro}</p>}</div>{children}</div></section>;

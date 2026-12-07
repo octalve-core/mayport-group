@@ -1,0 +1,7 @@
+"use client";
+import {useState} from "react";
+import type {Account} from "@/src/app/lib/auth/session";
+import {WorkspaceShell} from "@/src/app/components/workspace-shell";
+import {WorkspaceConsole} from "@/src/features/workspace/components/workspace-console";
+const account:Account={id:"00000000-0000-4000-8000-000000000001",name:"Synthetic browser reviewer",role:"editor",department:"communications",capabilities:["account.read","content.draft","staff.read"],draft_kinds:["page","news"],can_review:false,global_scope:false};
+export default function Fixture(){const [section,setSection]=useState("dashboard");return <WorkspaceShell mode="admin" name={account.name} role={account.role} account={account}><div className="flex gap-3 p-3"><button type="button" onClick={()=>setSection("dashboard")}>Test overview</button><button type="button" onClick={()=>setSection("content")}>Test content</button></div><WorkspaceConsole key={section} account={account} section={section}/></WorkspaceShell>;}

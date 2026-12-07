@@ -1,0 +1,3 @@
+@reference "./globals.css";
+/* Existing editorial CSS has higher specificity: one consistent medium-weight policy. */
+body :is(h1,h2,h3,h4,h5,h6,strong,b,.eyebrow,.mp-kicker,.mp-arrow,.text-link){@apply font-medium; font-weight:var(--font-weight-medium)!important;}
