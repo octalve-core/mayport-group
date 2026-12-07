@@ -76,11 +76,6 @@ try{
  await publicPage.reload();await publicPage.getByText("First published fixture",{exact:true}).waitFor();assert.equal(await publicPage.getByText("Private second revision",{exact:true}).count(),0);
  const noCsrf=await editor.page.request.post(base+"/api/platform/business/content",{headers:{origin:base},data:{}});assert.equal(noCsrf.status(),403);
  const crossOrigin=await editor.page.request.post(base+"/api/platform/auth/logout",{headers:{origin:"https://untrusted.invalid","x-csrftoken":"a".repeat(64)},data:{}});assert.equal(crossOrigin.status(),403);
- // The content details sheet intentionally remains open after saving a revision.
- // Dismiss it through the actual UI before testing logout; never force a click through a modal.
- const detail=editor.page.getByRole("dialog",{name:"Integration story"});
- await detail.getByRole("button",{name:"Close details"}).click();
- await detail.waitFor({state:"hidden"});
  await editor.page.getByRole("button",{name:"Sign out",exact:true}).click();await editor.page.waitForURL("**/sign-in");assert.equal((await api(editor.page,"accounts/me")).status,403);
  await staff.getByRole("button",{name:"Sign out",exact:true}).click();await staff.waitForURL("**/sign-in");
  console.log("Live Django + Next.js integration, virtual passkey enrollment/login, publication isolation and permission checks passed");

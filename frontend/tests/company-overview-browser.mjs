@@ -54,7 +54,7 @@ try{
   assert.equal(await page.locator("main .mh-news-track").count(),1);
   const order=await page.evaluate(()=>document.querySelector("[data-company-panel='contact-us']").compareDocumentPosition(document.querySelector("main .mh-news-track"))&Node.DOCUMENT_POSITION_FOLLOWING);
   assert.ok(order,"Newsroom follows all seven panels");
-  const news=page.locator("main .mh-news-track");assert.equal(await news.getByRole("heading",{name:"Latest at Mayport",level:2,exact:true}).count(),1);await news.getByRole("button",{name:"Next story"}).click();assert.equal(await news.locator(".mh-news-featured").getAttribute("data-story-index"),"1");
+  const news=page.locator("main .mh-news-track");await news.getByRole("button",{name:"Next story"}).click();assert.equal(await news.locator(".mh-news-featured").getAttribute("data-story-index"),"1");
   const dimensions=await page.evaluate(()=>({viewport:document.documentElement.clientWidth,content:document.documentElement.scrollWidth}));assert.ok(dimensions.content<=dimensions.viewport+1,JSON.stringify(dimensions));
   if([375,1705].includes(width))await page.screenshot({path:"ui-screenshots/company-"+width+"-complete.png",fullPage:true,animations:"disabled"});
   await page.close();

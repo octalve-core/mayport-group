@@ -1,5 +1,5 @@
 {
-  "source_commit": "1faccf572a879623b60010dfb9cf2e92735bf7bf",
+  "source_commit": "b160da10299c1728efe071e934caa2157dc86ff0",
   "approval": "repository-derived drafts; corporate factual approval outstanding",
   "records": [
     {
@@ -7,10 +7,10 @@
       "slug": "who-we-are",
       "department": "corporate",
       "title": "Who we are",
-      "summary": "We are an integrated Nigerian energy services company, bringing together oilfield expertise, engineering, marine operations and technical assurance to help clients deliver complex projects safely and efficiently.",
+      "summary": "Mayport Oil and Gas Company Limited is an integrated Nigerian energy-services enterprise supporting upstream, downstream, construction, marine, fabrication, calibration and offshore operations.",
       "body": "Capabilities\n- Integrated service delivery\n- Professional technical teams\n- Flexible project mobilisation\n- Local and international standards\n\nExpertise\n- Energy services\n- Marine operations\n- Industrial construction\n- Technical assurance\n\nProcess\n- Understand the client need\n- Assemble the right disciplines\n- Deliver under clear controls\n- Build lasting operational value\n\nSafety\n- Integrity\n- Collaboration\n- Diversity\n- Excellence",
       "source_path": "frontend/src/features/company/who-we-are/data.ts",
-      "source_git_blob": "86da426ce965791ba2ed4a249ff145ee6270853d"
+      "source_git_blob": "00c56630debd0741b8072919bf86c1efdd6b9200"
     },
     {
       "kind": "service",
