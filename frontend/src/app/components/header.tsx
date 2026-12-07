@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { navigation } from "@/src/config/navigation";
 
 type MenuLink = { label: string; href: string };
@@ -64,6 +64,7 @@ export function Header() {
   const closeTimer=useRef<ReturnType<typeof setTimeout>|null>(null);
   const searchInput=useRef<HTMLInputElement>(null);
   const backButton=useRef<HTMLButtonElement>(null);
+  const returnGroup=useRef<number|null>(null);
   const closeButton=useRef<HTMLButtonElement>(null);
 
   function cancelClose() {
@@ -90,6 +91,7 @@ export function Header() {
   function openDialog(next:"navigation"|"search",trigger:HTMLElement) {
     closePanel();
     opener.current=trigger;
+    returnGroup.current=null;
     setMode(next);setMobileGroup(null);setQuery("");
     dialog.current?.showModal();
     document.documentElement.classList.add("mp-dialog-open");
@@ -99,14 +101,20 @@ export function Header() {
   function enterGroup(index:number) {
     setMobileGroup(index);
     if(dialog.current) dialog.current.scrollTop=0;
-    requestAnimationFrame(()=>backButton.current?.focus());
+
   }
   function backToRoot(){
-    const index=mobileGroup;
+    returnGroup.current=mobileGroup;
     setMobileGroup(null);
     if(dialog.current) dialog.current.scrollTop=0;
-    requestAnimationFrame(()=>{if(index!==null) mobileTriggers.current[index]?.focus();});
+
   }
+
+  useLayoutEffect(()=>{
+    if(!dialog.current?.open||mode!=="navigation") return;
+    if(mobileGroup!==null) backButton.current?.focus();
+    else if(returnGroup.current!==null){mobileTriggers.current[returnGroup.current]?.focus();returnGroup.current=null;}
+  },[mode,mobileGroup]);
 
   useEffect(()=>{
     const update=()=>setSolid(window.scrollY>24);

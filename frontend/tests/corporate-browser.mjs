@@ -118,10 +118,10 @@ try {
     await dialog.getByRole("button",{name:"Back to main menu"}).click();
     await root.waitFor();
     assert.equal(await dialog.getByRole("navigation",{name:"What we do links"}).count(),0);
-    assert.equal(await root.getByRole("button",{name:"What we do",exact:true}).evaluate(el=>document.activeElement===el),true);
+    await mobile.waitForFunction(()=>document.activeElement?.textContent?.trim()==="What we do");
     await mobile.keyboard.press("Escape");
     await dialog.waitFor({state:"hidden"});
-    assert.equal(await opener.evaluate(el=>document.activeElement===el),true);
+    await mobile.waitForFunction(()=>document.activeElement?.getAttribute("aria-label")==="Open navigation");
     await opener.click();
     await root.getByRole("button",{name:"What we do",exact:true}).click();
     await dialog.getByRole("link",{name:"Upstream",exact:true}).click();
