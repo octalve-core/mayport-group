@@ -39,8 +39,9 @@ async function verifyMask(page,path){
  const state=await hero.getAttribute("data-media-state");
  const first=await mask.screenshot({animations:"disabled"});
  await mask.evaluate(el=>el.style.opacity="0");
- const second=await mask.screenshot({animations:"disabled"});
- await mask.evaluate(el=>el.style.removeProperty("opacity"));
+ const bounds=await mask.boundingBox();
+ const second=await page.screenshot({clip:bounds,animations:"disabled"});
+ await mask.evaluate(el=>el.style.removeProperty("visibility"));
  const p=await pixelCompare(first,second);
  assert.ok(p.white>p.total*.35&&p.nonwhite>100,"Readable white mask "+path);
  if(state==="empty")assert.ok(p.navy>100,"Exact brand fallback title "+path);
@@ -64,8 +65,14 @@ try {
           await hero.locator(".ih-media img").evaluate(img=>img.decode());
           await page.waitForFunction(()=>document.querySelector(".ih-hero")?.getAttribute("data-media-state")!=="empty");
         }
+        const expectedFolder={"who-we-are":"whoweare",services:"whatwedo",projects:"projects",sustainability:"sustainability",media:"media",careers:"careers",contact:"contact"};
+        const parts=path.split("/").filter(Boolean),folder=expectedFolder[parts[0]]||"legal";
+        if(!path.startsWith("/published/")){
+          const stem=folder==="legal"?parts[0]:parts.length===1?"overview-"+folder:parts.at(-1);
+          assert.ok((await hero.locator(".ih-media img").getAttribute("src"))?.startsWith("/header/"+folder+"/"+stem+"."),"Independent media slot "+path);
+        } else {assert.equal(await hero.locator(".ih-media img").count(),0,"No borrowed published media");}
         const h=await hero.evaluate(el=>{const a=el.querySelector(".ih-mask"),b=el.querySelector("h1"),c=el.querySelector(".ih-picture");return {width:el.getBoundingClientRect().width,media:c.getBoundingClientRect().height,heading:b.getBoundingClientRect().height,line:parseFloat(getComputedStyle(b).lineHeight),mask:getComputedStyle(a).mixBlendMode,state:el.getAttribute("data-media-state"),src:el.querySelector("img")?.getAttribute("src")}});
-        assert.ok(h.width<=width+1&&h.media>=300&&h.heading>=h.line-1&&(h.state==="empty"?h.mask==="normal":h.mask==="screen")&&(!h.src||h.src.startsWith("/header/")),`Hero geometry ${width} ${path}`);
+        assert.ok(h.width<=width+1&&h.media>=300&&h.heading>=h.line-1&&h.mask==="screen"&&(!h.src||h.src.startsWith("/header/")),`Hero geometry ${width} ${path}: ${JSON.stringify(h)}`);
       }
       if(width===1440&&path!=="/") await verifyMask(page,path);
       const geometry = await page.evaluate(() => ({
