@@ -1,37 +1,4 @@
-/* Client-directed homepage review; exact palette, isolated from backend/workspaces. */
-:root{--mh-navy:#0B2D71;--mh-green:#59B836;--mh-blue:#0078F0;--mh-burgundy:#690021;--mh-paper:#f3f3f3;--mh-ink:#121212;--mh-space:clamp(4.5rem,9vw,9rem)}
-.mp-home-visual,.mh-footer,.mh-header{font-family:Arial,Helvetica,sans-serif}
-.mp-home-visual{color:var(--mh-navy)}
-.mp-home-visual .home-hero,.mp-home-visual .hero-slide{min-height:100svh;color:white}
-.mp-home-visual .hero-slide-copy{padding-top:9rem;padding-bottom:clamp(6.5rem,9vw,9rem)}
-.mp-home-visual .hero-slide-copy h1{font-size:clamp(3rem,7vw,7rem);letter-spacing:-.06em;line-height:1.02}
-.mp-home-visual .hero-slide-copy>a{border-color:var(--mh-green)}
-.mp-home-visual .hero-controls>div button.active::after{background:var(--mh-green)}
-.mh-header,.mh-header.mp-solid{background:white;color:var(--mh-navy);box-shadow:0 1px 0 #0b2d7120}
-.mh-header .mp-header-bar{height:6rem;max-width:100rem}
-.mh-header .mp-brand{width:8rem;height:4.8rem}
-.mh-header .mp-nav-trigger,.mh-header .mp-desktop-nav>a{font-size:clamp(.75rem,.95vw,.92rem);font-weight:500}
-.mh-header .mp-nav-trigger::after,.mh-header .mp-desktop-nav>a::after{background:var(--mh-blue)}
-.mh-header .mp-mega-feature{background:var(--mh-navy)}
-.mh-header .mp-mega{max-height:calc(100dvh - 6rem)}
-.mh-footer{background:var(--mh-navy);color:white;padding:clamp(4rem,6vw,6rem) max(1.25rem,5vw) clamp(3rem,5vw,5rem)}
-.mh-footer-inner{max-width:78rem;margin:auto}
-.mh-footer-grid{display:grid;grid-template-columns:1.12fr 1fr 1fr;gap:clamp(2rem,7vw,7.5rem)}
-.mh-footer-identity{display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;gap:3rem}
-.mh-footer-logo{display:block;width:min(100%,14rem);background:white;border-radius:.3rem;padding:.8rem}
-.mh-footer-logo img{display:block;width:100%;height:auto}
-.mh-footer-message p{font-size:clamp(1.05rem,1.35vw,1.3rem);line-height:1.5;margin:0 0 1rem}
-.mh-footer-group{display:grid;gap:.45rem;margin-bottom:2.5rem}
-.mh-footer-group:last-child{margin-bottom:0}
-.mh-footer-group h2{font-weight:500;font-size:.95rem;margin:0 0 .5rem}
-.mh-footer-group a{font-size:.98rem;line-height:1.45;padding:.23rem 0;min-height:32px}
-.mh-footer-legal{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:.65rem 2rem;margin:clamp(3rem,7vw,7rem) 0 1.75rem}
-.mh-footer-contact{display:flex;justify-content:center;gap:1.25rem;flex-wrap:wrap;overflow-wrap:anywhere;font-size:.95rem}
-.mh-footer-copyright{text-align:center;margin:2.25rem 0 0;font-size:.95rem;line-height:1.5}
-.mp-home-visual :focus-visible,.mh-footer :focus-visible{outline:3px solid #ffd36b;outline-offset:4px}
-@media(max-width:1199px){.mh-header .mp-header-bar{height:4.75rem}.mh-header .mp-brand{width:6.8rem;height:3.7rem}}
-@media(max-width:760px){.mh-footer-grid{grid-template-columns:1fr;gap:2.5rem}.mh-footer-identity{gap:1.5rem}.mh-footer-logo{width:11rem}.mh-footer-group{margin-bottom:1.5rem}.mh-footer-legal,.mh-footer-contact{justify-content:flex-start}.mh-footer-copyright{text-align:left}}
-@media(prefers-reduced-motion:reduce){.mp-home-visual *{transition:none!important;scroll-behavior:auto!important}}
-
-/* Preserve complete photographic framing rather than cutting subjects into square boxes. */
-@media(max-width:760px){.mh-footer-grid{grid-template-columns:1fr;gap:2.5rem}.mh-footer-identity{gap:1.5rem}.mh-footer-logo{width:11rem}.mh-footer-group{margin-bottom:1.5rem}.mh-footer-legal,.mh-footer-contact{justify-content:flex-start}.mh-footer-copyright{text-align:left}}
+@reference "./globals.css";
+/* Only cross-component focus treatment remains here; homepage layout is Tailwind JSX. */
+.mp-home-visual,.mh-footer{@apply font-sans;}
+.mp-home-visual :focus-visible,.mh-footer :focus-visible{@apply outline-2 outline-offset-4 outline-[#ffd36b];}

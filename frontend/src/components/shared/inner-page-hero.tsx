@@ -1,6 +1,6 @@
 "use client";
 import {usePathname} from "next/navigation";
-import {useEffect,useRef,useState} from "react";
+import {useCallback,useEffect,useRef,useState} from "react";
 import {resolveHeroMedia} from "@/src/lib/hero-media";
 
 export function InnerPageHero({title,summary,mediaPath}:{title:string;summary?:string;mediaPath?:string}){
@@ -15,6 +15,7 @@ function HeroScene({pathname,title,summary}:{pathname:string;title:string;summar
  const [videoReady,setVideoReady]=useState(false);
  const [videoFailed,setVideoFailed]=useState(false);
  const [playing,setPlaying]=useState(false);
+ const imageRef=useCallback((el:HTMLImageElement|null)=>{if(el?.complete&&el.naturalWidth>0)setImageReady(true);},[]);
  useEffect(()=>{
   const el=video.current;if(!el)return;
   const motion=window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -30,7 +31,7 @@ function HeroScene({pathname,title,summary}:{pathname:string;title:string;summar
  return <section className={"ih-hero"+size} aria-labelledby="inner-page-title" data-hero-path={pathname} data-hero-image={media.image} data-media-state={state}>
    <div className="ih-media" aria-hidden="true">
     {/* eslint-disable-next-line @next/next/no-img-element -- local pre-optimized hero media must retain its exact URL */}
-    {media.image&&!imageFailed&&<img src={media.image} alt="" loading="eager" fetchPriority="high" className={showImage?"ih-ready":""} onLoad={()=>setImageReady(true)} onError={()=>{setImageFailed(true);setImageReady(false);}}/>}
+    {media.image&&!imageFailed&&<img ref={imageRef} src={media.image} alt="" loading="eager" fetchPriority="high" className={showImage?"ih-ready":""} onLoad={()=>setImageReady(true)} onError={()=>{setImageFailed(true);setImageReady(false);}}/>}
     {media.video&&!videoFailed&&<video key={media.video} ref={video} src={media.video} muted loop playsInline preload="metadata" tabIndex={-1} className={showVideo?"ih-ready":""} onLoadedData={()=>setVideoReady(true)} onPlay={()=>setPlaying(true)} onPause={()=>setPlaying(false)} onError={()=>{setVideoFailed(true);setVideoReady(false);setPlaying(false);}}/>}
    </div>
    <div className="ih-picture">
