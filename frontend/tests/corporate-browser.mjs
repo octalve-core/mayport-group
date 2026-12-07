@@ -69,7 +69,10 @@ try {
         const parts=path.split("/").filter(Boolean),folder=expectedFolder[parts[0]]||"legal";
         if(!path.startsWith("/published/")){
           const stem=folder==="legal"?parts[0]:parts.length===1?"overview-"+folder:parts.at(-1);
-          assert.ok((await hero.locator(".ih-media img").getAttribute("src"))?.startsWith("/header/"+folder+"/"+stem+"."),"Independent media slot "+path);
+          const expected="/header/"+folder+"/"+stem+".";
+          const slot=await hero.getAttribute("data-hero-image");
+          assert.ok(slot?.startsWith(expected),"Independent media slot "+path+": "+slot);
+          assert.ok(["image","video"].includes(await hero.getAttribute("data-media-state")),"Image must load "+path+" "+slot);
         } else {assert.equal(await hero.locator(".ih-media img").count(),0,"No borrowed published media");}
         const h=await hero.evaluate(el=>{const a=el.querySelector(".ih-mask"),b=el.querySelector("h1"),c=el.querySelector(".ih-picture");return {width:el.getBoundingClientRect().width,media:c.getBoundingClientRect().height,heading:b.getBoundingClientRect().height,line:parseFloat(getComputedStyle(b).lineHeight),mask:getComputedStyle(a).mixBlendMode,state:el.getAttribute("data-media-state"),src:el.querySelector("img")?.getAttribute("src")}});
         assert.ok(h.width<=width+1&&h.media>=300&&h.heading>=h.line-1&&h.mask==="screen"&&(!h.src||h.src.startsWith("/header/")),`Hero geometry ${width} ${path}: ${JSON.stringify(h)}`);
@@ -107,8 +110,16 @@ try {
   await desktop.goto(base);
   assert.deepEqual(await desktop.locator(".mh-division h3").allTextContents(),["Upstream","Midstream","Downstream","Shipping"]);
   assert.equal(await desktop.locator(".mh-footer").count(),1);
+  const news=desktop.locator(".mh-news-track");
+  assert.equal(await news.locator(".mh-news-slide").count(),4);
+  assert.equal(await news.getByRole("button",{name:"Previous story",exact:true}).isDisabled(),true);
+  const firstBox=await news.locator(".mh-news-featured").boundingBox();assert.ok(firstBox&&Math.abs(firstBox.x+firstBox.width/2-720)<3);
   await desktop.getByRole("button",{name:"Next story",exact:true}).click();
   await desktop.locator(".mh-news-featured h3").getByText("Precision and technical capability across operations").waitFor();
+  const nextBox=await news.locator(".mh-news-featured").boundingBox();assert.ok(nextBox&&Math.abs(nextBox.x+nextBox.width/2-720)<3);
+  await news.getByRole("button",{name:"Show newsroom story 4"}).click();
+  assert.equal(await news.getByRole("button",{name:"Next story",exact:true}).isDisabled(),true);
+  await news.getByRole("link",{name:"See more",exact:false}).first().waitFor();
   await desktop.evaluate(()=>window.scrollTo(0,0));
   const services=desktop.getByRole("button",{name:"What we do"});
   await services.hover();

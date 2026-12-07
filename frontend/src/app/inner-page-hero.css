@@ -6,7 +6,7 @@
 .ih-hero:not([data-media-state="empty"]) .ih-media::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,45,113,.48) 0%,rgba(11,45,113,.12) 30%,rgba(11,45,113,.32) 62%,rgba(11,45,113,.58) 100%);pointer-events:none}
 .ih-picture{position:relative;z-index:1;min-width:0;display:flex;justify-content:flex-end;align-items:flex-end;padding:1.5rem max(5vw,calc((100vw - 76rem)/2)) 2.2rem}
 .ih-mask{position:relative;z-index:1;min-width:0;background:white;color:#0B2D71;text-align:center;padding:clamp(2rem,3.6vw,4rem) max(1rem,5vw) clamp(.65rem,1.4vw,1.6rem)}
-.ih-mask h1{font-family:Arial,Helvetica,sans-serif;font-size:clamp(3rem,8.1vw,9.5rem);font-weight:900;line-height:1.08;letter-spacing:-.055em;margin:0 auto;max-width:86rem;overflow-wrap:anywhere;text-wrap:balance;color:inherit;-webkit-text-fill-color:currentColor;background:none;background-clip:border-box}
+.ih-mask h1{font-family:Arial,Helvetica,sans-serif;font-size:clamp(3rem,8.1vw,9.5rem);font-weight:500;line-height:1.08;letter-spacing:-.035em;margin:0 auto;max-width:86rem;overflow-wrap:anywhere;text-wrap:balance;color:inherit;-webkit-text-fill-color:currentColor;background:none;background-clip:border-box}
 .ih-medium .ih-mask h1{font-size:clamp(2.7rem,6.4vw,7rem)}
 .ih-long .ih-mask h1{font-size:clamp(2.4rem,5.25vw,6rem)}
 @supports(mix-blend-mode:screen){.ih-hero .ih-mask{mix-blend-mode:screen;color:#000}}
@@ -15,7 +15,7 @@
 .ih-play{display:grid;place-items:center;width:44px;height:44px;background:white;color:#121212;border:0;border-radius:50%;cursor:pointer;box-shadow:0 2px 10px #0003}
 .ih-play svg{width:24px;height:24px;fill:currentColor}
 .ih-play:focus-visible{outline:3px solid #59B836;outline-offset:4px}
-@media(max-width:760px){.ih-hero{grid-template-rows:minmax(22rem,67svh) auto auto;min-height:100svh}.ih-picture{padding:1rem 1.5rem 1.5rem}.ih-mask{padding:2.2rem 1rem .85rem}.ih-mask h1{font-size:clamp(2.55rem,11.6vw,4.5rem);letter-spacing:-.045em;line-height:1.12}.ih-medium .ih-mask h1{font-size:clamp(2.3rem,9vw,3.5rem)}.ih-long .ih-mask h1{font-size:clamp(2.1rem,8vw,3.1rem)}.ih-summary{padding:0 1rem 2.5rem}.ih-summary p{font-size:clamp(1.06rem,4.6vw,1.35rem);line-height:1.45}}
+@media(max-width:760px){.ih-hero{grid-template-rows:minmax(22rem,67svh) auto auto;min-height:100svh}.ih-picture{padding:1rem 1.5rem 1.5rem}.ih-mask{padding:2.2rem 1rem .85rem}.ih-mask h1{font-size:clamp(2.55rem,11.6vw,4.5rem);letter-spacing:-.025em;line-height:1.12}.ih-medium .ih-mask h1{font-size:clamp(2.3rem,9vw,3.5rem)}.ih-long .ih-mask h1{font-size:clamp(2.1rem,8vw,3.1rem)}.ih-summary{padding:0 1rem 2.5rem}.ih-summary p{font-size:clamp(1.06rem,4.6vw,1.35rem);line-height:1.45}}
 @media(forced-colors:active){.ih-hero .ih-mask{mix-blend-mode:normal;color:CanvasText;background:Canvas}.ih-summary{background:Canvas;color:CanvasText}.ih-summary p{color:CanvasText}}
 /* The same centred identity and minimal actions as the mobile reference. */
 @media(max-width:1199px){.mn-bar{grid-template-columns:44px minmax(0,1fr) 44px}.mn-logo{grid-column:2;grid-row:1;justify-self:center}.mn-mobile-actions{display:contents}.mn-mobile-actions>button[aria-label="Open navigation"]{grid-column:1;grid-row:1}.mn-mobile-actions>button[aria-label="Search Mayport"]{grid-column:3;grid-row:1}}

@@ -1,12 +1,35 @@
 "use client";
 import Image from "next/image";
 import Link from "next/link";
-import {useState} from "react";
-// Undated editorial links, not invented news releases.
+import {useState,useRef} from "react";
+// Undated editorial links until approved news has been published.
 const stories=[
-{title:"Our people and the principles behind our work",image:"/images/company/mayport-introduction.png",href:"/who-we-are",category:"Company"},
-{title:"Precision and technical capability across operations",image:"/images/home/digital-operations.png",href:"/services/calibration-technical",category:"Operations"},
-{title:"Responsible operations and a focus on safety",image:"/images/home/refinery-night.png",href:"/sustainability/health-safety",category:"Sustainability"},
-{title:"Explore career opportunities at Mayport",image:"/images/company/mayport-introduction.png",href:"/careers",category:"Careers"}
+ {title:"Our people and the principles behind our work",image:"/header/whoweare/overview-whoweare.webp",href:"/who-we-are",category:"Company"},
+ {title:"Precision and technical capability across operations",image:"/header/whatwedo/calibration-technical.webp",href:"/services/calibration-technical",category:"Operations"},
+ {title:"Responsible operations and a focus on safety",image:"/header/sustainability/health-safety.webp",href:"/sustainability/health-safety",category:"Sustainability"},
+ {title:"Explore career opportunities at Mayport",image:"/header/careers/overview-careers.webp",href:"/careers",category:"Careers"}
 ];
-export function HomeNews(){const [active,setActive]=useState(0);return <section className="mh-news" aria-labelledby="mh-news-heading" aria-roledescription="carousel"><div className="mh-news-layout"><div className="mh-news-heading"><p className="mh-label">Newsroom</p><h2 id="mh-news-heading">Latest at<br/>Mayport</h2><Link href="/media">Explore the newsroom →</Link></div><div className="mh-news-cards">{[0,1,2].map(offset=>{const story=stories[(active+offset)%stories.length];return <article className={offset===0?"mh-news-card mh-news-featured":"mh-news-card"} key={story.href}><div className="mh-news-image"><Image src={story.image} alt="" fill sizes="(max-width:760px) 88vw, 30vw"/></div><div className="mh-news-copy"><p>{story.category} · Explore Mayport</p><h3>{story.title}</h3><Link href={story.href}>→ Explore</Link></div></article>;})}</div></div><div className="mh-news-controls"><button className="mh-news-arrow" aria-label="Previous story" onClick={()=>setActive(v=>(v+stories.length-1)%stories.length)}>←</button>{stories.map((story,index)=><button className={index===active?"mh-news-dot current":"mh-news-dot"} key={story.href} aria-label={`Show newsroom story ${index+1}`} aria-current={index===active?"true":undefined} onClick={()=>setActive(index)}/>)}<button className="mh-news-arrow" aria-label="Next story" onClick={()=>setActive(v=>(v+1)%stories.length)}>→</button><span className="mh-visually-hidden" role="status">Story {active+1} of {stories.length}: {stories[active].title}</span></div></section>;}
+export function HomeNews(){
+ const [active,setActive]=useState(0);
+ const start=useRef<number|null>(null);
+ const last=stories.length-1;
+ const move=(next:number)=>setActive(Math.min(last,Math.max(0,next)));
+ const arrow="grid size-11 shrink-0 place-items-center rounded-full border border-[#101010] text-xl text-[#101010] hover:bg-[#101010] hover:text-white disabled:invisible focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0B2D71]";
+ return <section className="mh-news-track overflow-hidden bg-[#f3f3f3] py-[clamp(5rem,12vw,12rem)] text-[#0B2D71] [--featured:78vw] [--small:57vw] [--gap:1rem] md:[--featured:clamp(19rem,32vw,24rem)] md:[--small:clamp(14rem,23.3vw,17.5rem)] md:[--gap:1.5rem] xl:[--featured:clamp(20rem,22.3vw,27rem)] xl:[--small:clamp(14rem,16.3vw,19.7rem)]" aria-labelledby="mh-news-heading" aria-roledescription="carousel" onKeyDown={e=>{if(e.key==="ArrowLeft"){e.preventDefault();move(active-1);}if(e.key==="ArrowRight"){e.preventDefault();move(active+1);}}}>
+  <div className="mx-auto mb-8 w-[86%] md:hidden"><p className="text-sm font-medium">Newsroom</p><h2 id="mh-news-heading" className="mt-2 text-3xl font-medium">Latest at Mayport</h2></div>
+  <div className="overflow-hidden [touch-action:pan-y]" onTouchStart={e=>{start.current=e.touches[0]?.clientX??null;}} onTouchEnd={e=>{if(start.current!==null){const delta=e.changedTouches[0].clientX-start.current;if(Math.abs(delta)>50)move(active+(delta<0?1:-1));start.current=null;}}}>
+   <div className="mh-news-moving flex w-max items-center gap-[var(--gap)] transition-transform duration-500 ease-out motion-reduce:transition-none" style={{transform:`translateX(calc(50vw - var(--featured) / 2 - (var(--small) + var(--gap)) * ${active+1}))`}}>
+    <div className="w-[var(--small)] shrink-0 pr-6 text-left max-md:invisible" aria-hidden={active!==0}><p className="text-lg font-medium">Newsroom</p><p className="mt-7 text-[clamp(2rem,3vw,3.5rem)] font-medium leading-[1.12] tracking-tight">Latest at<br/>Mayport</p></div>
+    {stories.map((story,index)=><article key={story.href} data-story-index={index} aria-label={`${index+1} of ${stories.length}`} className={"mh-news-slide shrink-0 overflow-hidden rounded-[7px] text-white transition-[width,background-color] duration-500 motion-reduce:transition-none "+(index===active?"mh-news-featured w-[var(--featured)] bg-[#0B2D71]":"w-[var(--small)] bg-[#0063b8]")}>
+     <div className="relative aspect-video bg-[#0B2D71]"><Image src={story.image} alt="" fill unoptimized sizes="(max-width:767px) 78vw, 27vw" className="object-cover"/></div>
+     <div className={"flex flex-col items-start gap-3 "+(index===active?"min-h-[clamp(14rem,14.8vw,18rem)] p-6":"min-h-[clamp(11rem,10.7vw,13rem)] p-4")}>
+      <p className={index===active?"text-sm":"text-xs"}>{story.category}</p><h3 className={"font-medium leading-snug break-words "+(index===active?"text-[clamp(1.25rem,1.6vw,1.9rem)]":"text-[clamp(1rem,1.17vw,1.35rem)]")}>{story.title}</h3><Link tabIndex={index===active?0:-1} href={story.href} className="mt-auto inline-flex min-h-11 items-center gap-2 text-sm font-medium hover:underline">→ Explore</Link>
+     </div>
+    </article>)}
+    <div className="w-[var(--small)] shrink-0 px-4" aria-hidden={active!==last}><Link tabIndex={active===last?0:-1} className="inline-flex min-h-12 items-center rounded-md border border-[#0B2D71] px-5 text-sm font-medium hover:bg-[#0B2D71] hover:text-white" href="/media">See more →</Link></div>
+   </div>
+  </div>
+  <div className="mt-12 flex items-center justify-center gap-2" aria-label="Newsroom carousel controls"><button type="button" className={arrow} disabled={active===0} aria-label="Previous story" onClick={()=>move(active-1)}>←</button>{stories.map((story,index)=><button type="button" key={story.href} aria-label={`Show newsroom story ${index+1}`} aria-current={active===index?"true":undefined} className="grid h-11 min-w-5 place-items-center" onClick={()=>move(index)}><span className={"h-2 rounded-full transition-[width] motion-reduce:transition-none "+(index===active?"w-6 bg-black":"w-2 bg-neutral-400")}/></button>)}<button type="button" className={arrow} disabled={active===last} aria-label="Next story" onClick={()=>move(active+1)}>→</button><span className="sr-only" role="status">Story {active+1} of {stories.length}: {stories[active].title}</span></div>
+  {active===last&&<div className="mt-5 text-center md:hidden"><Link href="/media" className="inline-flex min-h-11 items-center rounded-md border border-[#0B2D71] px-5 font-medium">See more →</Link></div>}
+ </section>;
+}

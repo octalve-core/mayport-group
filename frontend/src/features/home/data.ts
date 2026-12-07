@@ -2,7 +2,7 @@ import type { Capability, HeroStory } from "./types";
 export const heroStories: HeroStory[] = [
   {
     eyebrow: "Integrated energy services",
-    title: "Powering progress. Delivering with purpose.",
+    title: "Powering Progress. Energizing your world",
     summary:
       "Mayport connects specialist people, disciplined systems and operational insight across Nigeria’s energy value chain.",
     image: "/images/home/refinery-night.png",
@@ -11,7 +11,7 @@ export const heroStories: HeroStory[] = [
   },
   {
     eyebrow: "Technology-led operations",
-    title: "Precision for industry Demands.",
+    title: "Precision for industry demands.",
     summary:
       "Engineering, technical assurance and data-informed execution aligned around safer, more dependable outcomes.",
     image: "/images/home/digital-operations.png",

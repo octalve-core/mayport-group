@@ -1,5 +1,4 @@
 "use client";
-import Image from "next/image";
 import {usePathname} from "next/navigation";
 import {useEffect,useRef,useState} from "react";
 import {resolveHeroMedia} from "@/src/lib/hero-media";
@@ -28,9 +27,10 @@ function HeroScene({pathname,title,summary}:{pathname:string;title:string;summar
  const showImage=!!media.image&&imageReady&&!imageFailed;
  const showVideo=!!media.video&&videoReady&&!videoFailed;
  const state=showVideo?"video":showImage?"image":"empty";
- return <section className={"ih-hero"+size} aria-labelledby="inner-page-title" data-hero-path={pathname} data-media-state={state}>
+ return <section className={"ih-hero"+size} aria-labelledby="inner-page-title" data-hero-path={pathname} data-hero-image={media.image} data-media-state={state}>
    <div className="ih-media" aria-hidden="true">
-    {media.image&&!imageFailed&&<Image src={media.image} alt="" fill sizes="100vw" priority unoptimized className={showImage?"ih-ready":""} onLoad={()=>setImageReady(true)} onError={()=>{setImageFailed(true);setImageReady(false);}}/>}
+    {/* eslint-disable-next-line @next/next/no-img-element -- local pre-optimized hero media must retain its exact URL */}
+    {media.image&&!imageFailed&&<img src={media.image} alt="" loading="eager" fetchPriority="high" className={showImage?"ih-ready":""} onLoad={()=>setImageReady(true)} onError={()=>{setImageFailed(true);setImageReady(false);}}/>}
     {media.video&&!videoFailed&&<video key={media.video} ref={video} src={media.video} muted loop playsInline preload="metadata" tabIndex={-1} className={showVideo?"ih-ready":""} onLoadedData={()=>setVideoReady(true)} onPlay={()=>setPlaying(true)} onPause={()=>setPlaying(false)} onError={()=>{setVideoFailed(true);setVideoReady(false);setPlaying(false);}}/>}
    </div>
    <div className="ih-picture">
