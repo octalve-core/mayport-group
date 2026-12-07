@@ -37,11 +37,13 @@ async function pixelCompare(masked,backdrop){
 async function verifyMask(page,path){
  const hero=page.locator(".ih-hero"),mask=hero.locator(".ih-mask");
  const state=await hero.getAttribute("data-media-state");
+ await mask.scrollIntoViewIfNeeded();
+ // Both captures use the same locator and preserve its box; do not mix viewport and page coordinates.
  const first=await mask.screenshot({animations:"disabled"});
- await mask.evaluate(el=>el.style.opacity="0");
- const bounds=await mask.boundingBox();
- const second=await page.screenshot({clip:bounds,animations:"disabled"});
- await mask.evaluate(el=>el.style.removeProperty("visibility"));
+ let second;
+ try{await mask.evaluate(el=>el.style.opacity="0");second=await mask.screenshot({animations:"disabled"});}
+ finally{await mask.evaluate(el=>el.style.removeProperty("opacity"));}
+
  const p=await pixelCompare(first,second);
  assert.ok(p.white>p.total*.35&&p.nonwhite>100,"Readable white mask "+path);
  if(state==="empty")assert.ok(p.navy>100,"Exact brand fallback title "+path);

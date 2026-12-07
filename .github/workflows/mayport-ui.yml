@@ -1,7 +1,7 @@
 name: Mayport corporate browser checks
 on:
   push:
-    branches: [development/full-platform-integration, development/homepage-visual-redesign]
+    branches: [development/full-platform-integration, development/homepage-visual-redesign, development/who-we-are-overview]
   pull_request:
     branches: [main]
   workflow_dispatch:
@@ -50,6 +50,7 @@ jobs:
           trap 'kill "$pid" 2>/dev/null || true' EXIT
           for i in $(seq 1 60); do curl -fsS http://127.0.0.1:3000 >/dev/null && break; sleep 1; done
           curl -fsS http://127.0.0.1:3000 >/dev/null
+          node tests/company-overview-browser.mjs
           node tests/workspace-browser.mjs
           node tests/corporate-browser.mjs
       - name: Capture screenshots
