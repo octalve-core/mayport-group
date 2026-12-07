@@ -8,13 +8,51 @@ const base = process.env.MAYPORT_BROWSER_URL || "http://127.0.0.1:3000";
 await mkdir("ui-screenshots", { recursive: true });
 const widths = [320,375,430,768,1024,1100,1200,1280,1440,1920];
 const routes = ["/","/services/upstream","/services","/who-we-are/leadership","/sustainability/environment","/sustainability","/careers/graduates","/media","/contact","/privacy"];
+const publishedRoutes = ["page","service","project","news","media","document","vacancy"].flatMap(kind=>["/published/"+kind,"/published/"+kind+"/preview-record"]);
 const additionalRoutes = ["/accessibility","/careers/apply","/careers/openings","/careers","/cookies","/media/documents","/media/gallery","/media/press-releases","/projects/case-studies","/projects/completed","/projects/current","/projects/locations","/projects","/services/calibration-technical","/services/downstream","/services/engineering-construction","/services/fabrication","/services/marine-offshore","/services/procurement-logistics","/site-map","/sustainability/community-impact","/sustainability/esg","/sustainability/health-safety","/sustainability/local-content","/terms","/who-we-are/certifications","/who-we-are/history","/who-we-are/locations","/who-we-are","/who-we-are/policies","/who-we-are/values","/who-we-are/leadership/victor-emeka","/who-we-are/leadership/juliana-emeka","/who-we-are/leadership/jennifer-emeka","/contact/enquiry"];
+// Compare actual pixels with the mask removed, not just CSS declarations.
+const decoder=await browser.newPage();
+async function pixelCompare(masked,backdrop){
+ return decoder.evaluate(async ({masked,backdrop})=>{
+  async function raster(base64){
+   const bitmap=await createImageBitmap(new Blob([Uint8Array.from(atob(base64),x=>x.charCodeAt(0))],{type:"image/png"}));
+   const canvas=document.createElement("canvas");canvas.width=bitmap.width;canvas.height=bitmap.height;
+   const ctx=canvas.getContext("2d");ctx.drawImage(bitmap,0,0);
+   return {w:canvas.width,h:canvas.height,bytes:ctx.getImageData(0,0,canvas.width,canvas.height).data};
+  }
+  const a=await raster(masked),b=await raster(backdrop);
+  let navy=0,white=0,matching=0,nonwhite=0;
+  for(let i=0;i<a.bytes.length;i+=4){
+   const [r,g,bl]=[a.bytes[i],a.bytes[i+1],a.bytes[i+2]];
+   if(r===11&&g===45&&bl===113)navy++;
+   if(r===255&&g===255&&bl===255)white++;
+   else if(r<245||g<245||bl<245){
+    nonwhite++;
+    if(Math.abs(r-b.bytes[i])+Math.abs(g-b.bytes[i+1])+Math.abs(bl-b.bytes[i+2])<=6)matching++;
+   }
+  }
+  return {navy,white,matching,nonwhite,total:a.w*a.h};
+ },{masked:masked.toString("base64"),backdrop:backdrop.toString("base64")});
+}
+async function verifyMask(page,path){
+ const hero=page.locator(".ih-hero"),mask=hero.locator(".ih-mask");
+ const state=await hero.getAttribute("data-media-state");
+ const first=await mask.screenshot({animations:"disabled"});
+ await mask.evaluate(el=>el.style.opacity="0");
+ const second=await mask.screenshot({animations:"disabled"});
+ await mask.evaluate(el=>el.style.removeProperty("opacity"));
+ const p=await pixelCompare(first,second);
+ assert.ok(p.white>p.total*.35&&p.nonwhite>100,"Readable white mask "+path);
+ if(state==="empty")assert.ok(p.navy>100,"Exact brand fallback title "+path);
+ else assert.ok(p.matching>p.nonwhite*.45,"Actual image pixels visible through title "+path+JSON.stringify(p));
+ console.log("HERO_PIXEL "+JSON.stringify({path,state,...p}));
+}
 try {
   for (const width of widths) {
     const page = await browser.newPage({ viewport: { width, height: 900 }, reducedMotion: "reduce" });
     // Isolate layout from unreliable third-party stock image delivery.
     await page.route("https://images.unsplash.com/**", route => route.abort());
-    for (const path of ([320,375,1440].includes(width) ? [...routes,...additionalRoutes] : routes)) {
+    for (const path of ([320,375,1440].includes(width) ? [...routes,...additionalRoutes,...publishedRoutes] : routes)) {
       const response = await page.goto(base + path, { waitUntil: "domcontentloaded" });
       assert.equal(response.status(),200,path);
       await page.locator(".mp-header").waitFor();
@@ -22,10 +60,14 @@ try {
         assert.equal(await page.locator("main h1").count(),1,`Single primary heading ${path}`);
         const hero=page.locator(".ih-hero");
         assert.equal(await hero.count(),1,`Shared media hero ${path}`);
-        await hero.locator(".ih-media img").evaluate(img=>img.decode());
-        const h=await hero.evaluate(el=>{const a=el.querySelector(".ih-mask"),b=el.querySelector("h1"),c=el.querySelector(".ih-picture");return {width:el.getBoundingClientRect().width,media:c.getBoundingClientRect().height,heading:b.getBoundingClientRect().height,line:parseFloat(getComputedStyle(b).lineHeight),mask:getComputedStyle(a).mixBlendMode,src:el.querySelector("img").getAttribute("src")}});
-        assert.ok(h.width<=width+1&&h.media>=300&&h.heading>=h.line-1&&h.mask==="screen"&&h.src.startsWith("/header/"),`Hero geometry ${width} ${path}`);
+        if(await hero.locator(".ih-media img").count()){
+          await hero.locator(".ih-media img").evaluate(img=>img.decode());
+          await page.waitForFunction(()=>document.querySelector(".ih-hero")?.getAttribute("data-media-state")!=="empty");
+        }
+        const h=await hero.evaluate(el=>{const a=el.querySelector(".ih-mask"),b=el.querySelector("h1"),c=el.querySelector(".ih-picture");return {width:el.getBoundingClientRect().width,media:c.getBoundingClientRect().height,heading:b.getBoundingClientRect().height,line:parseFloat(getComputedStyle(b).lineHeight),mask:getComputedStyle(a).mixBlendMode,state:el.getAttribute("data-media-state"),src:el.querySelector("img")?.getAttribute("src")}});
+        assert.ok(h.width<=width+1&&h.media>=300&&h.heading>=h.line-1&&(h.state==="empty"?h.mask==="normal":h.mask==="screen")&&(!h.src||h.src.startsWith("/header/")),`Hero geometry ${width} ${path}`);
       }
+      if(width===1440&&path!=="/") await verifyMask(page,path);
       const geometry = await page.evaluate(() => ({
         scrollWidth: document.documentElement.scrollWidth,
         width: document.documentElement.clientWidth,
@@ -121,6 +163,23 @@ try {
     await desktop.waitForFunction(()=>document.querySelector(".ih-media video")?.paused===true);
   }
   await desktop.close();
+  const empty=await browser.newPage({viewport:{width:1440,height:900},reducedMotion:"reduce"});
+  await empty.route("**/header/**",route=>route.abort());
+  await empty.goto(base+"/who-we-are");
+  await empty.waitForFunction(()=>!document.querySelector(".ih-media img"));
+  assert.equal(await empty.locator(".ih-hero").getAttribute("data-media-state"),"empty");
+  assert.equal(await empty.locator(".ih-picture").evaluate(el=>getComputedStyle(el).backgroundColor),"rgb(11, 45, 113)");
+  await verifyMask(empty,"failed image");
+  await empty.goto(base+"/published/news/preview-record");
+  assert.equal(await empty.locator(".ih-media img,.ih-media video").count(),0);
+  await verifyMask(empty,"missing media");
+  await empty.goto(base+"/privacy");
+  await empty.waitForFunction(()=>!document.querySelector(".ih-media img,.ih-media video"));
+  await verifyMask(empty,"failed image and video");
+  await empty.goto(base+"/definitely-not-a-mayport-page");
+  assert.equal(await empty.locator(".ih-hero").count(),1);
+  await verifyMask(empty,"404");
+  await empty.close();
   for(const width of [375,768,1024]){
     const mobile=await browser.newPage({viewport:{width,height:830},reducedMotion:"reduce"});
     await mobile.goto(base);
@@ -154,4 +213,4 @@ try {
     await mobile.close();
   }
   console.log("Corporate layout and navigation browser checks passed");
-} finally { await browser.close(); }
+} finally { await decoder.close(); await browser.close(); }
