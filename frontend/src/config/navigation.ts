@@ -16,16 +16,14 @@ export const navigation: NavigationGroup[] = [
     description:
       "Meet the people, principles and operating standards behind Mayport.",
     links: [
-      { label: "Company overview", href: "/who-we-are" },
-      { label: "Our history", href: "/who-we-are/history" },
-      { label: "Vision, mission & values", href: "/who-we-are/values" },
-      { label: "Leadership", href: "/who-we-are/leadership" },
-      {
-        label: "Certifications & memberships",
-        href: "/who-we-are/certifications",
-      },
-      { label: "Corporate policies", href: "/who-we-are/policies" },
-      { label: "Locations", href: "/who-we-are/locations" },
+      {label:"Overview",href:"/who-we-are"},
+      {label:"Vision, mission & values",href:"/who-we-are/values"},
+      {label:"Our leadership",href:"/who-we-are/leadership"},
+      {label:"Our history",href:"/who-we-are/history"},
+      {label:"Certifications",href:"/who-we-are/certifications"},
+      {label:"Corporate policies",href:"/who-we-are/policies"},
+      {label:"Our locations",href:"/who-we-are/locations"},
+      {label:"Contact us",href:"/contact"},
     ],
     featuredTitle: "A company built around dependable delivery.",
     featuredText:
