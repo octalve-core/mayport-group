@@ -31,6 +31,7 @@ jobs:
         run: |
           npm install --global pnpm@11.19.0
           pnpm install --frozen-lockfile
+          ffmpeg -hide_banner -loglevel error -f lavfi -i testsrc2=size=640x360:rate=24 -t 2 -c:v libx264 -pix_fmt yuv420p -movflags +faststart public/header/legal/privacy.mp4
           pnpm build
       - name: Install isolated browser tooling
         run: |
@@ -40,6 +41,7 @@ jobs:
         env:
           MAYPORT_BROWSER_PACKAGE: ${{ runner.temp }}/mayport-browser
           MAYPORT_BROWSER_URL: http://127.0.0.1:3000
+          MAYPORT_TEST_HERO_VIDEO: '1'
         run: |
           pnpm start --hostname 127.0.0.1 > "$RUNNER_TEMP/mayport-server.log" 2>&1 &
           pid=$!

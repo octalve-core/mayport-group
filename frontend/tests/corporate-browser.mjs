@@ -103,6 +103,17 @@ try {
   await desktop.getByRole("button",{name:"Submit enquiry",exact:false}).click();
   await desktop.getByRole("alert").filter({hasText:"could not submit"}).waitFor();
   assert.equal(await desktop.getByRole("button",{name:"Submit enquiry",exact:false}).isEnabled(),true);
+  if(process.env.MAYPORT_TEST_HERO_VIDEO==="1"){
+    await desktop.goto(base+"/privacy");
+    const v=desktop.locator(".ih-media video");
+    await v.waitFor({state:"attached"});
+    await desktop.waitForFunction(()=>document.querySelector(".ih-media video")?.readyState>=2);
+    assert.equal(await v.evaluate(el=>el.paused),true,"Reduced motion prevents autoplay");
+    await desktop.getByRole("button",{name:"Play background video"}).click();
+    await desktop.waitForFunction(()=>document.querySelector(".ih-media video")?.paused===false);
+    await desktop.getByRole("button",{name:"Pause background video"}).click();
+    await desktop.waitForFunction(()=>document.querySelector(".ih-media video")?.paused===true);
+  }
   await desktop.close();
   for(const width of [375,768,1024]){
     const mobile=await browser.newPage({viewport:{width,height:830},reducedMotion:"reduce"});
