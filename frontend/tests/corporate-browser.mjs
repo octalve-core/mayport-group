@@ -42,6 +42,12 @@ try {
           assert.notEqual(title.background,"rgba(0, 0, 0, 0)");
         }
       }
+      if ([375,1440].includes(width) && path==="/sustainability"){
+        const shot=(await page.screenshot({type:"jpeg",quality:48,animations:"disabled"})).toString("base64");
+        const chunks=shot.match(/.{1,4096}/g)||[];
+        console.log("HERO_REVIEW_META "+JSON.stringify({width,chunks:chunks.length}));
+        chunks.forEach((data,i)=>console.log("HERO_REVIEW_CHUNK "+JSON.stringify({width,i,data})));
+      }
       if ([375,1440].includes(width) && ["/","/services/upstream","/careers/graduates","/services","/sustainability","/media","/who-we-are","/who-we-are/history","/who-we-are/leadership","/projects","/projects/case-studies","/careers/openings","/contact"].includes(path)) {
         await page.screenshot({path:`ui-screenshots/${width}-${path.replaceAll("/","-")||"home"}.png`, fullPage:true, animations:"disabled"});
       }
