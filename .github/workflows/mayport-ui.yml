@@ -1,7 +1,7 @@
 name: Mayport corporate browser checks
 on:
   push:
-    branches: [development/full-platform-integration]
+    branches: [development/full-platform-integration, development/homepage-visual-redesign]
   pull_request:
     branches: [main]
   workflow_dispatch:

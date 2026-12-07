@@ -43,6 +43,11 @@ try {
   }
   const desktop=await browser.newPage({viewport:{width:1440,height:900}, reducedMotion:"reduce"});
   await desktop.goto(base);
+  assert.deepEqual(await desktop.locator(".mh-division h3").allTextContents(),["Upstream","Midstream","Downstream","Shipping"]);
+  assert.equal(await desktop.locator(".mh-footer").count(),1);
+  await desktop.getByRole("button",{name:"Next story",exact:true}).click();
+  await desktop.locator(".mh-news-featured h3").getByText("Precision and technical capability across operations").waitFor();
+  await desktop.evaluate(()=>window.scrollTo(0,0));
   const services=desktop.getByRole("button",{name:"What we do"});
   await services.hover();
   await desktop.locator("#desktop-mega-menu").waitFor({state:"visible"});

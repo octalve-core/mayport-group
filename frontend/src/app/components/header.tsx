@@ -97,7 +97,7 @@ export function Header() {
     </button>;
   };
 
-  return <header ref={header} className={"mp-header" + (solid || selected || !photographic ? " mp-solid" : "")}
+  return <header ref={header} className={"mp-header" + (pathname === "/" ? " mh-header" : "") + (solid || selected || !photographic ? " mp-solid" : "")}
     onPointerEnter={cancelClose}
     onPointerLeave={event => { if (event.pointerType === "mouse" && !panel.current?.contains(document.activeElement)) { cancelClose(); closeTimer.current = setTimeout(() => setActive(null), 180); } }}
     onBlur={event => { if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget as Node)) closePanel(); }}

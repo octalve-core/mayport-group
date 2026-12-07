@@ -1,13 +1,10 @@
-import { EditorialStoryCard } from "@/src/components/shared/editorial-story";
-import { capabilities } from "../data";
-
-export function HomeCapabilities() {
-  return <section className="mp-editorial mp-paper-band">
-    <div className="shell">
-      <div className="mp-editorial-heading"><p className="mp-kicker">What we do</p><h2>Connected capabilities. One standard of excellence.</h2>
-        <p>From drilling support and pipelines to marine, fabrication and technical assurance, Mayport brings the required disciplines together.</p>
-      </div>
-      <div className="mp-story-stack">{capabilities.map((story,index) => <EditorialStoryCard key={story.href} story={story} index={index}/>)}</div>
-    </div>
-  </section>;
-}
+import Image from "next/image";
+import Link from "next/link";
+const divisions=[
+{name:"Upstream",tone:"navy",text:"Specialist support for exploration, drilling, well services and production operations, with a focus on safe field execution.",image:"/images/home/digital-operations.png",href:"/services/upstream",link:"Explore upstream services"},
+{name:"Midstream",tone:"green",text:"Explore the logistics, materials and transportation support that connects activities across the energy value chain.",image:"https://images.unsplash.com/photo-1565793298595-6a879b1d9492?auto=format&fit=crop&w=1600&q=88",href:"/services/procurement-logistics",link:"Explore logistics capabilities"},
+{name:"Downstream",tone:"burgundy",text:"Support for processing, storage, distribution and industrial facilities through coordinated operational and maintenance services.",image:"/images/home/refinery-night.png",href:"/services/downstream",link:"Explore downstream services"},
+{name:"Shipping",tone:"blue",text:"Marine logistics, vessel coordination and offshore support for personnel, materials and demanding coastal operations.",image:"https://images.unsplash.com/photo-1494412519320-aa613dfb7738?auto=format&fit=crop&w=1600&q=88",href:"/services/marine-offshore",link:"Explore marine capabilities"}
+];
+export function HomeCapabilities(){return <section aria-labelledby="mh-operations-heading"><div className="mh-operations-intro"><p className="mh-label">What we do</p><h2 id="mh-operations-heading">Energy solutions<br/>across the value chain</h2><p>Connecting specialist capabilities across upstream, midstream, downstream and shipping to support the needs of the energy industry.</p><Link className="mh-button" href="/services">→ See our services</Link></div>
+{divisions.map((d,i)=><article className={`mh-division mh-tone-${d.tone} ${i%2?"mh-reverse":""}`} key={d.name}><div className="mh-division-inner"><div className="mh-division-copy"><h3>{d.name}</h3><p>{d.text}</p><Link href={d.href}>→ {d.link}</Link></div><div className="mh-division-image"><Image src={d.image} alt="" fill sizes="(max-width:760px) 88vw, 38vw"/></div></div></article>)}</section>;}

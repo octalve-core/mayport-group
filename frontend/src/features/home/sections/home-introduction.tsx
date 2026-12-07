@@ -1,13 +1,5 @@
-import Image from "next/image";
 import Link from "next/link";
-
-export function HomeIntroduction() {
-  return <section className="mp-editorial">
-    <div className="shell mp-intro-split">
-      <Image src="/images/company/mayport-introduction.png" alt="" width={1200} height={960} />
-      <div><p className="mp-kicker">Who we are</p><h2>Built for demanding operations. Driven by dependable people.</h2>
-      <p>Mayport is an integrated upstream and downstream oil and gas services company with capability across construction, marine operations, offshore fabrication, calibration and technical support.</p>
-      <Link className="mp-arrow" href="/who-we-are">Discover Mayport <span aria-hidden="true">→</span></Link></div>
-    </div>
-  </section>;
-}
+export function HomeIntroduction(){return <section className="mh-identity" aria-labelledby="mh-identity-heading">
+<div className="mh-identity-words"><h2 id="mh-identity-heading" className="mh-label">Who we are</h2><p className="mh-manifesto"><span>specialists</span><span>partners</span><span>problem solvers</span></p></div>
+<div className="mh-identity-statement"><p>We bring people, expertise and responsible thinking together to support a more dependable energy industry. Safety, integrity and collaboration guide the way we work.</p><Link className="mh-button mh-button-light" href="/who-we-are">→ Discover who we are</Link></div>
+</section>;}
