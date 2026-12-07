@@ -51,7 +51,12 @@ try {
   const services=desktop.getByRole("button",{name:"What we do"});
   await services.hover();
   await desktop.locator("#desktop-mega-menu").waitFor({state:"visible"});
-  await desktop.locator("#desktop-mega-menu").getByRole("link",{name:"Upstream services"}).hover();
+  const panel=desktop.locator("#desktop-mega-menu");
+  const bounds=await panel.boundingBox();assert.ok(bounds&&Math.abs(bounds.width-720)<2&&bounds.height===900&&bounds.x===0);
+  assert.equal(await panel.locator("p,aside,img").count(),0);
+  assert.deepEqual(await panel.locator("a").allTextContents(),["Overview","Upstream","Midstream","Downstream","Shipping"]);
+  await panel.getByRole("link",{name:"Upstream",exact:true}).hover();
+  await desktop.screenshot({path:"ui-screenshots/header-desktop-panel.png",animations:"disabled"});
   await desktop.keyboard.press("Escape");
   // Escape is dispatched to a focused element; explicitly exercise keyboard disclosure.
   await services.focus();
@@ -92,22 +97,37 @@ try {
   await desktop.getByRole("alert").filter({hasText:"could not submit"}).waitFor();
   assert.equal(await desktop.getByRole("button",{name:"Submit enquiry",exact:false}).isEnabled(),true);
   await desktop.close();
-  const mobile=await browser.newPage({viewport:{width:1024,height:768},reducedMotion:"reduce"});
-  await mobile.goto(base);
-  const opener=mobile.getByRole("button",{name:"Open navigation"});
-  await opener.click();
-  const dialog=mobile.getByRole("dialog");
-  await dialog.waitFor();
-  await dialog.getByRole("button",{name:"Toggle What we do links"}).click();
-  await dialog.getByRole("link",{name:"Upstream services"}).waitFor();
-  await mobile.keyboard.press("Escape");
-  await dialog.waitFor({state:"hidden"});
-  assert.equal(await opener.evaluate(el=>document.activeElement===el),true);
-  await opener.click();
-  await dialog.getByRole("button",{name:"Toggle What we do links"}).click();
-  await dialog.getByRole("link",{name:"Upstream services"}).click();
-  await mobile.waitForURL("**/services/upstream");
-  await dialog.waitFor({state:"hidden"});
-  await mobile.close();
+  for(const width of [375,768,1024]){
+    const mobile=await browser.newPage({viewport:{width,height:830},reducedMotion:"reduce"});
+    await mobile.goto(base);
+    const opener=mobile.getByRole("button",{name:"Open navigation"});
+    await opener.click();
+    const dialog=mobile.getByRole("dialog");
+    await dialog.waitFor();
+    const rect=await dialog.boundingBox();
+    assert.ok(rect&&Math.abs(rect.width-width)<2&&rect.height===830&&rect.x===0);
+    const root=dialog.getByRole("navigation",{name:"Main navigation"});
+    await root.waitFor();
+    assert.deepEqual(await root.locator("button").allTextContents(),["Who we are","What we do","Sustainability","Projects","Newsroom","Careers"]);
+    if(width===375)await mobile.screenshot({path:"ui-screenshots/header-mobile-root.png",animations:"disabled"});
+    await root.getByRole("button",{name:"What we do",exact:true}).click();
+    await dialog.getByRole("navigation",{name:"What we do links"}).waitFor();
+    assert.equal(await root.count(),0,"Root and submenu must not coexist");
+    await dialog.getByRole("link",{name:"Upstream",exact:true}).waitFor();
+    if(width===375)await mobile.screenshot({path:"ui-screenshots/header-mobile-submenu.png",animations:"disabled"});
+    await dialog.getByRole("button",{name:"Back to main menu"}).click();
+    await root.waitFor();
+    assert.equal(await dialog.getByRole("navigation",{name:"What we do links"}).count(),0);
+    assert.equal(await root.getByRole("button",{name:"What we do",exact:true}).evaluate(el=>document.activeElement===el),true);
+    await mobile.keyboard.press("Escape");
+    await dialog.waitFor({state:"hidden"});
+    assert.equal(await opener.evaluate(el=>document.activeElement===el),true);
+    await opener.click();
+    await root.getByRole("button",{name:"What we do",exact:true}).click();
+    await dialog.getByRole("link",{name:"Upstream",exact:true}).click();
+    await mobile.waitForURL("**/services/upstream");
+    await dialog.waitFor({state:"hidden"});
+    await mobile.close();
+  }
   console.log("Corporate layout and navigation browser checks passed");
 } finally { await browser.close(); }
