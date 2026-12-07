@@ -4,7 +4,8 @@ from pathlib import Path
 from PIL import Image,ImageOps
 key=sys.argv[1]
 record=json.loads(Path("ops/hero-media-sources.json").read_text())["stock"][key]
-url="https://unsplash.com/photos/"+record["id"]+"/download?w=1800"
+url=record["cdn"]
+assert url.startswith("https://images.unsplash.com/photo-")
 request=urllib.request.Request(url,headers={"User-Agent":"Mayport media collection/1.0"})
 with urllib.request.urlopen(request,timeout=45) as response:
     data=response.read(20*1024*1024+1)

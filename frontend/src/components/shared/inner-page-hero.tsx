@@ -6,6 +6,9 @@ import {resolveHeroMedia} from "@/src/lib/hero-media";
 
 export function InnerPageHero({title,summary}:{title:string;summary?:string}){
  const pathname=usePathname();
+ return <HeroScene key={pathname} pathname={pathname} title={title} summary={summary}/>;
+}
+function HeroScene({pathname,title,summary}:{pathname:string;title:string;summary?:string}){
  const media=resolveHeroMedia(pathname);
  const video=useRef<HTMLVideoElement>(null);
  const [playing,setPlaying]=useState(false);
