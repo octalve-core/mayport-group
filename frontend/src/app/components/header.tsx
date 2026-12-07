@@ -140,7 +140,7 @@ export function Header() {
   const sub=mobileGroup===null?null:groups[mobileGroup];
   const side=active!==null&&active>=4?"right":"left";
   const isActive=(href:string)=>pathname===href||pathname.startsWith(href+"/");
-  const photographic=!["/contact/enquiry","/privacy","/terms","/cookies","/accessibility","/site-map","/careers/apply"].includes(pathname);
+  const photographic=true;
   const filtered=pages.filter(p=>(p.label+" "+p.href).toLowerCase().includes(query.trim().toLowerCase()));
   const trigger=(index:number)=>{
     const group=groups[index];

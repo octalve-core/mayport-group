@@ -2,6 +2,7 @@
 import { FormEvent, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { platform } from "@/src/lib/django/client";
+import {InnerPageHero} from "@/src/components/shared/inner-page-hero";
 import { Header } from "../../components/header";
 import { Footer } from "../../components/footer";
 import { Turnstile } from "@/src/components/security/turnstile";
@@ -53,11 +54,13 @@ export default function Enquiry() {
   return (
     <>
       <Header />
-      <main id="mayport-content" tabIndex={-1} className="form-page section">
+      <main id="mayport-content" tabIndex={-1} className="ih-enquiry-page">
+        <InnerPageHero title="How can Mayport help?" summary="Provide enough detail for our team to route your request. Please do not submit confidential technical or personal information."/>
+        <section className="form-page section">
         <div className="shell form-layout">
           <div>
             <p className="eyebrow">Secure enquiry</p>
-            <h1>How can Mayport help?</h1>
+            <h2>Secure enquiry</h2>
             <p>
               Provide enough detail for our team to route your request. Please
               do not submit confidential technical or personal information.
@@ -117,6 +120,7 @@ export default function Enquiry() {
             )}
           </form>
         </div>
+        </section>
       </main>
       <Footer />
     </>

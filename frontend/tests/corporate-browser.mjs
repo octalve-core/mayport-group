@@ -18,7 +18,14 @@ try {
       const response = await page.goto(base + path, { waitUntil: "domcontentloaded" });
       assert.equal(response.status(),200,path);
       await page.locator(".mp-header").waitFor();
-      if (path !== "/") assert.equal(await page.locator("main h1").count(),1,`Single primary heading ${path}`);
+      if (path !== "/") {
+        assert.equal(await page.locator("main h1").count(),1,`Single primary heading ${path}`);
+        const hero=page.locator(".ih-hero");
+        assert.equal(await hero.count(),1,`Shared media hero ${path}`);
+        await hero.locator(".ih-media img").evaluate(img=>img.decode());
+        const h=await hero.evaluate(el=>{const a=el.querySelector(".ih-mask"),b=el.querySelector("h1"),c=el.querySelector(".ih-picture");return {width:el.getBoundingClientRect().width,media:c.getBoundingClientRect().height,heading:b.getBoundingClientRect().height,line:parseFloat(getComputedStyle(b).lineHeight),mask:getComputedStyle(a).mixBlendMode,src:el.querySelector("img").getAttribute("src")}});
+        assert.ok(h.width<=width+1&&h.media>=300&&h.heading>=h.line-1&&h.mask==="screen"&&h.src.startsWith("/header/"),`Hero geometry ${width} ${path}`);
+      }
       const geometry = await page.evaluate(() => ({
         scrollWidth: document.documentElement.scrollWidth,
         width: document.documentElement.clientWidth,

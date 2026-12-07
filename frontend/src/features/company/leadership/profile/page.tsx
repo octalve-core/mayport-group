@@ -1,4 +1,5 @@
 import Image from "next/image";
+import {InnerPageHero} from "@/src/components/shared/inner-page-hero";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getLeader } from "../data";
@@ -7,24 +8,8 @@ export function LeadershipProfilePage({ slug }: { slug: string }) {
   if (!leader) notFound();
   return (
     <main className="leader-profile">
-      <section className="leader-profile-hero">
-        <div className="shell">
-          <Link href="/who-we-are/leadership">← Leadership</Link>
-          <div>
-            <div>
-              <p className="eyebrow light">{leader.role}</p>
-              <h1>{leader.name}</h1>
-              <p>{leader.summary}</p>
-            </div>
-            <Image
-              src={leader.image}
-              alt={`Portrait of ${leader.name}`}
-              width={800}
-              height={800}
-            />
-          </div>
-        </div>
-      </section>
+      <InnerPageHero title={leader.name} summary={leader.summary}/>
+      <section className="section"><div className="shell"><Link href="/who-we-are/leadership">← Leadership</Link><p className="eyebrow">{leader.role}</p><Image src={leader.image} alt={`Portrait of ${leader.name}`} width={800} height={800} style={{width:"min(100%, 26rem)",height:"auto"}}/></div></section>
       <section className="section">
         <div className="shell leader-bio">
           <p className="eyebrow">Profile</p>
