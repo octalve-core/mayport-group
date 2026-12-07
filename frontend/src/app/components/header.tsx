@@ -10,16 +10,7 @@ type MenuLink = { label: string; href: string };
 type MenuGroup = { label: string; href: string; links: MenuLink[] };
 
 const groups: MenuGroup[] = [
-  { label: "Who we are", href: "/who-we-are", links: [
-    { label: "Overview", href: "/who-we-are" },
-    { label: "Vision, mission & values", href: "/who-we-are/values" },
-    { label: "Our leadership", href: "/who-we-are/leadership" },
-    { label: "Our history", href: "/who-we-are/history" },
-    { label: "Certifications", href: "/who-we-are/certifications" },
-    { label: "Corporate policies", href: "/who-we-are/policies" },
-    { label: "Our locations", href: "/who-we-are/locations" },
-    { label: "Contact us", href: "/contact" },
-  ] },
+  { label: "Who we are", href: "/who-we-are", links: navigation[0].links },
   { label: "What we do", href: "/services", links: [
     { label: "Overview", href: "/services" },
     { label: "Upstream", href: "/services/upstream" },

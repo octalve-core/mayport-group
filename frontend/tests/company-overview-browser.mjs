@@ -34,12 +34,13 @@ try{
    const geom=await panel.evaluate(el=>{
     const rect=e=>{const r=e.getBoundingClientRect();return {x:r.x,y:r.y,w:r.width,h:r.height,b:r.bottom}};
     const intro=el.querySelector("[data-panel-intro]"),story=el.querySelector("[data-panel-story]"),img=el.querySelector("[data-panel-image]"),heading=el.querySelector("h2");
-    return {panel:rect(el),intro:rect(intro),story:rect(story),img:rect(img),heading:rect(heading),weight:getComputedStyle(heading).fontWeight,radius:parseFloat(getComputedStyle(el).borderTopLeftRadius)};
+    return {panel:rect(el),intro:rect(intro),story:rect(story),img:rect(img),heading:rect(heading),copy:rect(el.querySelector("[data-panel-copy]")),link:rect(el.querySelector("a")),weight:getComputedStyle(heading).fontWeight,radius:parseFloat(getComputedStyle(el).borderTopLeftRadius)};
    });
    assert.equal(geom.weight,"500",id+" weight");assert.ok(geom.radius>=12,id+" radius");
    assert.ok(geom.panel.x>=0&&geom.panel.x+geom.panel.w<=width+1,id+" width");
    assert.ok(geom.heading.x>=geom.intro.x&&geom.heading.x+geom.heading.w<=geom.intro.x+geom.intro.w+1,id+" heading");
    assert.ok(geom.img.h>100,id+" image height");
+   assert.ok(geom.link.b<=geom.copy.b+1,id+" CTA fits supporting panel "+JSON.stringify(geom));
    if(width>=768){
     assert.ok(Math.abs(geom.intro.w-geom.story.w)<2&&Math.abs(geom.intro.y-geom.story.y)<2&&Math.abs(geom.intro.h-geom.story.h)<2,id+" balanced columns "+JSON.stringify(geom));
     assert.equal(geom.intro.x<geom.story.x,i%2===0,id+" alternation");

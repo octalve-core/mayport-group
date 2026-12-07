@@ -7,3 +7,5 @@ Corporate sources checked 7 December 2026:
 - https://mayportoilandgas.com/contact-us/ (Lagos head office, support email and phone)
 - https://mayportoilandgas.com/services/ (service categories)
 Original corporate prose, not copied. No current permit numbers, ISO certifications, awards, project records or unsupported geographic offices claimed. Existing illustrative local photographs are decorative, not evidence of specific Mayport facilities or works. Board strip uses the existing named portrait files. Individual destination body layouts are retained for subsequent page-by-page design; contact and history factual copy aligned now. Newsroom is unchanged. No backend or security changes.
+
+Tailwind responsive/grid documentation and WCAG 2.2 reflow/contrast criteria consulted. Browser coverage includes 320, 375, 768, 1024, 1440, 1705 and 1920 px, text weight, panel rounding, alternating columns, image loading, CTA clipping and all seven links. Exact blue uses near-black text for contrast. The existing hero pixel test now takes both images from the same locator and restores opacity rather than visibility; no pixel assertion threshold was removed.
