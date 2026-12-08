@@ -12,7 +12,8 @@ class StrictSerializer(serializers.Serializer):
 class Snapshot(StrictSerializer):
     title = serializers.CharField(max_length=240)
     summary = serializers.CharField(max_length=1000, allow_blank=True, default="")
-    body = serializers.CharField(max_length=60000)
+    body = serializers.CharField(max_length=60000, allow_blank=True)
+    publication = serializers.JSONField(required=False, allow_null=True)
     closes_at = serializers.DateTimeField(required=False, allow_null=True, default=None)
 
 

@@ -1,0 +1,10 @@
+import {FeaturedVideos} from "@/src/features/media/overview/components/featured-videos";
+import {DocumentsGrid} from "@/src/features/media/overview/components/documents-grid";
+import type {PublishedRecord} from "@/src/components/shared/published-content";
+const base={summary:"Example record for browser verification only.",published_at:"2026-01-01T00:00:00Z",revision:1};
+const videos:PublishedRecord[]=[
+  {...base,id:"video-one",slug:"video-one",kind:"media",title:"Example technical video",publication:{url:"https://www.youtube.com/watch?v=abcdefghijk",language:"en",category:"Operations",featured:true,display_order:1,cover:"operations"}},
+  {...base,id:"video-two",slug:"video-two",kind:"media",title:"Example marine video",publication:{url:"https://www.youtube.com/watch?v=lmnopqrstuv",language:"en",category:"Marine",featured:false,display_order:2,cover:"marine"}}
+];
+const documents:PublishedRecord[]=[{...base,id:"doc-one",slug:"doc-one",kind:"document",title:"Example corporate profile",publication:{url:"https://drive.google.com/file/d/example/view",language:"fr",category:"Corporate profile",featured:true,display_order:1,cover:"capability"}}];
+export default function Page(){return <main><FeaturedVideos records={videos}/><DocumentsGrid records={documents}/></main>}

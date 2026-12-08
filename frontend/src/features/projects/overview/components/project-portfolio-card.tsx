@@ -11,7 +11,9 @@ export function ProjectPortfolioCard({ category }: { category: ProjectCategory }
     >
       <Image src={category.image} alt="" fill unoptimized sizes="(min-width: 1536px) 320px, (min-width: 1024px) 21vw, (min-width: 640px) 43vw, 79vw" className="object-cover transition-transform duration-500 group-hover:scale-[1.035] motion-reduce:transition-none motion-reduce:group-hover:scale-100" />
       <div aria-hidden="true" className="absolute inset-0 bg-linear-to-t from-[#0B2D71]/35 via-transparent to-transparent" />
-      <div className="relative border-t-4 border-[#59B836] bg-[#32751E] px-5 pt-5 pb-5 text-white! transition-colors group-hover:bg-[#286019] group-focus-visible:bg-[#286019] motion-reduce:transition-none">
+      <div className="relative isolate px-5 pt-5 pb-5 text-white! [text-shadow:0_1px_2px_#071d43,0_0_3px_#071d43,0_0_6px_#071d43]">
+        <div aria-hidden="true" className="absolute inset-0 -z-10 bg-black/20" />
+        <div data-project-caption aria-hidden="true" className="absolute inset-0 -z-10 bg-[rgba(89,184,54,0.5)] backdrop-blur-[2px] transition-colors group-hover:bg-[rgba(89,184,54,0.55)] group-focus-visible:bg-[rgba(89,184,54,0.55)] motion-reduce:transition-none" />
         <div className="flex items-end justify-between gap-2">
           <h3 className="text-[clamp(1.15rem,1.4vw,1.5rem)] font-medium leading-[1.2] text-white!">{category.title}</h3>
           <span aria-hidden="true" className="shrink-0 text-xl text-white! transition-transform group-hover:translate-x-0.5 motion-reduce:transition-none">↗</span>

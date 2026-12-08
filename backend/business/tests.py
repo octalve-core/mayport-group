@@ -88,6 +88,37 @@ class BusinessTests(TestCase):
         self.assertNotIn("body",listing[0])
         self.assertEqual(listing[0]["title"],"First title")
 
+    def test_publication_links_follow_revision_approval_and_scope(self):
+        video = {"url":"https://youtu.be/abcdefghijk","language":"en","category":"Operations","featured":True,"display_order":2}
+        item = self.create(data=dict(self.data,kind="media",slug="video-one",publication=video))
+        endpoint = PREFIX+"public/content/media/video-one/"
+        self.assertEqual(self.public.get(endpoint).status_code,404)
+        self.assertEqual(self.o.get(PREFIX+f"content/{item['id']}/").status_code,404)
+        self.assertEqual(self.e.get(PREFIX+f"content/{item['id']}/").json()["current"]["publication"]["url"],"https://www.youtube.com/watch?v=abcdefghijk")
+        item = self.publish(item)
+        result = self.public.get(endpoint).json()
+        self.assertEqual(result["body"],self.data["body"])
+        self.assertTrue(result["publication"]["featured"])
+        listing = self.public.get(PREFIX+"public/content/media/").json()["results"][0]
+        self.assertNotIn("body",listing)
+        self.assertEqual(listing["publication"],result["publication"])
+        revised = post(self.e,f"content/{item['id']}/revisions/",{"version":item["version"],"title":"Updated","body":"","publication":dict(video,url="https://youtu.be/lmnopqrstuv")})
+        self.assertEqual(revised.status_code,201,revised.content)
+        self.assertEqual(self.public.get(endpoint).json()["publication"]["url"],result["publication"]["url"])
+        item=self.publish(revised.json())
+        self.assertEqual(self.public.get(endpoint).json()["publication"]["url"],"https://www.youtube.com/watch?v=lmnopqrstuv")
+        self.action(self.a,item,"archive")
+        self.assertEqual(self.public.get(endpoint).status_code,404)
+
+    def test_document_link_and_invalid_metadata(self):
+        document={"url":"https://drive.google.com/file/d/example/view","language":"fr","category":"Corporate profile","featured":False,"display_order":0}
+        self.publish(self.create(data=dict(self.data,kind="document",slug="document-one",publication=document)))
+        self.assertEqual(self.public.get(PREFIX+"public/content/document/document-one/").json()["publication"],document)
+        for i,url in enumerate(["http://example.com/a","https://localhost/a","https://drive.google.com:444/a"]):
+            self.assertEqual(post(self.e,"content/",dict(self.data,kind="document",slug=f"bad-{i}",publication=dict(document,url=url))).status_code,400)
+        self.assertEqual(post(self.e,"content/",dict(self.data,kind="media",slug="bad-video",publication=dict(document,url="https://example.com/watch?v=abcdefghijk"))).status_code,400)
+        self.assertEqual(post(self.e,"content/",dict(self.data,slug="bad-kind",publication=document)).status_code,400)
+
     def test_revision_does_not_replace_public_snapshot(self):
         item=self.publish(self.create())
         response=post(self.e,f"content/{item['id']}/revisions/",{"version":item["version"],"title":"Second title","body":"Unapproved change"})

@@ -15,7 +15,7 @@ export function proxy(request: NextRequest) {
     connect-src 'self' ${
       isDevelopment ? "ws: http: https:" : "https://challenges.cloudflare.com"
     };
-    frame-src https://challenges.cloudflare.com;
+    frame-src https://challenges.cloudflare.com https://www.youtube-nocookie.com;
     worker-src 'self' blob:;
     frame-ancestors 'none';
     base-uri 'self';

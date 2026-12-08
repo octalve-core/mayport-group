@@ -55,7 +55,7 @@ export function ProjectPortfolio() {
         </ul>
         <p className="mt-4 text-xs leading-relaxed text-[#52606f]">Illustrative service environments.</p>
         <div className="mt-8 flex flex-wrap items-center justify-between gap-5">
-          <Link href="/services" className="inline-flex min-h-12 items-center justify-center gap-3 rounded-full bg-[#0B2D71] px-8 py-3 text-sm font-medium text-white! hover:bg-[#005DA8] hover:text-white! focus-visible:bg-[#005DA8] focus-visible:text-white! focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0B2D71]">Explore our services <span aria-hidden="true">↗</span></Link>
+          <Link href="/services" className="inline-flex min-h-12 items-center justify-center gap-3 rounded-full bg-[#59B836] px-8 py-3 text-sm font-medium text-[#0B2D71]! hover:bg-[#0B2D71] hover:text-white! focus-visible:bg-[#0B2D71] focus-visible:text-white! focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0B2D71]">Explore our services <span aria-hidden="true">↗</span></Link>
           <div className="flex items-center gap-3 lg:hidden" aria-label="Project portfolio controls">
             <button type="button" aria-label="Previous project category" aria-controls="project-portfolio-track" className={arrow} disabled={!edges.overflow || edges.start} onClick={() => move(-1)}><span aria-hidden="true">←</span></button>
             <button type="button" aria-label="Next project category" aria-controls="project-portfolio-track" className={arrow} disabled={!edges.overflow || edges.end} onClick={() => move(1)}><span aria-hidden="true">→</span></button>

@@ -1,7 +1,10 @@
 name: Mayport backend foundation
 on:
   push:
-    branches: [development/full-platform-integration]
+    branches: [main, development/full-platform-integration]
+    paths:
+      - 'backend/**'
+      - '.github/workflows/mayport-backend.yml'
   pull_request:
     branches: [main]
   workflow_dispatch:

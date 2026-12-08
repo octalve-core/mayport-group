@@ -11,6 +11,7 @@ from rest_framework.permissions import BasePermission, IsAuthenticated
 from rest_framework.response import Response
 from accounts.policy import allowed
 from .models import Content, Revision, Enquiry, Application, Asset, Notification, BusinessEvent
+from .media_metadata import decode_body
 from .policy import KINDS, content_scope, scoped, global_admin, DEPARTMENTS, locked_actor, can_draft, can_review
 from .serializers import (CreateContent, ReviseContent, ContentAction, PageQuery, EnquiryChange,
                           ApplicationChange, RegisterAsset, StrictSerializer)
@@ -52,6 +53,10 @@ def content_record(obj):
 
 def revision_record(row, private=False, summary_only=False):
     payload={"title":row.title,"summary":row.summary,"body":row.body,"closes_at":row.closes_at,"revision":row.number}
+    body, publication = decode_body(row.item.kind, row.body)
+    payload["body"] = body
+    if publication is not None:
+        payload["publication"] = publication
     if summary_only:
         payload.pop("body")
     if private:

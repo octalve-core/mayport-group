@@ -6,6 +6,7 @@ from rest_framework.exceptions import APIException, PermissionDenied, Validation
 from accounts.models import User
 from accounts.policy import allowed
 from .models import Content, Revision, BusinessEvent, Notification, Enquiry, Application, Asset
+from .media_metadata import encode_body
 from .policy import can_draft, can_review, content_scope, global_admin, in_department, locked_actor, scoped
 
 
@@ -29,6 +30,7 @@ def snapshot_data(data,kind):
         raise ValidationError("A vacancy requires a closing date.")
     if kind != "vacancy" and snapshot["closes_at"] is not None:
         raise ValidationError("Only vacancies have a closing date.")
+    snapshot["body"] = encode_body(kind, snapshot["body"], data.get("publication"))
     return snapshot
 
 

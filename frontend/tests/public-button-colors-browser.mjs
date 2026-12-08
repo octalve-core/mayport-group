@@ -25,10 +25,11 @@ try {
   const cards=page.locator("[data-project-card]");
   for(const card of await cards.all()){
     for(const element of await card.locator("h3,p").all())assert.equal(await element.evaluate(el=>getComputedStyle(el).color),white);
-    assert.equal(await card.locator("h3").evaluate(el=>getComputedStyle(el.parentElement.parentElement).backgroundColor),"rgb(50, 117, 30)");
+    assert.equal(await card.locator("[data-project-caption]").evaluate(el=>getComputedStyle(el).backgroundColor),"rgba(89, 184, 54, 0.5)");
     await colors(card,white,white);
   }
-  await colors(page.locator('[data-project-portfolio] a[href="/services"]'),white,white);
+  await colors(page.locator('[data-project-portfolio] a[href="/services"]'),navy,white);
+  await colors(page.locator("[data-project-enquiry] a"),navy,white);
   await page.goto(base+"/");
   await colors(page.getByRole("link",{name:"Discover who we are"}),white,navy);
   await colors(page.getByRole("link",{name:"See our services"}),navy,white);

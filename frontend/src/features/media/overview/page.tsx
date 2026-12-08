@@ -1,2 +1,9 @@
-import { CorporateIntro, EditorialSection, LinkDirectory, ClosingSection } from "@/src/components/shared/corporate-editorial";
-export function MediaPage(){return <main className="mp05-page" data-page="media/overview"><CorporateIntro eyebrow="Media" title="News and insights" summary="Explore Mayport’s corporate information, announcements and authorised media resources." tone="navy"/><EditorialSection eyebrow="Newsroom" title="Explore the media library." tone="paper"><LinkDirectory items={[{title:"Press releases",text:"Find authorised company announcements when published.",href:"/media/press-releases"},{title:"Photo and video gallery",text:"Request authorised visual resources.",href:"/media/gallery"},{title:"Corporate documents",text:"Find relevant company material and documentation.",href:"/media/documents"},{title:"Media enquiries",text:"Contact the company about a statement, interview or publication.",href:"/contact/enquiry?type=media"}]}/></EditorialSection><ClosingSection title="Working on a story?" text="Share your subject, publication and required information with Mayport." href="/contact/enquiry?type=media" label="Make a media enquiry" tone="plum"/></main>}
+import { CorporateIntro } from "@/src/components/shared/corporate-editorial";
+import { EditorialContent } from "./sections/editorial-content";
+
+export function MediaPage() {
+  return <main className="mp05-page" data-page="media/overview">
+    <CorporateIntro eyebrow="Media" title="Newsroom" summary="Stay connected to Mayport through company news, industry insights, featured videos and official publications across the energy value chain." tone="navy"/>
+    <EditorialContent/>
+  </main>;
+}

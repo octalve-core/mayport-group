@@ -1,7 +1,8 @@
 import Link from "next/link";
 import {configuration,djangoRead} from "@/src/lib/django/server";
 import {EditorialSection} from "./corporate-editorial";
-export type PublishedRecord={id:string;kind:string;slug:string;title:string;summary:string;body?:string;closes_at?:string|null;published_at:string;revision:number};
+import type {Publication} from "@/src/features/media/overview/publication";
+export type PublishedRecord={id:string;kind:string;slug:string;title:string;summary:string;body?:string;closes_at?:string|null;published_at:string;revision:number;publication?:Publication};
 export const publicKinds=["page","service","project","news","media","document","vacancy"] as const;
 export type PublicKind=typeof publicKinds[number];
 export function isPublicKind(value:string):value is PublicKind{return publicKinds.some(kind=>kind===value);}
