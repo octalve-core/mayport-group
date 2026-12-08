@@ -1,1 +1,5 @@
-import type{Metadata}from"next";import{PressReleasesPage}from"@/src/features/media/press-releases/page";import{pressReleasesData}from"@/src/features/media/press-releases/data";export const metadata:Metadata={title:pressReleasesData.title,description:pressReleasesData.summary};export default function Page(){return <PressReleasesPage/>}
+import type { Metadata } from "next";
+import { PressReleasesPage } from "@/src/features/media/press-releases/page";
+import { pageNumber } from "@/src/features/media/press-releases/article-data";
+export const metadata:Metadata={title:"Press releases",description:"Read Mayport’s latest company announcements, industry insights and corporate updates."};
+export default async function Page({searchParams}:{searchParams:Promise<{page?:string}>}){return <PressReleasesPage page={pageNumber((await searchParams).page)}/>;}

@@ -45,8 +45,8 @@ def youtube_id(value):
 def normalize(kind, metadata):
     if not isinstance(metadata, dict) or set(metadata) - {"url", "language", "category", "featured", "display_order", "cover"}:
         raise ValidationError("Invalid publication metadata.")
-    if kind not in ("media", "document"):
-        raise ValidationError("Publication links are only available for media and documents.")
+    if kind not in ("media", "document", "news"):
+        raise ValidationError("Publication metadata is only available for news, media and documents.")
     url = metadata.get("url")
     language = metadata.get("language", "en")
     category = metadata.get("category", "")
@@ -55,12 +55,17 @@ def normalize(kind, metadata):
     if language not in LANGUAGES or not isinstance(category, str) or len(category) > 80 or type(featured) is not bool or type(order) is not int or not 0 <= order <= 10000:
         raise ValidationError("Invalid language, category, featured status or display order.")
     cover = metadata.get("cover")
-    if cover is not None and cover not in (("default", "operations", "marine") if kind == "media" else ("default", "capability", "policy")):
+    covers = {"news": ("default", "operations", "marine", "safety"), "media": ("default", "operations", "marine"), "document": ("default", "capability", "policy")}
+    if cover is not None and cover not in covers[kind]:
         raise ValidationError("Invalid cover selection.")
     if kind == "media":
         url = "https://www.youtube.com/watch?v=" + youtube_id(url)
-    else:
+    elif kind == "document":
         public_https(url)
+    else:
+        if url not in (None, ""):
+            raise ValidationError("News records do not accept a publication URL.")
+        url = ""
     result = {"url": url, "language": language, "category": category.strip(), "featured": featured, "display_order": order}
     if cover is not None:
         result["cover"] = cover
@@ -70,6 +75,8 @@ def normalize(kind, metadata):
 def encode_body(kind, body, metadata):
     if body.startswith(PREFIX):
         raise ValidationError("Reserved publication format.")
+    if kind == "news" and not body.strip():
+        raise ValidationError("Article body is required.")
     if metadata is None:
         if not body.strip():
             raise ValidationError("Body is required.")
@@ -78,7 +85,7 @@ def encode_body(kind, body, metadata):
 
 
 def decode_body(kind, body):
-    if kind not in ("media", "document") or not body.startswith(PREFIX):
+    if kind not in ("media", "document", "news") or not body.startswith(PREFIX):
         return body, None
     try:
         value = json.loads(body[len(PREFIX):])

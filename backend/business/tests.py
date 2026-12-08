@@ -119,6 +119,21 @@ class BusinessTests(TestCase):
         self.assertEqual(post(self.e,"content/",dict(self.data,kind="media",slug="bad-video",publication=dict(document,url="https://example.com/watch?v=abcdefghijk"))).status_code,400)
         self.assertEqual(post(self.e,"content/",dict(self.data,slug="bad-kind",publication=document)).status_code,400)
 
+    def test_news_cover_and_category_are_revision_scoped(self):
+        metadata={"url":"","category":"Operations","language":"en","featured":False,"display_order":0,"cover":"operations"}
+        item=self.create(data=dict(self.data,slug="article-cover",publication=metadata))
+        endpoint=PREFIX+"public/content/news/article-cover/"
+        self.assertEqual(self.public.get(endpoint).status_code,404)
+        item=self.publish(item)
+        self.assertEqual(self.public.get(endpoint).json()["publication"],metadata)
+        self.assertEqual(post(self.e,"content/",dict(self.data,slug="bad-cover",publication=dict(metadata,cover="unsupported"))).status_code,400)
+        self.assertEqual(post(self.e,"content/",dict(self.data,slug="empty-article",body="",publication=metadata)).status_code,400)
+        revised=post(self.e,f"content/{item['id']}/revisions/",{"version":item["version"],"title":"Revised article","body":"New body","publication":dict(metadata,cover="marine")})
+        self.assertEqual(revised.status_code,201,revised.content)
+        self.assertEqual(self.public.get(endpoint).json()["publication"]["cover"],"operations")
+        self.publish(revised.json())
+        self.assertEqual(self.public.get(endpoint).json()["publication"]["cover"],"marine")
+
     def test_revision_does_not_replace_public_snapshot(self):
         item=self.publish(self.create())
         response=post(self.e,f"content/{item['id']}/revisions/",{"version":item["version"],"title":"Second title","body":"Unapproved change"})

@@ -1,0 +1,22 @@
+import assert from "node:assert/strict";
+import {readFile,access} from "node:fs/promises";
+import test from "node:test";
+const root="src/features/media/press-releases/";
+test("press releases use the approved news API, local artwork and article-specific components",async()=>{
+ const page=await readFile(root+"page.tsx","utf8");
+ assert.ok(page.indexOf("<CorporateIntro")<page.indexOf("<PressGrid"));
+ assert.match(page,/business\/public\/content\/news\//);
+ const grid=await readFile(root+"components/press-grid.tsx","utf8");
+ assert.match(grid,/auto-rows-fr/);
+ assert.match(grid,/md:grid-cols-2/);
+ const card=await readFile(root+"components/press-card.tsx","utf8");
+ assert.match(card,/h-full/);
+ assert.match(card,/mt-auto/);
+ const article=await readFile(root+"components/article-page.tsx","utf8");
+ assert.ok(article.indexOf("<RelatedNews")<article.indexOf("<SubscriptionCta"));
+ const related=await readFile(root+"components/related-news.tsx","utf8");
+ assert.match(related,/<HomeNews stories=\{stories\} related/);
+ const body=await readFile(root+"components/article-body.tsx","utf8");
+ assert.doesNotMatch(body,/dangerouslySetInnerHTML/);
+ for(const asset of ["default.webp","operations.png","marine.webp","safety.webp"])await access("public/images/media/press-releases/"+asset);
+});
