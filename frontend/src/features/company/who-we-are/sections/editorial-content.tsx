@@ -1,3 +1,21 @@
-import { whoWeAreData } from "../data";
-import { StatementPanel, EditorialSection, TextPanels, LinkDirectory } from "@/src/components/shared/corporate-editorial";
-export function EditorialContent(){return <><StatementPanel eyebrow="Our company" title="An integrated energy-services partner." text={whoWeAreData.summary} image="/images/company/mayport-introduction.png" reverse tone="teal" link={{href:"/services",label:"Explore our services"}}/><EditorialSection eyebrow="What connects us" title="People, capability and responsible delivery." tone="paper"><TextPanels layout="mosaic" items={whoWeAreData.capabilities.map(title=>({title}))}/></EditorialSection><EditorialSection eyebrow="Explore Mayport" title="Get to know our company."><LinkDirectory items={[{title:"Our history",text:"Explore the company’s development and direction.",href:"/who-we-are/history"},{title:"Leadership",text:"Meet the people guiding Mayport.",href:"/who-we-are/leadership"},{title:"Vision and values",text:"Understand the principles behind our work.",href:"/who-we-are/values"},{title:"Where we operate",text:"Find the appropriate contact for your operational needs.",href:"/who-we-are/locations"}]}/></EditorialSection></>}
+import { VisionMissionValues } from "./vision-mission-values";
+import { OurLeadership } from "./our-leadership";
+import { OurHistory } from "./our-history";
+import { Certifications } from "./certifications";
+import { CorporatePolicies } from "./corporate-policies";
+import { OurLocations } from "./our-locations";
+import { ContactUs } from "./contact-us";
+
+export function EditorialContent() {
+  return (
+    <div data-company-overview className="mx-auto grid w-[min(90%,86.5rem)] gap-[clamp(2.75rem,5vw,5.5rem)] py-[clamp(2.75rem,5vw,5.5rem)] xl:w-[min(81%,86.5rem)]">
+      <VisionMissionValues />
+      <OurLeadership />
+      <OurHistory />
+      <Certifications />
+      <CorporatePolicies />
+      <OurLocations />
+      <ContactUs />
+    </div>
+  );
+}
