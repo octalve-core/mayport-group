@@ -29,12 +29,28 @@ try {
     if(width<1024){
       const previous=section.getByRole("button",{name:"Previous project category"});
       const next=section.getByRole("button",{name:"Next project category"});
-      await page.waitForFunction(()=>document.querySelector('button[aria-label="Previous project category"]').disabled);
+      const atStart=()=>page.waitForFunction(()=>{
+        const el=document.getElementById("project-portfolio-track");
+        return el.scrollLeft<=6 && document.querySelector('button[aria-label="Previous project category"]').disabled;
+      });
+      await atStart();
       assert.equal(await next.isEnabled(),true);
       await next.click();
-      await page.waitForFunction(()=>document.getElementById("project-portfolio-track").scrollLeft>5);
+      await page.waitForFunction(()=>document.getElementById("project-portfolio-track").scrollLeft>6 && !document.querySelector('button[aria-label="Previous project category"]').disabled);
       await previous.click();
-      await page.waitForFunction(()=>document.getElementById("project-portfolio-track").scrollLeft<=2);
+      await atStart();
+      // Verify the opposite boundary and button state too, without forcing clicks.
+      for(let i=0;i<slugs.length && await next.isEnabled();i++){
+        const before=await track.evaluate(el=>el.scrollLeft);
+        await next.click();
+        await page.waitForFunction(n=>document.getElementById("project-portfolio-track").scrollLeft>n+6,before);
+      }
+      await page.waitForFunction(()=>{
+        const el=document.getElementById("project-portfolio-track");
+        return el.scrollWidth-el.clientWidth-el.scrollLeft<=6 && document.querySelector('button[aria-label="Next project category"]').disabled;
+      });
+      await track.evaluate(el=>el.scrollTo({left:0,behavior:"instant"}));
+      await atStart();
     }else{
       const geometry=await cards.evaluateAll(els=>els.map(el=>{const r=el.getBoundingClientRect();return {x:r.x,y:r.y,w:r.width,r:r.right};}));
       assert.ok(geometry.every(g=>Math.abs(g.y-geometry[0].y)<2&&Math.abs(g.w-geometry[0].w)<2&&g.r<=width+1));

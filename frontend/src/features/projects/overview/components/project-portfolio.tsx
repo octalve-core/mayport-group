@@ -14,11 +14,14 @@ export function ProjectPortfolio() {
     if (!el) return;
     const update = () => {
       const max = el.scrollWidth - el.clientWidth;
-      const next = { start: el.scrollLeft <= 2, end: el.scrollLeft >= max - 2, overflow: max > 2 };
+      // Account for the focus-ring gutter and fractional browser scroll offsets.
+      const tolerance = 6;
+      const next = { start: el.scrollLeft <= tolerance, end: el.scrollLeft >= max - tolerance, overflow: max > tolerance };
       setEdges(old => old.start === next.start && old.end === next.end && old.overflow === next.overflow ? old : next);
     };
     const observer = new ResizeObserver(update);
     observer.observe(el);
+    update();
     el.addEventListener("scroll", update, { passive: true });
     return () => { observer.disconnect(); el.removeEventListener("scroll", update); };
   }, []);
@@ -29,7 +32,9 @@ export function ProjectPortfolio() {
     const second = el?.children[1] as HTMLElement | undefined;
     if (!el || !first || !second) return;
     const step = Math.abs(second.offsetLeft - first.offsetLeft);
-    el.scrollBy({ left: direction * step, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
+    const max = el.scrollWidth - el.clientWidth;
+    const target = Math.max(0, Math.min(max, el.scrollLeft + direction * step));
+    el.scrollTo({ left: target <= 6 ? 0 : target >= max - 6 ? max : target, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
   }
 
   const arrow = "grid size-12 shrink-0 place-items-center rounded-full border border-[#0B2D71]/25 bg-white text-[#0B2D71] transition-colors hover:bg-[#0B2D71] hover:text-white disabled:opacity-35 disabled:hover:bg-white disabled:hover:text-[#0B2D71] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0B2D71] motion-reduce:transition-none";
@@ -41,7 +46,7 @@ export function ProjectPortfolio() {
           <h2 id="project-portfolio-heading" className="max-w-[40rem] text-balance text-[clamp(2rem,3.5vw,3.75rem)] font-medium leading-[1.12] tracking-tight">Explore our project portfolio</h2>
           <p className="max-w-[28rem] text-base leading-relaxed text-[#25364a] md:justify-self-end md:text-lg">From technical planning and mobilisation to inspection and handover, we bring together energy, engineering and marine capabilities to support our clients’ project requirements.</p>
         </div>
-        <ul id="project-portfolio-track" ref={track} className="relative -m-1 flex snap-x snap-mandatory gap-4 overflow-x-auto overscroll-x-contain p-1 lg:grid lg:grid-cols-4 lg:overflow-visible [scrollbar-width:thin]">
+        <ul id="project-portfolio-track" ref={track} className="relative -m-1 flex snap-x snap-mandatory scroll-px-1 gap-4 overflow-x-auto overscroll-x-contain p-1 lg:grid lg:grid-cols-4 lg:overflow-visible [scrollbar-width:thin]">
           {projectCategories.map(category => (
             <li key={category.slug} className="min-w-0 shrink-0 basis-[84%] snap-start sm:basis-[calc((100%-1rem)/2)] lg:basis-auto">
               <ProjectPortfolioCard category={category} />
