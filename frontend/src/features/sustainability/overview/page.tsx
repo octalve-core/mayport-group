@@ -1,3 +1,13 @@
-import { SustainabilityCapabilities } from "./sections/overview-capabilities";
-import { CorporateIntro, EditorialSection, LinkDirectory, ClosingSection } from "@/src/components/shared/corporate-editorial";
-export function SustainabilityPage(){return <main className="mp05-page" data-page="sustainability/overview"><CorporateIntro eyebrow="Sustainability" title="Sustainability" summary="Health, safety, environmental responsibility, community consideration and local capability are important to responsible operations." tone="teal"/><SustainabilityCapabilities/><EditorialSection eyebrow="Accountability" title="Understand our operating principles." tone="paper"><LinkDirectory items={[{title:"ESG commitments",text:"Explore the environmental, social and governance framework.",href:"/sustainability/esg"},{title:"Corporate policies",text:"Request the approved policies relevant to your engagement.",href:"/who-we-are/policies"}]}/></EditorialSection><ClosingSection title="Responsible operations start with a conversation." text="Contact Mayport for relevant policies or project-specific requirements." tone="teal" href="/contact" label="Contact Mayport"/></main>}
+import { CorporateIntro } from "@/src/components/shared/corporate-editorial";
+import { HomeNews } from "@/src/features/home/sections/home-news";
+import { EditorialContent } from "./sections/editorial-content";
+
+export function SustainabilityPage() {
+  return (
+    <main className="mp05-page" data-page="sustainability/overview">
+      <CorporateIntro eyebrow="Sustainability" title="Sustainability" summary="Health, safety, environmental responsibility, community consideration and local capability are important to responsible operations." tone="teal"/>
+      <EditorialContent />
+      <HomeNews />
+    </main>
+  );
+}
