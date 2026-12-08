@@ -1,5 +1,22 @@
-import {PublishedCollection} from "@/src/components/shared/published-content";
+import { PublishedCollection } from "@/src/components/shared/published-content";
+import { CorporateIntro } from "@/src/components/shared/corporate-editorial";
+import { HomeCapabilities } from "@/src/features/home/sections/home-capabilities";
+import { HomeNews } from "@/src/features/home/sections/home-news";
 import { servicesData } from "./data";
-import { ServicesCapabilities } from "./sections/overview-capabilities";
-import { EditorialSection, ProcessTimeline, ClosingSection, CorporateIntro } from "@/src/components/shared/corporate-editorial";
-export function ServicesPage(){return <main className="mp05-page" data-page="services/overview"><CorporateIntro eyebrow={servicesData.eyebrow} title={servicesData.title} summary={servicesData.summary} image="/images/home/refinery-night.png"/><ServicesCapabilities/><EditorialSection eyebrow="Integrated delivery" title="One coordinated approach to complex requirements." tone="teal"><ProcessTimeline items={servicesData.process.map(title=>({title}))}/></EditorialSection><PublishedCollection kind="service" title="Published service information"/><ClosingSection title="Find the right capability for your next project." text="Share your technical scope and operational requirements with our team." href="/contact/enquiry?type=service" label="Request a service"/></main>}
+import { ServicesCta } from "./sections/overview-cta";
+import { SpecialistServices } from "./sections/specialist-services";
+
+export function ServicesPage() {
+  return (
+    <main className="mp05-page" data-page="services/overview">
+      <CorporateIntro eyebrow={servicesData.eyebrow} title={servicesData.title} summary={servicesData.summary} image="/images/home/refinery-night.png"/>
+      <div data-services-capabilities className="[&_a[href='/services']]:hidden">
+        <HomeCapabilities />
+      </div>
+      <SpecialistServices />
+      <PublishedCollection kind="service" title="Published service information" />
+      <HomeNews />
+      <ServicesCta />
+    </main>
+  );
+}
