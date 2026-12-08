@@ -1,0 +1,20 @@
+import assert from "node:assert/strict";
+import {readFile} from "node:fs/promises";
+import test from "node:test";
+test("media libraries use public paginated data and local reusable media components",async()=>{
+ const gallery=await readFile("src/features/media/gallery/page.tsx","utf8");
+ assert.match(gallery,/business\/public\/content\/media\//);
+ const video=await readFile("src/features/media/gallery/components/video-library.tsx","utf8");
+ assert.match(video,/<VideoPlayer/);
+ assert.match(video,/videos\.map/);
+ assert.match(video,/md:grid-cols-2/);
+ assert.match(video,/data\.next_page/);
+ const docs=await readFile("src/features/media/documents/page.tsx","utf8");
+ assert.match(docs,/business\/public\/content\/document\//);
+ const archive=await readFile("src/features/media/documents/components/publications-archive.tsx","utf8");
+ assert.match(archive,/md:grid-cols-2/);
+ assert.match(archive,/Filter publications on this page/);
+ const row=await readFile("src/features/media/documents/components/publication-row.tsx","utf8");
+ assert.match(row,/documentUrl/);
+ assert.match(row,/noopener noreferrer/);
+});
