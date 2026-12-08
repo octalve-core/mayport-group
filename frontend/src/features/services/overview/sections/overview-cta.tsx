@@ -21,7 +21,7 @@ export function ServicesCta() {
         </p>
         <Link
           href="/contact/enquiry?type=service"
-          className="mt-10 inline-flex min-h-12 max-w-full items-center justify-center gap-3 rounded-md border-2 border-[#0078F0] px-6 py-3 text-sm font-medium text-white transition-colors hover:bg-[#005DA8] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#ffd36b] motion-reduce:transition-none"
+          className="mt-10 inline-flex min-h-12 max-w-full items-center justify-center gap-3 rounded-md border-2 border-[#0078F0] px-6 py-3 text-sm font-medium text-white! transition-colors hover:bg-[#005DA8] hover:text-white! focus-visible:bg-[#005DA8] focus-visible:text-white! focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#ffd36b] motion-reduce:transition-none"
         >
           <span aria-hidden="true">→</span>
           Make an enquiry

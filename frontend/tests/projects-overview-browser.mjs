@@ -40,10 +40,16 @@ try {
       await previous.click();
       await atStart();
       // Verify the opposite boundary and button state too, without forcing clicks.
-      for(let i=0;i<slugs.length && await next.isEnabled();i++){
-        const before=await track.evaluate(el=>el.scrollLeft);
+      for(let i=0;i<slugs.length;i++){
+        const before=await track.evaluate(el=>({left:el.scrollLeft,remaining:el.scrollWidth-el.clientWidth-el.scrollLeft}));
+        if(before.remaining<=6)break;
+        await page.waitForFunction(()=>!document.querySelector('button[aria-label="Next project category"]').disabled);
         await next.click();
-        await page.waitForFunction(n=>document.getElementById("project-portfolio-track").scrollLeft>n+6,before);
+        await page.waitForFunction(n=>{
+          const el=document.getElementById("project-portfolio-track");
+          const remaining=el.scrollWidth-el.clientWidth-el.scrollLeft;
+          return el.scrollLeft>n+1 && document.querySelector('button[aria-label="Next project category"]').disabled===(remaining<=6);
+        },before.left);
       }
       await page.waitForFunction(()=>{
         const el=document.getElementById("project-portfolio-track");

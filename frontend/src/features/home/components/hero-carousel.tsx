@@ -18,7 +18,7 @@ export function HeroCarousel(){
     <p className="text-xs font-medium uppercase tracking-[.18em] text-[#8ed1ff]">{story.eyebrow}</p>
     {index===active?<h1 className={heading}>{story.title}</h1>:<h2 className={heading}>{story.title}</h2>}
     <p className="max-w-[38rem] text-base leading-relaxed text-white/90 md:text-lg">{story.summary}</p>
-    <Link className="inline-flex min-h-11 items-center gap-2 border-b-2 border-[#59B836] pb-1 font-medium hover:text-[#b4e7a2]" href={story.href}>{story.linkLabel} <span aria-hidden="true">→</span></Link>
+    <Link className="inline-flex min-h-11 items-center gap-2 border-b-2 border-[#59B836] pb-1 font-medium text-white! hover:text-[#b4e7a2]! focus-visible:text-[#b4e7a2]!" href={story.href}>{story.linkLabel} <span aria-hidden="true">→</span></Link>
    </div>
   </article>)}
   <div className="absolute inset-x-0 bottom-6 z-20 mx-auto flex w-[min(90%,88rem)] items-center justify-between">

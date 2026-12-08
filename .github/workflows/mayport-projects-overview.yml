@@ -6,6 +6,11 @@ on:
       - 'frontend/src/features/projects/overview/**'
       - 'frontend/public/images/projects/overview/**'
       - 'frontend/tests/projects-overview*'
+      - 'frontend/tests/public-button-colors-browser.mjs'
+      - 'frontend/src/features/home/**'
+      - 'frontend/src/features/services/overview/**'
+      - 'frontend/src/features/company/who-we-are/**'
+      - 'frontend/src/features/sustainability/overview/**'
       - '.github/workflows/mayport-projects-overview.yml'
   workflow_dispatch:
 permissions:
@@ -52,6 +57,7 @@ jobs:
           trap 'kill "$pid" 2>/dev/null || true' EXIT
           for i in $(seq 1 60); do curl -fsS http://127.0.0.1:3000 >/dev/null && break; sleep 1; done
           curl -fsS http://127.0.0.1:3000 >/dev/null
+          node tests/public-button-colors-browser.mjs
           node tests/projects-overview-browser.mjs
       - name: Capture screenshots
         if: always()

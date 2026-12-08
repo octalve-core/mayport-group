@@ -57,7 +57,7 @@ export function OverviewPanel({
         className={`flex min-w-0 flex-col items-start justify-between gap-8 px-[clamp(1.5rem,2.8vw,3rem)] py-[clamp(1.75rem,2.8vw,3rem)] md:row-start-2 ${reverse ? "md:col-start-1" : "md:col-start-2"} ${tones[secondary]}`}
       >
         <p className="text-[clamp(1.25rem,2.15vw,2.25rem)] font-medium leading-[1.28] tracking-[-.015em] [overflow-wrap:anywhere]">{statement}</p>
-        <Link href={href} className="inline-flex min-h-11 max-w-full items-center gap-3 self-start text-base font-medium underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-current">
+        <Link href={href} className="inline-flex min-h-11 max-w-full items-center gap-3 self-start text-base font-medium text-inherit! underline-offset-4 hover:underline focus-visible:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-current">
           <span aria-hidden="true">→</span><span className="[overflow-wrap:anywhere]">{label}</span>
         </Link>
       </div>

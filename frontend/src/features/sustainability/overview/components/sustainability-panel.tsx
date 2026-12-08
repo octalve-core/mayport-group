@@ -34,7 +34,7 @@ export function SustainabilityPanel({ id, topic, title, description, icon, href,
         <p className={`mt-[clamp(1.5rem,2vw,2.25rem)] max-w-[39rem] text-pretty text-base leading-[1.55] md:text-lg ${dark ? "text-white" : "text-[#101010]"}`}>
           {description}
         </p>
-        <Link href={href} className={`mt-10 inline-flex min-h-12 max-w-full items-center justify-center gap-3 rounded-md border-2 px-6 py-3 text-sm font-medium transition-colors motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-offset-4 ${dark ? "border-[#39BCEB] text-white hover:bg-[#005DA8] focus-visible:outline-[#ffd36b]" : "border-[#005DA8] text-[#0B2D71] hover:bg-[#0B2D71] hover:text-white focus-visible:outline-[#0B2D71]"}`}>
+        <Link href={href} className={`mt-10 inline-flex min-h-12 max-w-full items-center justify-center gap-3 rounded-md border-2 px-6 py-3 text-sm font-medium transition-colors motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-offset-4 ${dark ? "border-[#39BCEB] text-white! hover:bg-[#005DA8] hover:text-white! focus-visible:bg-[#005DA8] focus-visible:text-white! focus-visible:outline-[#ffd36b]" : "border-[#005DA8] text-[#0B2D71]! hover:bg-[#0B2D71] hover:text-white! focus-visible:bg-[#0B2D71] focus-visible:text-white! focus-visible:outline-[#0B2D71]"}`}>
           <span aria-hidden="true">↗</span><span>{label}</span>
         </Link>
         {policyLink && <Link href="/who-we-are/policies" className="mt-4 inline-flex min-h-11 items-center text-sm font-medium underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4">Read our corporate policies</Link>}
