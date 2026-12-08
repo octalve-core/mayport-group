@@ -1,3 +1,5 @@
-import { projectsData } from "../data";
-import { EditorialSection, LinkDirectory, ProcessTimeline } from "@/src/components/shared/corporate-editorial";
-export function EditorialContent(){return <><EditorialSection eyebrow="Project portfolio" title="Explore the project lifecycle." tone="paper"><LinkDirectory items={[{title:"Current projects",text:"Enquire about current engagements and delivery requirements.",href:"/projects/current"},{title:"Completed projects",text:"Request relevant completion and closeout information.",href:"/projects/completed"},{title:"Case studies",text:"Explore how project evidence is presented.",href:"/projects/case-studies"},{title:"Operational locations",text:"Confirm the right location and access arrangements.",href:"/projects/locations"}]}/></EditorialSection><EditorialSection eyebrow="How we deliver" title="A disciplined path from planning to closeout." tone="teal"><ProcessTimeline items={projectsData.process.map(title=>({title}))}/></EditorialSection></>}
+import { ProjectPortfolio } from "../components/project-portfolio";
+
+export function EditorialContent() {
+  return <ProjectPortfolio />;
+}
