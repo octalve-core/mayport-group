@@ -56,6 +56,14 @@ class EnquiryIntake(Intake):
 class ApplicationIntake(Intake):
     vacancy = serializers.UUIDField()
     statement = serializers.CharField(min_length=10,max_length=5000)
+    cv_url = serializers.CharField(max_length=2048)
+
+    def validate_cv_url(self, value):
+        from .media_metadata import public_https
+        parsed = public_https(value)
+        if parsed.hostname not in ("drive.google.com", "docs.google.com", "onedrive.live.com", "1drv.ms", "www.dropbox.com", "dropbox.com"):
+            raise serializers.ValidationError("Use an authorised Google Drive, OneDrive or Dropbox file link.")
+        return value
 
 
 class EnquiryChange(StrictSerializer):

@@ -75,7 +75,7 @@ def enquiry_record(obj):
 
 def application_record(obj):
     return {"id":str(obj.pk),"vacancy_id":str(obj.vacancy_id),"vacancy_revision_id":str(obj.vacancy_revision_id),
-            "department":obj.department,"name":obj.name,"email":obj.email,"phone":obj.phone,"statement":obj.statement,
+            "department":obj.department,"name":obj.name,"email":obj.email,"phone":obj.phone,"statement":obj.statement,"cv_url":obj.cv_url,
             "status":obj.status,"version":obj.version,"submitted_at":obj.submitted_at}
 
 

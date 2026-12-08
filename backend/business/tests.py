@@ -259,20 +259,25 @@ class BusinessTests(TestCase):
     def test_application_requires_published_open_vacancy_and_hr_scope(self):
         hr=browser(account(User.Role.HR_ADMIN,"hr"))
         reviewer=browser(account(User.Role.APPROVER,"hr"))
-        vacancy=self.create(hr,dict(self.data,kind="vacancy",slug="engineer",department="hr",closes_at=(timezone.now()+timedelta(days=1)).isoformat()))
+        vacancy=self.create(hr,dict(self.data,kind="vacancy",slug="engineer",department="hr",closes_at=(timezone.now()+timedelta(days=1)).isoformat(),publication={"url":"","location":"Lagos, Nigeria","category":"Full-time"}))
         with patch("business.intake.verify_turnstile",return_value=True):
-            self.assertEqual(self.intake("public/applications/",self.intake_data(vacancy=vacancy["id"],statement="A valid application statement.")).status_code,404)
+            self.assertEqual(self.intake("public/applications/",self.intake_data(vacancy=vacancy["id"],statement="A valid application statement.",cv_url="https://drive.google.com/file/d/example/view")).status_code,404)
             vacancy=self.publish(vacancy,hr,reviewer)
-            result=self.intake("public/applications/",self.intake_data(vacancy=vacancy["id"],statement="A valid application statement."))
+            result=self.intake("public/applications/",self.intake_data(vacancy=vacancy["id"],statement="A valid application statement.",cv_url="https://drive.google.com/file/d/example/view"))
             self.assertEqual(result.status_code,201,result.content)
+        self.assertEqual(self.public.get(PREFIX+"public/content/vacancy/engineer/").json()["publication"]["location"],"Lagos, Nigeria")
         obj=Application.objects.get()
         self.assertEqual(obj.vacancy_revision.number,1)
+        self.assertEqual(obj.cv_url,"https://drive.google.com/file/d/example/view")
+        self.assertEqual(hr.get(PREFIX+"applications/").json()["results"][0]["cv_url"],obj.cv_url)
+        for bad in ("http://drive.google.com/file/d/example/view","https://drive.google.com.evil.com/file","https://127.0.0.1/file"):
+            self.assertEqual(self.intake("public/applications/",self.intake_data(vacancy=vacancy["id"],statement="A valid application statement.",cv_url=bad)).status_code,400)
         self.assertEqual(self.e.get(PREFIX+"applications/").status_code,403)
         self.assertEqual(hr.get(PREFIX+"applications/").json()["results"][0]["id"],str(obj.pk))
         self.assertEqual(post(hr,f"applications/{obj.pk}/",{"version":1,"status":"reviewing"},method="patch").status_code,200)
         self.action(reviewer,vacancy,"archive")
         with patch("business.intake.verify_turnstile",return_value=True):
-            self.assertEqual(self.intake("public/applications/",self.intake_data(vacancy=vacancy["id"],statement="A valid application statement.")).status_code,404)
+            self.assertEqual(self.intake("public/applications/",self.intake_data(vacancy=vacancy["id"],statement="A valid application statement.",cv_url="https://drive.google.com/file/d/example/view")).status_code,404)
 
     def test_invalid_privacy_version_and_oversized_payload(self):
         with patch("business.intake.verify_turnstile") as verify:

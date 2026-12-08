@@ -1,5 +1,5 @@
 export const publicationLanguages = {en:"English",fr:"French",ar:"Arabic",pt:"Portuguese",es:"Spanish",zh:"Chinese",ha:"Hausa",yo:"Yoruba",ig:"Igbo",other:"Other"} as const;
-export type Publication = {url:string;language:keyof typeof publicationLanguages;category:string;featured:boolean;display_order:number;cover?:string};
+export type Publication = {url:string;language:keyof typeof publicationLanguages;category:string;featured:boolean;display_order:number;cover?:string;location?:string};
 
 export function youtubeVideoId(url: string): string | null {
   // Django emits a canonical URL. Never insert administrator-supplied markup.

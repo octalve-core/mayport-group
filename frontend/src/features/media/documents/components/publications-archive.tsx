@@ -36,10 +36,10 @@ export function PublicationsArchive({data,page=1,unavailable=false}:{data:Collec
      <aside aria-label="Publication filters" className="min-w-0">
       <fieldset className="grid gap-5 sm:grid-cols-2 lg:grid-cols-1">
        <legend className="mb-4 w-full border-b border-[#0B2D71]/20 pb-3 text-lg font-medium">Filter publications on this page</legend>
-       <label className="grid gap-2 text-sm font-medium">Search<input className={field} type="search" maxLength={150} value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search publications"/></label>
-       <label className="grid gap-2 text-sm font-medium">Document type<select className={field} value={topic} onChange={e=>setTopic(e.target.value)}><option value="">All document types</option>{categories.map(value=><option key={value} value={value}>{value}</option>)}</select></label>
-       <label className="grid gap-2 text-sm font-medium">Language<select className={field} value={language} onChange={e=>setLanguage(e.target.value)}><option value="">All languages</option>{languages.map(value=><option key={value} value={value}>{publicationLanguages[value as keyof typeof publicationLanguages]||value}</option>)}</select></label>
-       <label className="grid gap-2 text-sm font-medium">Year<select className={field} value={selectedYear} onChange={e=>setYear(e.target.value)}><option value="">All years</option>{years.map(value=><option key={value} value={value}>{value}</option>)}</select></label>
+       <label className="grid gap-2 text-sm font-medium">Search<input aria-label="Search" className={field} type="search" maxLength={150} value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search publications"/></label>
+       <label className="grid gap-2 text-sm font-medium">Document type<select aria-label="Document type" className={field} value={topic} onChange={e=>setTopic(e.target.value)}><option value="">All document types</option>{categories.map(value=><option key={value} value={value}>{value}</option>)}</select></label>
+       <label className="grid gap-2 text-sm font-medium">Language<select aria-label="Language" className={field} value={language} onChange={e=>setLanguage(e.target.value)}><option value="">All languages</option>{languages.map(value=><option key={value} value={value}>{publicationLanguages[value as keyof typeof publicationLanguages]||value}</option>)}</select></label>
+       <label className="grid gap-2 text-sm font-medium">Year<select aria-label="Year" className={field} value={selectedYear} onChange={e=>setYear(e.target.value)}><option value="">All years</option>{years.map(value=><option key={value} value={value}>{value}</option>)}</select></label>
        {active&&<button type="button" onClick={reset} className={action}>Clear filters</button>}
       </fieldset>
      </aside>

@@ -78,6 +78,7 @@ class Application(models.Model):
     email = models.EmailField(max_length=320)
     phone = models.CharField(max_length=40, blank=True)
     statement = models.TextField()
+    cv_url = models.URLField(max_length=2048, blank=True, default="")
     status = models.CharField(max_length=20, default="received")
     version = models.PositiveIntegerField(default=1)
     privacy_version = models.CharField(max_length=40)

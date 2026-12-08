@@ -1,0 +1,79 @@
+name: Mayport careers checks
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'frontend/src/features/careers/**'
+      - 'frontend/src/features/workspace/components/vacancy-editor.tsx'
+      - 'frontend/src/features/media/overview/components/video-player.tsx'
+      - 'frontend/src/features/home/sections/home-news.tsx'
+      - 'frontend/src/features/media/overview/components/subscription-cta.tsx'
+      - 'frontend/src/app/(corporate)/published/**'
+      - 'frontend/src/app/(corporate)/careers/**'
+      - 'frontend/src/app/(corporate)/privacy/**'
+      - 'frontend/src/features/workspace/components/**'
+      - 'frontend/src/components/shared/published-content.tsx'
+      - 'frontend/src/proxy.ts'
+      - 'frontend/public/images/media/overview/**'
+      - 'frontend/tests/careers-overview*'
+      - 'frontend/tests/fixtures/careers-api.mjs'
+      - '.github/workflows/mayport-careers.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: mayport-careers-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  overview:
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: frontend
+    timeout-minutes: 25
+    env:
+      NEXT_TELEMETRY_DISABLED: '1'
+      CI: 'true'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22.16.0'
+      - name: Install locked frontend
+        run: |
+          npm install --global pnpm@11.19.0
+          pnpm install --frozen-lockfile
+          pnpm test
+          pnpm typecheck
+          pnpm lint
+          pnpm build
+      - name: Install isolated browser tooling
+        run: |
+          npm install --prefix "$RUNNER_TEMP/mayport-browser" --no-audit --no-fund playwright@1.56.1
+          "$RUNNER_TEMP/mayport-browser/node_modules/.bin/playwright" install --with-deps chromium
+      - name: Run production browser checks
+        env:
+          MAYPORT_BROWSER_PACKAGE: ${{ runner.temp }}/mayport-browser
+          MAYPORT_BROWSER_URL: http://127.0.0.1:3000
+          MAYPORT_DJANGO_ENABLED: "true"
+          MAYPORT_LOCAL_INTEGRATION: "true"
+          MAYPORT_DJANGO_URL: http://127.0.0.1:8765
+          MAYPORT_BROWSER_ORIGIN: http://127.0.0.1:3000
+        run: |
+          node tests/fixtures/careers-api.mjs > "$RUNNER_TEMP/press-api.log" 2>&1 &
+          api=$!
+          pnpm start --hostname 127.0.0.1 > "$RUNNER_TEMP/mayport-server.log" 2>&1 &
+          pid=$!
+          trap 'kill "$pid" "$api" 2>/dev/null || true' EXIT
+          for i in $(seq 1 60); do curl -fsS http://127.0.0.1:3000 >/dev/null && break; sleep 1; done
+          curl -fsS http://127.0.0.1:3000 >/dev/null
+          node tests/careers-overview-browser.mjs
+      - name: Capture screenshots
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: mayport-careers-screenshots
+          path: frontend/ui-screenshots/
+          if-no-files-found: ignore

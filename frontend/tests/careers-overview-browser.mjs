@@ -1,0 +1,53 @@
+import assert from "node:assert/strict";
+import {createRequire} from "node:module";
+import {mkdir} from "node:fs/promises";
+const require=createRequire(process.env.MAYPORT_BROWSER_PACKAGE+"/package.json");
+const {chromium}=require("playwright");
+const base=process.env.MAYPORT_BROWSER_URL||"http://127.0.0.1:3000";
+const browser=await chromium.launch();
+await mkdir("ui-screenshots",{recursive:true});
+try{
+ for(const width of [320,375,768,1440]){
+  const page=await browser.newPage({viewport:{width,height:900},reducedMotion:"reduce"});
+  assert.equal((await page.goto(base+"/careers")).status(),200);
+  assert.equal(await page.locator("[data-career-panel]").count(),2);
+  assert.equal(await page.locator("[data-careers-cta]").count(),1);
+  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+1));
+  await page.goto(base+"/careers/graduates");
+  assert.equal(await page.locator("[data-career-panel]").count(),1);
+  await page.goto(base+"/careers/openings");
+  await page.getByRole("link",{name:"View vacancy →"}).click();
+  await page.getByRole("heading",{name:"Test engineer",exact:true}).waitFor();
+  assert.equal(await page.locator("[data-job-body] strong").innerText(),"Report findings");
+  await page.getByRole("link",{name:"Apply for this role →"}).click();
+  await page.locator("[data-application-wizard]").waitFor();
+  await page.getByLabel("Full name").fill("Example Candidate");
+  await page.getByLabel("Email address").fill("candidate@example.com");
+  await page.getByRole("button",{name:"Continue →"}).click();
+  await page.getByLabel("Why are you a suitable candidate?").fill("Relevant engineering experience for this role.");
+  await page.getByRole("button",{name:"Save or restore draft"}).click();
+  await page.getByLabel("Draft passphrase").fill("test-only-passphrase");
+  await page.getByRole("button",{name:"Save for later"}).click();
+  await page.getByText("Encrypted draft saved in this browser for seven days.").waitFor();
+  const stored=await page.evaluate(()=>Object.entries(localStorage).find(([key])=>key.startsWith("mayport-career-draft-v1:"))?.[1]);
+  assert.ok(stored&&!stored.includes("candidate@example.com"));
+  await page.reload();
+  await page.getByRole("button",{name:"Save or restore draft"}).click();
+  await page.getByLabel("Draft passphrase").fill("test-only-passphrase");
+  await page.getByRole("button",{name:"Restore saved draft"}).click();
+  await page.getByLabel("Why are you a suitable candidate?").waitFor();
+  assert.equal(await page.getByLabel("Why are you a suitable candidate?").inputValue(),"Relevant engineering experience for this role.");
+  await page.getByRole("button",{name:"Continue →"}).click();
+  await page.getByLabel("CV link").fill("https://drive.google.com/file/d/example/view");
+  await page.locator("[data-application-wizard] input[type=checkbox]").check();
+  await page.route("**/api/platform/business/public/intake/csrf",route=>route.fulfill({json:{csrf_token:"fixture",privacy_version:"fixture"}}));
+  await page.route("**/api/platform/business/public/applications",route=>{const payload=route.request().postDataJSON();assert.equal(payload.cv_url,"https://drive.google.com/file/d/example/view");assert.equal(payload.vacancy,"00000000-0000-4000-8000-000000000001");return route.fulfill({status:201,json:{reference:"fixture-reference"}});});
+  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+1),"wizard overflow "+width);
+  if(width===375||width===1440)await page.screenshot({path:"ui-screenshots/careers-application-"+width+".png",fullPage:true});
+  await page.getByRole("button",{name:"Submit application"}).click();
+  await page.getByRole("heading",{name:"Application received"}).waitFor();
+  assert.equal(await page.evaluate(()=>Object.keys(localStorage).filter(k=>k.startsWith("mayport-career-draft-v1:")).length),0);
+  await page.close();
+ }
+ console.log("Careers responsive layouts, job details, encrypted draft recovery and application submission integration passed.");
+}finally{await browser.close();}
